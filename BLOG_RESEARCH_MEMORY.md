@@ -1,6 +1,6 @@
 # 博客内容与研究分析记忆
 
-更新日期：2026-11-21
+更新日期：2026-11-30
 
 这份文档保存已经写过什么、分析了哪些工作、哪些结论必须连同条件保留，以及后续值得继续追的问题。它是选题与论证索引，不是重新验证过的最新事实库。以下概括来自仓库现有文章；模型名称、发布状态、数字、许可和代码开放情况在再次引用或更新时，都要回到原始来源重新核验。
 
@@ -8,7 +8,7 @@
 
 ## 阅读路线与文章关系
 
-技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（5）、数据采集与仿真（4）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（3）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
+技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（6）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（3）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
 
 综合比较、单模型研究与后续分析保持不同职责；本次调整目录和导航没有重新验证旧文实验或发布状态。新增文章应插入对应主题并更新相邻导航，不恢复倒序大杂烩。周报仍独立按日期倒序。
 
@@ -16,6 +16,9 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
+| 2026-11-30 | [第 49 周具身智能周报](posts/embodied-ai-weekly-2026-11-30.html) | DataForgeVLA、DexLatentWorld、DTU-Bench | 视频动作标签、跨手型后训练边界、动态指令与接管 |
+| 2026-11-30 | [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) | Idealworks iw.hub、Isaac Lab、MobilityGen、Cosmos Transfer 2.5、X-Mobility、COMPASS | 场地孪生、训练分工、真机归因、保护停机和工业试点 |
+| 2026-11-30 | [NVIDIA 的神经视频渲染仿真路线](posts/nvidia-neural-rendering-cosmos-simulation.html) | NuRec、DiffusionRenderer、Cosmos Transfer、Cosmos Sim-Bimanual | 视觉与物理分层、流式延迟、Idealworks 真机证据与试点成本 |
 | 2026-11-21 | [SuperMimic 的前世今生](posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html) | SuperMimic v3、InstantTrack、BlinkMimic、XMimic、MacMimic、supermimic-m5、PartyMimic、NablaMimic | 从动力学代理到 GPU 并行与 Apple Silicon，区分训练集覆盖、留出泛化和真机证据 |
 | 2026-11-20 | [第 47 周具身智能周报](posts/embodied-ai-weekly-2026-11-20.html) | HandUMI、InteractVLA、Go2 热感知运动、ROAM | 有效数采成本、Agent／Policy 接口、真机分数与成功率、连续运行及干预边界 |
 | 2026-11-19 | [ROAM：VLM、风险地图与野外导航](posts/roam-vlm-risk-maps-quadruped-navigation.html) | ETH ROAM、ANYmal、语义高程地图、VLM＋RL | 通行判断、地图落地、多速率控制、野外干预、分母与可复现范围 |
@@ -441,3 +444,34 @@
 - PartyMimic 提供留出协议，NablaMimic 提供可微物理替代路线。建议先跑 40 条回归，再按来源留出并扩大动作库，最后量测真机延迟、恢复和干预。与 Anchor1／SONIC 比较文互补，未复训或实机复现
 
 来源：[SuperMimic v3](https://arxiv.org/pdf/2610.28480v3)、[BlinkMimic](https://arxiv.org/abs/2611.16422)、[XMimic](https://github.com/nico-bohlinger/xmimic)、[MacMimic](https://github.com/yusenthebot/macmimic)。
+
+
+## NVIDIA 神经渲染与交互仿真
+
+- NuRec 从传感器记录拟合高斯场，碰撞代理保留独立层。Harmonizer 为可选后处理，生成补全保留来源标记。DiffusionRenderer 逆向估计 G-buffer，再根据几何、材质及光照生成外观。Cosmos Transfer 可复用动作标签，但须先验收时序、几何与遮挡
+- Cosmos Sim-Transfer 在物理引擎外生成 RGB，Sim-Bimanual 从动作与历史预测视觉后果。流式方案由双向教师、因果训练、少步蒸馏及学生历史训练组成。GB200 单流 VisDex 深度 640×640 为 401/418ms 稳态 p50/p95，首块中位数 6.93s，不计模型加载；30 FPS 是成片播放参数
+- 报告表 9 同策略同 Isaac Lab 物理，外观校准起点 32 组，RTX→Cosmos 基线 22→27、绿苹果 20→24、红盘 22→19。策略微调用 402 条真机示范，测量本身在仿真，不能用作真机收益
+- Idealworks iw.hub 真机静态障碍 54.8%→83.3% 比两种现场孪生训练配方；原 NVIDIA 6.7% 训练场地不同；增广组四场景平均 91.7%，仍有碰撞和保护停机。同一场地、每情景约 30 次，离线增广实测不是机载生成
+- 采购判断以每条验收轨迹总成本和留出真机任务结果为主，闭环仿真应检验策略排名、动作反事实、长时漂移及干预
+
+来源：[Cosmos 交互仿真报告](https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/technical-report.pdf)、[NuRec 文档](https://docs.nvidia.com/nurec/basics/how-nurec-works.html)、[Idealworks 论文](https://arxiv.org/html/2610.28432v1)。
+
+## Idealworks COMPASS 与工业移动机器人
+
+- 原始依据为 2610.28432 v3。区分仿真泛化的独立布局、16 个现场训练试验布局（两套留出）和匹配真机静态场景的副本。移动障碍 S4 无对应副本，HMP 无真机成绩。未确认底层孪生用 NuRec 重建
+- 605 条随机探索、240 条路径跟踪；Cosmos Transfer 2.5 2B 按原帧重渲染，分割／边缘／模糊权重 1.0／0.4／0.1，无深度。4 或 5 Hz 采样与 10 fps 编码分开；生成中位数 10.8 分钟每回合，未做等量重复原视频对照
+- X-Mobility 先微调表征后联合微调模仿策略，各自冻结并从零训练残差；现场真机为相机、路线、递归状态到速度，安全 LiDAR 独立，Cosmos 离线。局部输入的场地先验与地图坐标系的 S5 全局规划是不同条件
+- S1–S4 场景等权真机 65.3 / 82.9 / 91.7 / 100%。评价增广应看 82.9→91.7 配方差，S3 54.8→83.3%，同场仿真 72.0→71.0%，实车位置和随机程度无法精确匹配。仍有碰撞、保护停机和较慢横穿反应
+- S5 接 IW Nav A* 全局规划才全部到达；未接时仿真 0%，两组接口不同。简化路线有切禁行区风险，无在线重规划。Xavier 54 ms 与 5–8 Hz、动态反应秒级分别报告。试点优先复现仿真轨迹和失败，第二现场作最终检验
+
+来源：[研究 v3](https://arxiv.org/html/2610.28432v3)、[Idealworks 公告](https://www.idealworks.com/en/news/idealworks-nvidia-whitepaper-fleet-memory-navigation)、[NVIDIA COMPASS](https://github.com/NVlabs/COMPASS)。
+
+## 第 49 周：从生成动作到中途换目标
+
+回顾窗口为 2026-11-23 14:21 至 2026-11-30 14:21（新加坡）。仅把本期 v1 记录列作新论文，DataForgeVLA 数据仓库创建早于论文。
+
+- DataForgeVLA：105 条真机种子、Cosmos 3 加 RoboHaMeR，八类物体 300/340 条合格。真实奥利奥抓放 GR00T N1.6 各 20k 步后训练，合成 16/20、真机数据 18/20，30 秒内、无重试或人工干预，训练数据量与物体组成不同。论文未提供完整生成与提取代码、等量对照和合格回合全成本
+- DexLatentWorld：H2O 转八种手、3D 潜动作与采样规划。UR7e 加训练未见的 Sharpa Wave 各任务 10 次、五项 43/50，无额外模型微调，需双 RGB-D、目标观测和手部运动学闭环；另有域适配的灵巧基准，不合并比较
+- DTU-Bench：LIBERO 仿真协议，13 种已发布策略配置，无额外训练；目标物体变更对比原任务 95.8% 和更新目标 1.6% 平均最终成功，两个条件目标不同。脚本释放可能造成意外物体运动；应测达到新目标前的旧任务动作、持续满足、取消与安全接管
+
+来源：[DataForgeVLA](https://arxiv.org/html/2611.34287v1)、[DexLatentWorld](https://arxiv.org/html/2611.30907v1)、[DTU-Bench](https://arxiv.org/html/2611.34538v1)。

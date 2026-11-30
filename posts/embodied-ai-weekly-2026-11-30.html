@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="description" content="What DataForgeVLA, DexLatentWorld and DTU-Bench reveal about the cost of making robot policies work" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="1N Robotics" />
+  <title>From generated actions to changing goals | 1N Robotics</title>
+  <link rel="canonical" href="https://1nrobotics.com/posts/embodied-ai-weekly-2026-11-30.html" />
+  <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
+  <link rel="stylesheet" href="../style.css?v=14" />
+  <script src="../i18n.js?v=24" defer></script>
+
+  <meta property="og:title" content="From generated actions to changing goals" />
+  <meta property="og:description" content="What DataForgeVLA, DexLatentWorld and DTU-Bench reveal about the cost of making robot policies work" />
+  <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
+  <meta property="og:url" content="https://1nrobotics.com/posts/embodied-ai-weekly-2026-11-30.html" />
+  <meta property="og:type" content="article" />
+  <script src="../site-stats.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="brand-link"><img src="../logo-images/logo-old.png" alt="1N Robotics Logo" class="logo" /><span class="brand-wordmark">1N Robotics</span></a>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../product.html">Product</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="mailto:contact@1nrobotics.com" class="nav-cta">Contact</a>
+        <button class="language-switch" type="button" data-language-toggle aria-label="切换到中文">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="page-hero article-hero"><div class="container narrow">
+        <p class="eyebrow">Embodied AI Weekly · Week 49</p>
+        <h1>From generated actions to changing goals</h1>
+        <p class="lead article-deck">What DataForgeVLA, DexLatentWorld and DTU-Bench reveal about the cost of making robot policies work</p>
+        <p class="post-meta"><time datetime="2026-11-30">November 30, 2026</time> · <span>9 min read</span> · <span>1N Robotics</span></p>
+      </div></header>
+      <section class="content-section"><div class="container narrow"><div class="article-body">
+        <p>A robot can learn from a generated clip, execute a grasp with a hand it has never trained on, and still keep moving toward the old goal after its instruction changes. This week’s evidence makes those three questions easier to test separately. The useful unit of comparison is the complete task under a stated setup, with the work required to get there attached.</p>
+        <div class="article-callout"><p>This briefing covers November 23 at 14:21 through November 30 at 14:21, 2026, Singapore time. Dates below refer to arXiv v1 submission records converted to Singapore time. Some project assets were online earlier. The results are author-reported, and we did not independently rerun the experiments.</p></div>
+        <h2>1. DataForgeVLA tests the actions recovered from generated video</h2>
+        <p>The November 25 preprint starts with 105 teleoperated seed episodes and a calibrated camera. MuJoCo supplies a robot overlay for a recomposed first frame. Low-rank adapted Cosmos 3 models generate the appearance and then the motion video. RoboHaMeR estimates trajectories from RGB and retargets them into the robot’s kinematic representation. That is a different data contract from recoloring an episode while preserving recorded actions: here the action label is newly inferred. A visual-language filter accepted 300 of 340 generated episodes across eight object categories; the full corpus includes rejected attempts. The dataset repository was created on November 18, before this week’s paper. <a href="#w49-source-1">[1]</a> <a href="#w49-source-2">[2]</a> <a href="#w49-source-3">[3]</a></p>
+        <p>On one physical Oreo-package pick-and-place task, a pretrained GR00T N1.6 fine-tuned on the 300 accepted synthetic episodes completed 16 of 20 trials. A separate checkpoint fine-tuned on 105 real Oreo demonstrations completed 18 of 20. Both used the same 20,000-step fine-tuning budget and the same trial protocol: release into a plate within 30 seconds, with neither retries nor operator intervention after starting. Training sets differ in size and object mixture. These results show that some recovered labels transfer, with too little evidence to establish parity or task generalization. <a href="#w49-source-2">[2]</a></p>
+        <p>The paper lists about a day for training the video adapter on a GPU with 60 GB of memory, separate from the transfer model, extractor and policy training. The paper gives no controlled labor comparison or end-to-end generation and review cost per accepted episode, and the full generation and extraction code is absent. Our next test would hold object, starting poses and fine-tuning budget fixed, then compare real-only and mixed data at equal accepted episode counts. Check whether grasp and release events in the recovered labels agree with measured robot poses on a held-out real set. <a href="#w49-source-2">[2]</a></p>
+        <h2>2. DexLatentWorld moves the transfer problem into geometry</h2>
+        <p>DexLatentWorld’s v1 record falls on November 24 in Singapore. The authors refine tracked bimanual H2O recordings and retarget human hand motion to eight robot hands. The network learns an action representation shared across these geometries and predicts short 3D point motion. A sampling planner searches in that latent space; known kinematics turn a chosen geometric prediction into actuator targets. The representation can transfer while the execution still depends on a calibrated model of the new hand. <a href="#w49-source-4">[4]</a> <a href="#w49-source-5">[5]</a></p>
+        <p>The physical test uses the original H2O-pretrained checkpoint on a UR7e with a held-out Sharpa Wave hand, with no further model fine-tuning. The system uses two calibrated RGB-D cameras, a captured goal observation, a Sharpa kinematic fit and closed-loop replanning. The authors report 43/50 successes across five tasks with ten trials each. The cup grasp-and-lift succeeds in 7/10, while the tissue-box push succeeds in 10/10. The pooled result describes these selected pushing and grasping tasks. It says little about force-sensitive assembly or sustained operation. The paper’s separate dexterous benchmark uses domain adaptation and should be read on its own. <a href="#w49-source-5">[5]</a></p>
+        <p>The code repository provides preprocessing and simulation evaluation recipes and notes research-only restrictions on the derived models. Reproduction therefore depends on the upstream data terms as well as the camera and hand setup. We would log planning and sensing latency on the target machine, along with slip, lost depth and recovery, before choosing a control cadence. The physical result does not provide a production timing or intervention budget. <a href="#w49-source-5">[5]</a> <a href="#w49-source-6">[6]</a></p>
+        <h2>3. DTU-Bench asks what happens after a change of instruction</h2>
+        <p>The November 25 preprint changes instructions while the robot is already moving in LIBERO simulation. It tests 40 revisions across seven update types and three execution stages with 13 released policy configurations, without new training. For object-identity updates, the average final success is 95.8% on the original tasks and 1.6% for the revised goal after a runtime switch. Those percentages score two different goals under the authors’ protocol. They are not hardware rates or a benchmark of full task agents. <a href="#w49-source-7">[7]</a> <a href="#w49-source-8">[8]</a> <a href="#w49-source-9">[9]</a></p>
+        <p>A robot can eventually reach the new goal after doing the now-obsolete work. It can also achieve the requested state briefly and undo it. The benchmark tracks both ten consecutive observations satisfying the new goal and the final state. The paper’s scripted release-and-retreat diagnostic can help reset the arm’s behavior, but it can introduce unwanted object motion. The project page exposes the protocol and tables, with no working code link visible at review. For deployment, test cancellation and safe handling of work already in the gripper, alongside completion of the updated task. <a href="#w49-source-8">[8]</a> <a href="#w49-source-9">[9]</a></p>
+        <h2>What to carry into a pilot</h2>
+        <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Interface</th><th scope="col">Test before adoption</th><th scope="col">Cost or risk to log</th></tr></thead><tbody><tr><td>Video to actions</td><td>Verify recovered grasp and release events</td><td>Rejected clips, compute and review time</td></tr><tr><td>Geometry to motion</td><td>Repeat on a held-out gripper and fresh objects</td><td>Calibration, planner delay and slips</td></tr><tr><td>Instruction to interruption</td><td>Update a task while the arm is holding an object</td><td>Unsafe release, recovery and final task completion</td></tr></tbody></table></div>
+        <p>DataForgeVLA is a useful check on how much signals recovered from video can do. DexLatentWorld is a useful check on what can move with the policy across hardware. DTU-Bench exposes the work left to a system when a user changes their mind. For a pilot, freeze each interface in turn, log the first failure as well as the final outcome, and spend scarce robot time on tests where a changed model would change a deployment decision.</p>
+        <h2>Related analysis</h2><ul><li><a href="nvidia-neural-rendering-cosmos-simulation.html">NVIDIA’s neural rendering stack for robot simulation</a></li><li><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></li></ul>
+        <h2>Primary sources and release records</h2><ol class="source-list"><li id="w49-source-1"><a href="https://arxiv.org/abs/2611.34287" target="_blank" rel="noopener noreferrer">DataForgeVLA submission history</a></li><li id="w49-source-2"><a href="https://arxiv.org/html/2611.34287v1" target="_blank" rel="noopener noreferrer">DataForgeVLA v1, dataset design and physical evaluation</a></li><li id="w49-source-3"><a href="https://huggingface.co/datasets/mws-physical-ai/dataforgevla-340" target="_blank" rel="noopener noreferrer">DataForgeVLA dataset repository</a></li><li id="w49-source-4"><a href="https://arxiv.org/abs/2611.30907" target="_blank" rel="noopener noreferrer">DexLatentWorld submission history</a></li><li id="w49-source-5"><a href="https://arxiv.org/html/2611.30907v1" target="_blank" rel="noopener noreferrer">DexLatentWorld v1, method and physical evaluation</a></li><li id="w49-source-6"><a href="https://github.com/VinayMohan0409/DexLatentWorld" target="_blank" rel="noopener noreferrer">DexLatentWorld code and asset terms</a></li><li id="w49-source-7"><a href="https://arxiv.org/abs/2611.34538" target="_blank" rel="noopener noreferrer">DTU-Bench submission history</a></li><li id="w49-source-8"><a href="https://arxiv.org/html/2611.34538v1" target="_blank" rel="noopener noreferrer">DTU-Bench v1, task update and scoring protocol</a></li><li id="w49-source-9"><a href="https://dtu-bench.github.io/" target="_blank" rel="noopener noreferrer">DTU-Bench results and project page</a></li></ol>
+        <nav class="series-navigation" aria-label="Weekly issue navigation"><p class="eyebrow">Weekly briefings</p><a class="series-topic" href="../blog.html#weekly-briefings">All weekly briefings</a><div class="series-links"><div><span>Previous issue</span><a href="embodied-ai-weekly-2026-11-20.html">From successful demos to sustained operation</a></div></div></nav>
+      </div></div></section>
+    </article>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <p>© 2026 1N Robotics. Build toward general intelligence for robots.</p>
+      <div class="footer-links">
+        <a href="https://github.com/1nrobotics/star-nav">GitHub</a><a href="../index.html">Home</a><a href="../product.html">Product</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></div>
+    </div>
+    <div class="container site-stats" aria-label="Site statistics">
+      <span><span>Site views</span> <strong data-site-views>—</strong></span>
+      <span>Since 12 Nov 2026</span>
+      <span><span>Counter by</span> <a href="https://busuanzi.ibruce.info/" target="_blank" rel="noopener noreferrer">Busuanzi</a></span>
+      <span data-stats-unavailable hidden>Count unavailable</span>
+    </div>
+  </footer>
+</body>
+</html>
