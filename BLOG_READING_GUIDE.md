@@ -25,7 +25,8 @@
 2. [BEVFormer → UniAD → WorldEngine 与 SimScale](posts/bevformer-uniad-worldengine-simscale-robotics.html) — 技术演进：从空间表征追到规划与交互数据生成
 3. [Compass 1：相机、几何标签与记忆](posts/compass1-camera-geometry-memory-navigation.html) — 系统分析：拆解导航系统、真机评测与剩余部署问题
 4. [ROAM：语义判断走向野外导航](posts/roam-vlm-risk-maps-quadruped-navigation.html) — 野外案例：把语义通行字段接到地图、导航与落脚，保留干预与开放边界
-5. [从 Pi3X 几何到持续导航：一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
+5. [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) — 工业案例：对照场地孪生、视觉增广、真机局部导航与全局规划
+6. [从 Pi3X 几何到持续导航：一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
 
 ### 数据采集与仿真
 
@@ -37,6 +38,7 @@
 2. [W0 之后的 Ropedia：Xperience 2 与可复用世界](posts/ropedia-xperience2-data-model-industry.html) — 后续分析：围绕采集、重建、数据复用与产业评测的后续分析
 3. [MuJoCo 4：仿真的产业价值](posts/mujoco-4-industrial-value.html) — 工程评估：通过集成、验证及真机试验成本判断仿真价值
 4. [Apple HALO：模块化合成数据管线](posts/apple-halo-humanoid-control-analysis.html) — 管线分析：拆解场景生成、渲染、动作训练及其迁移边界
+5. [NVIDIA 的神经视频渲染仿真路线](posts/nvidia-neural-rendering-cosmos-simulation.html) — 接续 HALO 的模块分工，比较实景重建、外观转换和交互预测的证据
 
 ### 世界动作模型
 
