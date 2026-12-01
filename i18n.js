@@ -5,6 +5,12 @@
   const DEFAULT_LANGUAGE = 'en';
 
   const entries = [
+    ["Article order", "Article order", "文章排序"],
+    ["By topic", "By topic", "按主题"],
+    ["Newest first", "Newest first", "最新优先"],
+    ["Oldest first", "Oldest first", "最早优先"],
+    ["Research archive", "Research archive", "研究归档"],
+    ["By publication date", "By publication date", "按发布日期"],
     ["A robot can learn from a generated clip, execute a grasp with a hand it has never trained on, and still keep moving toward the old goal after its instruction changes. This week’s evidence makes those three questions easier to test separately. The useful unit of comparison is the complete task under a stated setup, with the work required to get there attached.", "A robot can learn from a generated clip, execute a grasp with a hand it has never trained on, and still keep moving toward the old goal after its instruction changes. This week’s evidence makes those three questions easier to test separately. The useful unit of comparison is the complete task under a stated setup, with the work required to get there attached.", "机器人可以从生成视频里学动作，也可以换一只未经训练的手完成抓取，却仍可能在指令改了之后继续奔向旧目标。本期三项研究让这些问题更容易分开检验。真正值得比较的，是在明确条件下能否完成整个任务，以及为做到这一步花了多少工程成本。"],
     ["This briefing covers November 23 at 14:21 through November 30 at 14:21, 2026, Singapore time. Dates below refer to arXiv v1 submission records converted to Singapore time. Some project assets were online earlier. The results are author-reported, and we did not independently rerun the experiments.", "This briefing covers November 23 at 14:21 through November 30 at 14:21, 2026, Singapore time. Dates below refer to arXiv v1 submission records converted to Singapore time. Some project assets were online earlier. The results are author-reported, and we did not independently rerun the experiments.", "本期覆盖新加坡时间 2026 年 11 月 23 日 14:21 至 11 月 30 日 14:21。下文日期来自 arXiv v1 提交记录，已换算为新加坡时间。部分项目资产更早就已上线。实验结果由作者报告，我们没有独立复跑。"],
     ["1. DataForgeVLA tests the actions recovered from generated video", "1. DataForgeVLA tests the actions recovered from generated video", "1. DataForgeVLA 把生成视频里的动作送上真机"],

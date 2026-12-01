@@ -11,8 +11,9 @@
   <title>Robotics research blog | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/blog.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
-  <link rel="stylesheet" href="style.css?v=14" />
-  <script src="i18n.js?v=24" defer></script>
+  <link rel="stylesheet" href="style.css?v=15" />
+  <script src="i18n.js?v=25" defer></script>
+  <script src="blog-order.js?v=1" defer></script>
 
   <meta property="og:title" content="Robotics research blog | 1N Robotics" />
   <meta property="og:description" content="Technical reading paths and weekly briefings on robot navigation, data, world-action models, control, and agentic robotics" />
@@ -65,8 +66,18 @@
       <a href="#weekly-briefings"><span>Weekly briefings</span><span class="category-count">4</span></a>
     </nav>
 
+    <div class="container blog-order" id="blog-order-controls" hidden>
+      <label for="blog-order">Article order</label>
+      <select id="blog-order" aria-controls="technical-analysis weekly-briefings">
+        <option value="topic">By topic</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </div>
+
     <section id="technical-analysis" class="content-section blog-category-section" aria-labelledby="technical-heading">
-<div class="container section-heading blog-heading"><div><p class="eyebrow">Browse by research question</p><h2 id="technical-heading">Technical analysis</h2></div><a class="text-link" href="feed.xml">Follow via RSS <span aria-hidden="true">↗</span></a></div>
+<div class="container section-heading blog-heading"><div><p class="eyebrow">Research archive</p><h2 id="technical-heading">Technical analysis</h2></div><a class="text-link" href="feed.xml">Follow via RSS <span aria-hidden="true">↗</span></a></div>
+<div id="technical-by-topic">
 <div class="container research-intro"><p>Five reading paths connect the articles from foundations to engineering decisions. Follow the numbered sequence within a topic, or jump straight to the question you are working on.</p></div>
 <nav class="container research-topics" aria-label="Research topics">
 <a href="#spatial-navigation"><span>Spatial perception and navigation</span><span class="topic-count">6</span></a>
@@ -106,6 +117,11 @@
 <li><article class="research-post"><span class="research-post-number" aria-hidden="true">02</span><div><p class="research-post-meta"><span>Architecture study</span><time datetime="2026-11-07">November 7, 2026</time></p><h4><a href="posts/nvidia-agentic-wam-mot-dexterity-analysis.html">Agentic WAM, MoT, and dexterous control</a></h4><p class="research-post-summary">Inspect the interfaces between skill programs, world prediction, and fast control</p></div></article></li>
 <li><article class="research-post"><span class="research-post-number" aria-hidden="true">03</span><div><p class="research-post-meta"><span>Earlier perspective</span><time datetime="2026-11-07">November 7, 2026</time></p><h4><a href="posts/gpt6-astra-robotics-new-stack.html">GPT-6 Astra and the division of work in robotics</a></h4><p class="research-post-summary">The earlier perspective on general models, VLA/WAM policies, and control</p></div></article></li>
 </ol></section>
+</div>
+<div id="technical-by-date" class="container" hidden>
+  <h3 class="blog-date-heading" id="technical-date-heading">By publication date</h3>
+  <ol class="research-post-list research-post-list-by-date" aria-labelledby="technical-date-heading"></ol>
+</div>
 </section>
 
     <section id="weekly-briefings" class="content-section section-band blog-category-section" aria-labelledby="weekly-heading">
