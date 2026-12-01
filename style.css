@@ -922,6 +922,49 @@ footer {
   line-height: 1.5;
 }
 
+.blog-order:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.blog-order label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.blog-order select {
+  max-width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.94rem;
+}
+
+.blog-order select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.blog-date-heading {
+  margin: 0 0 1rem;
+  font-size: var(--text-subheading);
+}
+
+.research-post-list-by-date .research-post {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.research-post-list-by-date .research-post-number {
+  display: none;
+}
+
 /* Research articles follow a curated sequence within each topic. */
 .research-intro {
   color: var(--muted);
