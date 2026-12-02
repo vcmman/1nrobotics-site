@@ -59,7 +59,8 @@
 - NaVILA／视觉语言导航、推理与控制分层、周向感知、从部署中学习，在当前 Product 页面明确属于研发方向
 - 公开信息也出现 Turtle Control Box；没有进一步确认前，不将其与 StarNav 擅自等同或更名
 - 不恢复缺少公开依据的舰队看板、远程版本管理、发布门禁等产品承诺。产品修改的来源与审批记录见 [Product 文案记录](PRODUCT_PAGE_REVIEW.md)
-- 首页视频使用 YouTube ID `WpaQh2yI1fE`。更换视频时同时更新 `embed` 与循环参数中的 `playlist` ID；当前保留自动播放、静音和循环播放
+- 首页顶部视频使用 YouTube ID `WpaQh2yI1fE`。更换视频时同时更新 `embed` 与循环参数中的 `playlist` ID；当前保留自动播放、静音和循环播放
+- 首页下方的 Star Nav 开源展示嵌入 GitHub 项目页置顶的[概览视频](https://1nrobotics.github.io/star-nav/#overview)，由访客主动播放。配图、视频和演示入口与项目页同步
 - 官网营销文案使用“多机器人协同／Multi-robot coordination”，替代“车队运营／Fleet Operations”定位；研究文章涉及第三方系统的历史描述按原意保留，不暗中改写论文结论
 
 ## 低调的访问统计
