@@ -57,3 +57,7 @@
 ## 2026-11-19 新增：ROAM 与导航路线
 
 新增 [ROAM 价值分析](posts/roam-vlm-risk-maps-quadruped-navigation.html)，位于 Compass 1 与一年规划之间。Compass 1 补充语义地图这一互补接口；一年规划增加固定几何与控制后的语义消融建议。各篇没有把 ROAM 与 Compass 混排成功率，也没有主张联合系统已验证。本文明确区分 2024 实验、2025 博士论文详细记录、2026 期刊发表及最新代码，保留长程干预与假人实验的到达／接触双分母。
+
+## 2026-12-09 新增：驾驶与机器人导航比较
+
+新增 [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html)，放在 Idealworks COMPASS 与一年路线之间。衔接 BEVFormer／UniAD 的表征和规划分工、Compass 1 的几何与历史、Idealworks 的现场部署。保留两套系统的相机与路线先验、后训练和实测分母。NAVSIM 分数不与仿真导航成功率混排；双 5090 规划更新与机器人的输入采样分开。以 LightNav-0.5 官方资料核查模型名，不把固定高度零样本与加空中数据后的结果合并。

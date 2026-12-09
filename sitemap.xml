@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://1nrobotics.com/blog.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,4 +74,5 @@
   <url><loc>https://1nrobotics.com/posts/nvidia-neural-rendering-cosmos-simulation.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://1nrobotics.com/posts/idealworks-cosmos-compass-intralogistics-navigation.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://1nrobotics.com/posts/embodied-ai-weekly-2026-11-30.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://1nrobotics.com/posts/eponax-lightnav-driving-robot-navigation.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

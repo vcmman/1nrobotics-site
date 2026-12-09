@@ -1,6 +1,6 @@
 # 博客内容与研究分析记忆
 
-更新日期：2026-11-30
+更新日期：2026-12-09
 
 这份文档保存已经写过什么、分析了哪些工作、哪些结论必须连同条件保留，以及后续值得继续追的问题。它是选题与论证索引，不是重新验证过的最新事实库。以下概括来自仓库现有文章；模型名称、发布状态、数字、许可和代码开放情况在再次引用或更新时，都要回到原始来源重新核验。
 
@@ -8,7 +8,7 @@
 
 ## 阅读路线与文章关系
 
-技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（6）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（3）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
+技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（7）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（3）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
 
 综合比较、单模型研究与后续分析保持不同职责；本次调整目录和导航没有重新验证旧文实验或发布状态。新增文章应插入对应主题并更新相邻导航，不恢复倒序大杂烩。周报仍独立按日期倒序。
 
@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
+| 2026-12-09 | [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) | EponaX、LightNav-0.5、NAVSIM、Light World Engine | 真实日志与仿真数据扩展、迁移、轨迹生成与部署证据 |
 | 2026-11-30 | [第 49 周具身智能周报](posts/embodied-ai-weekly-2026-11-30.html) | DataForgeVLA、DexLatentWorld、DTU-Bench | 视频动作标签、跨手型后训练边界、动态指令与接管 |
 | 2026-11-30 | [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) | Idealworks iw.hub、Isaac Lab、MobilityGen、Cosmos Transfer 2.5、X-Mobility、COMPASS | 场地孪生、训练分工、真机归因、保护停机和工业试点 |
 | 2026-11-30 | [NVIDIA 的神经视频渲染仿真路线](posts/nvidia-neural-rendering-cosmos-simulation.html) | NuRec、DiffusionRenderer、Cosmos Transfer、Cosmos Sim-Bimanual | 视觉与物理分层、流式延迟、Idealworks 真机证据与试点成本 |
@@ -475,3 +476,12 @@
 - DTU-Bench：LIBERO 仿真协议，13 种已发布策略配置，无额外训练；目标物体变更对比原任务 95.8% 和更新目标 1.6% 平均最终成功，两个条件目标不同。脚本释放可能造成意外物体运动；应测达到新目标前的旧任务动作、持续满足、取消与安全接管
 
 来源：[DataForgeVLA](https://arxiv.org/html/2611.34287v1)、[DexLatentWorld](https://arxiv.org/html/2611.30907v1)、[DTU-Bench](https://arxiv.org/html/2611.34538v1)。
+
+## EponaX 与 LightNav-0.5：两种导航学习路线
+
+- EponaX 约 3.5 万小时真实驾驶日志、1,024 张 H20。六相机、DINO-Tok／MVTok、结构化路线、Qwen3-VL 2B 语言骨干。WALT 连续潜轨迹和 TrajLoop 逐层、逐步更新条件。预测训练抽样未来 1–20 秒，并给定记录自车位移，部署关闭外观／深度／语义预测头。NAVSIM 适配后 Flow-GRPO 更新 TrajDiT，实车与基准配置分别记录。
+- NAVSIM v1 91.9→92.5 PDMS，v2 navtest 91.8，navhard 两阶段 48.3 EPDMS。各分数不能视为任务成功率。上海四路线十二圈约 240 km，双 RTX 5090 维持 10 Hz；全部干预 64 次，安全相关 12 次，合并约 5 次／百公里，R1 10.3。全层与末层单圈 9 对 76 次干预，交通随圈变化，不能外推效应。HSD 量产配置和 EponaX 原型分开，未找到 EponaX 策略权重。
+- LightNav-0.5 结合实景重建与程序化训练场景，约 2 万小时为仿真导航后训练。本体约束入提示，Qwen3.5 4B 加指向、三级 RVQ 和路点解码。10 Hz 为 RGB 输入和路点间隔，Habitat 默认执行三个路点再推理。全景 R2R／RxR 79.5%／85.3%，单针孔 76.0%／82.2%。无人机验证定高零样本 28.6%，加空中数据 61.9%，均仿真。真机长程示范依赖第三方地图逐转向文本，未提供完整实测分母。权重可获取，商业许可阈值按原文核查。
+- 机器人跟进建议分别固定回合预算比较环境覆盖，以及固定数据和推理预算比较预测监督，再用完整任务、干预、过期指令与尾部延迟衡量。连到 BEVFormer／UniAD、Compass 1、Idealworks COMPASS。未独立复跑报告指标。
+
+来源：[EponaX](https://arxiv.org/html/2611.35081v1)、[LightNav-0.5 官方技术文章](https://www.lightorigins.com/en/blog/lightnav-0.5)、[LightNav-0.5 模型卡与权重](https://huggingface.co/LightOriginsHQ/LightNav-0.5)。

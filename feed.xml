@@ -5,8 +5,16 @@
     <link>https://1nrobotics.com/blog.html</link>
     <description>Weekly briefings and technical analysis on embodied intelligence, data, robot learning, and deployment.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 14:25:06 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:04:00 +0800</lastBuildDate>
     <atom:link href="https://1nrobotics.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>EponaX and LightNav-0.5: two paths from camera input to navigation</title>
+      <link>https://1nrobotics.com/posts/eponax-lightnav-driving-robot-navigation.html</link>
+      <guid isPermaLink="true">https://1nrobotics.com/posts/eponax-lightnav-driving-robot-navigation.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:04:00 +0800</pubDate>
+      <category>Technical analysis</category>
+      <description>How driving logs, simulated worlds, and trajectory models shape what cars and robots can do</description>
+    </item>
     <item>
       <title>From generated actions to changing goals</title>
       <link>https://1nrobotics.com/posts/embodied-ai-weekly-2026-11-30.html</link>
