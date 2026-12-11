@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="description" content="Dex-DAgger, EMBODY and MOCNav test three ways to get better evidence from a correction, a human recording and a second view" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="1N Robotics" />
+  <title>What counts as useful robot experience? | 1N Robotics</title>
+  <link rel="canonical" href="https://1nrobotics.com/posts/embodied-ai-weekly-2026-12-11.html" />
+  <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
+  <link rel="stylesheet" href="../style.css?v=16" />
+  <script src="../i18n.js?v=28" defer></script>
+
+  <meta property="og:title" content="What counts as useful robot experience?" />
+  <meta property="og:description" content="Dex-DAgger, EMBODY and MOCNav test three ways to get better evidence from a correction, a human recording and a second view" />
+  <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
+  <meta property="og:url" content="https://1nrobotics.com/posts/embodied-ai-weekly-2026-12-11.html" />
+  <meta property="og:type" content="article" />
+  <script src="../site-stats.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="brand-link"><img src="../logo-images/logo-old.png" alt="1N Robotics Logo" class="logo" /><span class="brand-wordmark">1N Robotics</span></a>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../product.html">Product</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="mailto:contact@1nrobotics.com" class="nav-cta">Contact</a>
+        <button class="language-switch" type="button" data-language-toggle aria-label="切换到中文">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="page-hero article-hero">
+        <div class="container narrow">
+          <p class="eyebrow">Embodied AI Weekly · Week 50</p>
+          <h1>What counts as useful robot experience?</h1>
+          <p class="lead article-deck">Dex-DAgger, EMBODY and MOCNav test three ways to get better evidence from a correction, a human recording and a second view</p>
+          <p class="post-meta"><time datetime="2026-12-11">December 11, 2026</time> · <span>7 min read</span> · <span>1N Robotics</span></p>
+        </div>
+      </header>
+      <section class="content-section">
+        <div class="container narrow">
+          <div class="article-body">
+            <p>The thumb starts turning a screwdriver, but the tool slips before the turn is complete. A clean demonstration from the starting pose teaches the turn. A correction made as the tool begins to slip can teach how to save it. This week’s strongest physical result compares those two kinds of data directly. Two other preprints ask what extra evidence makes a human recording executable or gives a navigation system enough confidence to stop.</p>
+            <div class="article-callout"><p>This issue covers December 4 at 18:01 through December 11 at 18:01, 2026, Singapore time. The dates below are arXiv v1 submission dates converted to Singapore time. Success rates are reported by the authors. The pilot tests are proposals from 1N Robotics.</p></div>
+            <h2>Dex-DAgger teaches recovery where the policy actually fails</h2>
+            <p>The December 7 preprint uses an actuated glove matched to 16 of the SharpaWave hand’s 22 joints. In autonomous motion the glove follows the policy’s joint targets. During a correction the glove commands the robot hand while the world-action model (WAM) keeps computing its intended action. The operator feels both a pull toward that intended action and estimated contact feedback from the robot. That makes it possible to adjust a finger during an ongoing grasp and ease it back before returning control. The glove controller runs at 100 Hz. The paper’s controller rate does not measure the full camera-to-actuation delay. <a href="#w50-source-1">[1]</a> <a href="#w50-source-2">[2]</a></p>
+            <p>On six physical tasks with one robot and one GR00T 2 policy family, average end-to-end success went from 29% for the task-post-trained base to 69% after adding one round of 20 corrective episodes per task and retraining. With the same number of extra episodes, adding demonstrations reached 30%, and using the same glove for full takeover reached 48%. The paper reports 20 evaluation trials per condition. The episode counts are matched. Operator time is not, and the task-specific hardware, training and reset costs still matter. NVIDIA’s project page listed the glove hardware files and code as forthcoming at review. <a href="#w50-source-1">[1]</a> <a href="#w50-source-2">[2]</a></p>
+            <p>Our next test would compare both approaches at equal operator time. Start with a failure the existing policy almost recovers from. Compare correction and additional demonstrations under equal human time, and count resets, drops and interventions during later autonomous trials. A task that needs an entirely new grasp strategy may benefit more from an additional demonstration than from a correction constrained to the current motion. <a href="#w50-source-1">[1]</a></p>
+            <h2>EMBODY turns a recording into a candidate motion</h2>
+            <p>A December 7 preprint starts from one Aria Gen 2 recording for a task. It uses RGB, a front stereo pair, estimated camera poses and hand landmarks. The pipeline reconstructs the human and the object in a common metric frame, then fits a collision model. An offline agent revises candidate mass, friction and joint structure, while MuJoCo checks whether the robot can reproduce the observed object motion within its torque limits. A trajectory optimizer solves the hand–object interaction before reconciling the whole body. Several physical parameter settings can explain the same visible motion when forces go unmeasured. <a href="#w50-source-3">[3]</a></p>
+            <p>With scenes, references and costs held fixed, the decoupled optimizer completed 57 of 60 simulated runs versus 29 of 60 for whole-body optimization. The set mixes four Aria recordings with eight clips from the existing HUMOTO motion-capture dataset. In the paper’s separate hardware demonstration, a reinforcement-learning tracker followed the optimized reference and pushed a cart on a Unitree G1. That is one reported hardware task, with no aggregate physical success rate. HUMOTO’s public repository offers a subset, with its own access requirements for the full dataset. The paper does not provide a full cost per accepted trajectory. <a href="#w50-source-3">[3]</a> <a href="#w50-source-4">[4]</a></p>
+            <p>This is a credible way to generate candidate motions for tasks such as carrying and opening. A pilot should check whether a trajectory still works after changing the floor friction, cart load or hinge resistance. Log the time spent repairing assets and rejecting trajectories alongside capture time. That is where a cheaper recording can turn into an expensive data pipeline. <a href="#w50-source-3">[3]</a></p>
+            <h2>MOCNav checks whether another view agrees</h2>
+            <p>The December 8 preprint tackles a familiar stopping error in zero-shot object-goal navigation. A robot sees the same armchair repeatedly and mistakes it for a couch. MOCNav stores target and competing category evidence by viewing direction so that repeated coverage of one direction cannot keep increasing geometric support. A different view can revise the candidate before the robot commits to stopping. This is online object memory within a search, with no cross-session or moved-object result reported. <a href="#w50-source-5">[5]</a></p>
+            <p>On 1,000 simulated HM3D-v2 episodes, holding SAM 3.1 fixed, multi-view verification raises success from 80.1% to 83.5% and success weighted by path length (SPL) from 40.6% to 42.2%. The strongest configuration reports 384 ms mean perception time per step. With the lighter YOLOv7, Grounding DINO and MobileSAM pipeline, the verifier raises success from 74.8% to 76.2% at 132 ms reported perception time per step. These are perception times in the authors’ evaluation, with route execution and actual task time to be measured separately. The August AECNav paper already reports 84.7% and 45.3% on HM3D-v2 under its own setup. The most useful evidence here is the paired front-end ablation. <a href="#w50-source-5">[5]</a> <a href="#w50-source-6">[6]</a></p>
+            <p>For a physical navigator, we would reserve the extra view for close competitors or uncertain stops. Keep the detector and route planner fixed, then compare wrong stops, time spent verifying, and total completion time in corridors where only some viewing angles are reachable. <a href="#w50-source-5">[5]</a></p>
+            <h2>What to carry into a pilot</h2>
+            <div class="comparison-table-wrap" role="region" tabindex="0" aria-label="Pilot measurements"><table class="comparison-table">
+            <thead><tr>
+            <th scope="col">Change to test</th>
+            <th scope="col">Hold fixed</th>
+            <th scope="col">Count every time</th>
+            </tr></thead><tbody>
+            <tr><td>Collect a correction during a slip</td>
+            <td>Robot, task, starting policy and operator time</td>
+            <td>Complete success, drops, resets and subsequent takeovers</td>
+            </tr>
+            <tr><td>Retarget a wearable recording</td>
+            <td>Task tolerances and downstream tracker</td>
+            <td>Asset repair time, rejected motions and physical completion</td>
+            </tr>
+            <tr><td>Verify the goal from another view</td>
+            <td>Detector, planner and stop rule</td>
+            <td>Wrong stops, additional travel and wall-clock time</td>
+            </tr></tbody></table></div>
+            <p>Start with Dex-DAgger’s matched-data experiment if a dexterous policy already exists. For human video, treat the recovered trajectory as a proposal that has to pass physical checks. For navigation, test a second view at the point where it can change a stop decision. Across all three, count the total human and machine time required to produce one successful autonomous task. That is the cost that survives a move from the lab to the floor.</p>
+            <h2>Related analysis</h2>
+            <ul>
+            <li><a href="nvidia-gr00t-2-wam-analysis.html">GR00T 2: adaptation, recovery, and runtime</a></li>
+            <li><a href="roam-vlm-risk-maps-quadruped-navigation.html">ROAM: semantic judgment meets field navigation</a></li>
+            </ul>
+            <h2>Primary sources</h2>
+            <ol class="source-list">
+            <li id="w50-source-1"><a href="https://arxiv.org/html/2612.10550v1" target="_blank" rel="noopener noreferrer">Dex-DAgger v1, method and physical evaluation</a></li>
+            <li id="w50-source-2"><a href="https://research.nvidia.com/labs/gear/dex-dagger/" target="_blank" rel="noopener noreferrer">Dex-DAgger project, examples and release status</a></li>
+            <li id="w50-source-3"><a href="https://arxiv.org/html/2612.10702v1" target="_blank" rel="noopener noreferrer">EMBODY v1, reconstruction and trajectory optimization</a></li>
+            <li id="w50-source-4"><a href="https://github.com/adobe-research/humoto" target="_blank" rel="noopener noreferrer">HUMOTO data access and licensing</a></li>
+            <li id="w50-source-5"><a href="https://arxiv.org/html/2612.12386v1" target="_blank" rel="noopener noreferrer">MOCNav v1, protocol and paired ablations</a></li>
+            <li id="w50-source-6"><a href="https://arxiv.org/html/2608.10817v2" target="_blank" rel="noopener noreferrer">AECNav, August reference for HM3D-v2</a></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <p>© 2026 1N Robotics. Build toward general intelligence for robots.</p>
+      <div class="footer-links">
+        <a href="https://github.com/1nrobotics/star-nav">GitHub</a><a href="../index.html">Home</a><a href="../product.html">Product</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></div>
+    </div>
+    <div class="container site-stats" aria-label="Site statistics">
+      <span><span>Site views</span> <strong data-site-views>—</strong></span>
+      <span>Since 12 Nov 2026</span>
+      <span><span>Counter by</span> <a href="https://busuanzi.ibruce.info/" target="_blank" rel="noopener noreferrer">Busuanzi</a></span>
+      <span data-stats-unavailable hidden>Count unavailable</span>
+    </div>
+  </footer>
+</body>
+</html>

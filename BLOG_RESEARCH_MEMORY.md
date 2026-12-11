@@ -1,6 +1,6 @@
 # 博客内容与研究分析记忆
 
-更新日期：2026-12-09
+更新日期：2026-12-11
 
 这份文档保存已经写过什么、分析了哪些工作、哪些结论必须连同条件保留，以及后续值得继续追的问题。它是选题与论证索引，不是重新验证过的最新事实库。以下概括来自仓库现有文章；模型名称、发布状态、数字、许可和代码开放情况在再次引用或更新时，都要回到原始来源重新核验。
 
@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
+| 2026-12-11 | [第 50 周具身智能周报](posts/embodied-ai-weekly-2026-12-11.html) | Dex-DAgger、EMBODY、MOCNav | 纠错回合、视频到仿真轨迹、多视角复核及实际部署成本 |
 | 2026-12-09 | [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) | EponaX、LightNav-0.5、NAVSIM、Light World Engine | 真实日志与仿真数据扩展、迁移、轨迹生成与部署证据 |
 | 2026-11-30 | [第 49 周具身智能周报](posts/embodied-ai-weekly-2026-11-30.html) | DataForgeVLA、DexLatentWorld、DTU-Bench | 视频动作标签、跨手型后训练边界、动态指令与接管 |
 | 2026-11-30 | [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) | Idealworks iw.hub、Isaac Lab、MobilityGen、Cosmos Transfer 2.5、X-Mobility、COMPASS | 场地孪生、训练分工、真机归因、保护停机和工业试点 |
@@ -485,3 +486,14 @@
 - 机器人跟进建议分别固定回合预算比较环境覆盖，以及固定数据和推理预算比较预测监督，再用完整任务、干预、过期指令与尾部延迟衡量。连到 BEVFormer／UniAD、Compass 1、Idealworks COMPASS。未独立复跑报告指标。
 
 来源：[EponaX](https://arxiv.org/html/2611.35081v1)、[LightNav-0.5 官方技术文章](https://www.lightorigins.com/en/blog/lightnav-0.5)、[LightNav-0.5 模型卡与权重](https://huggingface.co/LightOriginsHQ/LightNav-0.5)。
+
+## 第 50 周：什么样的机器人经验真正有用？
+
+回顾 2026-12-04 18:01 至 2026-12-11 18:01（Asia/Singapore）。三项为当周 arXiv v1，HUMOTO 与 AECNav 是既有参照。
+
+- Dex‑DAgger，12 月 7 日：16 关节主动手套对应 SharpaWave 22 关节中的 16 个，控制器 100 Hz。柔顺纠错中策略持续算目标，手套驱动真机并反馈策略意图与估计接触。六项任务，同任务后训练 GR00T 2 基础 29%，追加同量示范 30%，同手套接管 48%，柔顺纠错 69%。每任务追加 20 条/轮，论文报告各评测条件 20 次，匹配回合数，未匹配操作员时间。硬件与代码项目页仍标待发布。
+- EMBODY，12 月 7 日：Aria Gen 2 米制几何、物体轨迹及手关键点。智能体离线修改碰撞与候选物理参数，MuJoCo 校验扭矩下的可行性。分解轨迹优化 57/60 对 29/60 是仿真消融，四段眼镜数据和八段既有 HUMOTO 动捕片段。G1 真机推车是单项展示，由 RL 跟踪器执行，无跨任务成功率。摩擦和质量不是由录像唯一辨识。
+- MOCNav，12 月 8 日：固定 SAM 3.1，HM3D‑v2 仿真 1,000 回合 80.1→83.5 SR，40.6→42.2 SPL，平均感知 384 ms/步。较轻前端为 74.8→76.2 SR、132 ms/步。均为感知耗时，无真机端到端延迟和跨次重访证据。8 月 AECNav 自有协议 84.7 SR / 45.3 SPL，避免转述全榜夺冠。
+- 1N Robotics 判断：优先在同操作员预算下对照示范与纠错，按合格轨迹计入仿真资产修复和淘汰，导航复核按错停率与墙钟耗时共同验收。未独立复现。
+
+来源：[Dex‑DAgger](https://arxiv.org/html/2612.10550v1)、[EMBODY](https://arxiv.org/html/2612.10702v1)、[HUMOTO 数据](https://github.com/adobe-research/humoto)、[MOCNav](https://arxiv.org/html/2612.12386v1)。
