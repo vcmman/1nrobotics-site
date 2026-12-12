@@ -1,6 +1,6 @@
 # 技术博客阅读与归档指南
 
-更新日期：2026-12-09
+更新日期：2026-12-12
 
 技术分析按主题与阅读顺序组织；发布日期保留原值。以下目录记录技术分析的主题阅读顺序。主题与序号用于导航，不代表模型排名。11 月 16 日另完成一轮全篇论证一致性审校，并针对高风险表述回查原始资料；范围、修正与逐篇关系见 [内容审校记录](BLOG_CONTENT_REVIEW.md)。这不等于独立复现全部实验。周报继续独立归档，默认按日期倒序排列。
 
@@ -28,7 +28,8 @@
 4. [ROAM：语义判断走向野外导航](posts/roam-vlm-risk-maps-quadruped-navigation.html) — 野外案例：把语义通行字段接到地图、导航与落脚，保留干预与开放边界
 5. [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) — 工业案例：对照场地孪生、视觉增广、真机局部导航与全局规划
 6. [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) — 横向比较：把驾驶日志、程序化场景、动作接口与实测条件放到同一条分析链
-7. [从 Pi3X 几何到持续导航：一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
+7. [从 VLMaps 到机器人使用智能体与导航 VLA](posts/vlmaps-rua-navigation-vla.html) — 室内系统比较：把地图查询、跨次记忆和到达复核接到可替换的导航执行器
+8. [从 Pi3X 几何到持续导航：一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
 
 ### 数据采集与仿真
 

@@ -1,6 +1,6 @@
 # 博客内容与研究分析记忆
 
-更新日期：2026-12-11
+更新日期：2026-12-12
 
 这份文档保存已经写过什么、分析了哪些工作、哪些结论必须连同条件保留，以及后续值得继续追的问题。它是选题与论证索引，不是重新验证过的最新事实库。以下概括来自仓库现有文章；模型名称、发布状态、数字、许可和代码开放情况在再次引用或更新时，都要回到原始来源重新核验。
 
@@ -8,7 +8,7 @@
 
 ## 阅读路线与文章关系
 
-技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（7）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（3）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
+技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（8）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（3）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
 
 综合比较、单模型研究与后续分析保持不同职责；本次调整目录和导航没有重新验证旧文实验或发布状态。新增文章应插入对应主题并更新相邻导航，不恢复倒序大杂烩。周报仍独立按日期倒序。
 
@@ -16,6 +16,7 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
+| 2026-12-12 | [从 VLMaps 到机器人使用智能体与导航 VLA](posts/vlmaps-rua-navigation-vla.html) | VLMaps、OneMap、HOV‑SG、OVI‑MAP、SuperNav‑1.5、AECNav、LightNav‑0.5、DualVLN、Qwen‑RobotNav | 语义建图、跨次记忆、目标复核、技能式导航与学习型策略，及同条件真机验证方案 |
 | 2026-12-11 | [第 50 周具身智能周报](posts/embodied-ai-weekly-2026-12-11.html) | Dex-DAgger、EMBODY、MOCNav | 纠错回合、视频到仿真轨迹、多视角复核及实际部署成本 |
 | 2026-12-09 | [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) | EponaX、LightNav-0.5、NAVSIM、Light World Engine | 真实日志与仿真数据扩展、迁移、轨迹生成与部署证据 |
 | 2026-11-30 | [第 49 周具身智能周报](posts/embodied-ai-weekly-2026-11-30.html) | DataForgeVLA、DexLatentWorld、DTU-Bench | 视频动作标签、跨手型后训练边界、动态指令与接管 |
@@ -497,3 +498,14 @@
 - 1N Robotics 判断：优先在同操作员预算下对照示范与纠错，按合格轨迹计入仿真资产修复和淘汰，导航复核按错停率与墙钟耗时共同验收。未独立复现。
 
 来源：[Dex‑DAgger](https://arxiv.org/html/2612.10550v1)、[EMBODY](https://arxiv.org/html/2612.10702v1)、[HUMOTO 数据](https://github.com/adobe-research/humoto)、[MOCNav](https://arxiv.org/html/2612.12386v1)。
+
+
+## 从 VLMaps 到 RUA 与导航 VLA
+
+- VLMaps 的预训练视觉语言特征按深度和位姿投影，适合观测覆盖内的语言查询。VLFM／SG‑Nav 补未知空间搜索。OneMap 有可复现的单目标和多目标评测，报告 Jetson AGX Orin 真机运行。HOV‑SG／OVI‑MAP 区分对象几何、语义特征与空间关系，实例级索引可配合关键帧留证
+- SuperNav‑1.5 在 Habitat‑GS 150 个单目标任务中，第二次换起点对照无记忆／有记忆，SR 78%→82%，SPL 0.4364→0.5022。同文 HM3D‑OVON 78.33% 是 120 任务、500 步、1 米显式 STOP，且三个不可达任务记为成功。两项均为仿真作者报告，不能外推物体搬动或长期真机可靠性
+- AECNav 在 HM3D‑v2 的 1,000 个固定六类任务为 84.7% SR、45.3% SPL，去掉证据融合为 71.9% SR。Go2＋D455 四处室内环境、八类目标为 38/40，外接工作站约 197 ms/决策。MOCNav 对按视角去重有参考价值，动态记忆的重找实验另看 DovSG／EvoNav‑Bench
+- LightNav‑0.5 的 20,000 小时为作者披露的约数与后训练口径。R2R‑CE／RxR‑CE 全景结果 79.5%／85.3% 是路线跟随；HM3D‑OVON val-unseen 单前视 53.8% SR／29.6% SPL、全景 58.0%／34.8%。StopWatch 的 69.6% 与理想目标信息 91.6% 使用清洗后的 2,309 条与 0.25 米规则。LightNav‑0.5 全景在清洗口径报告 76.1%，注意视觉覆盖差异。HarnessVLN 的 59.3%／36.6% 则是 3,000 条、RGB‑D、500 步与 1 米口径
+- RUA 方案是上层架构。可让学习型 VLA 作为执行技能，把目标验证、地图和任务进度留在策略之外。Qwen‑RobotNav 的任务模式与相机／上下文控制是现有接口案例。StarNav 组合只是提案，保持与 Compass 1 学习历史表征、ROAM 显式风险图的证据边界。试点可用 OneMap 打底，比较首次到访、换起点、目标搬动以及多目标约束，记录完整成功、错停、接管、恢复、p95 延迟和全任务成本
+
+来源：[VLMaps](https://vlmaps.github.io/)、[OneMap](https://github.com/KTH-RPL/OneMap)、[SuperNav‑1.5](https://arxiv.org/html/2611.29912v1)、[AECNav](https://arxiv.org/html/2608.10817v1)、[LightNav‑0.5](https://github.com/lightorigins/LightNav-0.5)、[Qwen‑RobotNav](https://arxiv.org/html/2606.18112v1)。
