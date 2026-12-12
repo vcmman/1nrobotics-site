@@ -7,13 +7,13 @@
   <meta name="description" content="A technical comparison of predictive architectures, human and UMI data, camera alignment, benchmark protocols, and the post-training needed to make a world-action model work on a real robot." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="1N Robotics" />
-  <title>From HumanWAM to GR00T 2: world-action models, data, and deployment | 1N Robotics</title>
+  <title>HumanWAM vs GR00T 2: architecture, data, and deployment | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/posts/humanwam-groot2-wam-comparison.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=27" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
-  <meta property="og:title" content="From HumanWAM to GR00T 2: world-action models, data, and deployment" />
+  <meta property="og:title" content="HumanWAM vs GR00T 2: architecture, data, and deployment" />
   <meta property="og:description" content="A technical comparison of predictive architectures, human and UMI data, camera alignment, benchmark protocols, and the post-training needed to make a world-action model work on a real robot." />
   <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
   <meta property="og:url" content="https://1nrobotics.com/posts/humanwam-groot2-wam-comparison.html" />
@@ -42,7 +42,7 @@
       <header class="page-hero article-hero">
         <div class="container narrow">
           <p class="eyebrow">Technical analysis · World-action models</p>
-          <h1>From HumanWAM to GR00T 2: world-action models, data, and deployment</h1>
+          <h1>HumanWAM vs GR00T 2: architecture, data, and deployment</h1>
           <p class="lead article-deck">A technical comparison of predictive architectures, human and UMI data, camera alignment, benchmark protocols, and the post-training needed to make a world-action model work on a real robot.</p>
           <p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 34 min read · 1N Robotics</p>
         </div>
@@ -51,10 +51,11 @@
       <section class="content-section">
         <div class="container narrow">
           <div class="article-body">
-<p class="caption"><span>Companion analysis</span> · <a href="agentic-robotics-nvidia-rsi-tinyastral.html">Why agentic robotics is accelerating: NVIDIA's loops and TinyAstral's RSI</a></p>
+<p class="caption"><span>Companion analysis</span> · <a href="agentic-robotics-nvidia-rsi-tinyastral.html">Policy improvement and runtime recovery</a></p>
 <p>A connector misses its socket by a few millimetres. The language instruction was understood; the grasp looked sensible. The remaining problem is how the scene will change as the hand approaches, and whether the next action can correct that change. World-action models try to learn this relationship. Their industrial value will depend on how cheaply it can be adapted and closed into a reliable feedback loop.</p>
 <p>HumanWAM and GR00T 2 approach that problem from different experimental priorities. HumanWAM makes data alignment, human pretraining, and visual goals unusually inspectable. GR00T 2 exposes more of the path from mixed pretraining to embodiment adaptation, reinforcement learning, and an agent-assisted runtime. We compare those choices, rather than treating a larger corpus or a higher percentage as an answer by itself. <a href="#wam-source-1" aria-label="Source 1">[1]</a> <a href="#wam-source-3" aria-label="Source 3">[3]</a> <a href="#wam-source-4" aria-label="Source 4">[4]</a></p>
 <p>Evidence is frozen at 12 November 2026: the GR00T 2 whitepaper and Open-HumanWAM v2 are the principal references. “Reported” below means author-reported results, not our reproduction. Engineering recommendations and the final outlook are our interpretation. A missing result means no matched result was established from the reviewed sources, not a zero score. <a href="#wam-source-2" aria-label="Source 2">[2]</a> <a href="#wam-source-3" aria-label="Source 3">[3]</a></p>
+            <ul><li><a href="#data">Compare the human, UMI and robot datasets</a></li><li><a href="#benchmarks">Check which benchmark results are comparable</a></li><li><a href="#posttraining">Choose between demonstrations, RL and self-imitation</a></li></ul>
 <h2 id="definition">1. What changes when a policy also predicts the world?</h2>
 <p>A conventional vision-language-action policy models actions from observations, language, and state. A WAM additionally learns a future-world target. In a generative WAM, actions and future observations can share a conditional distribution. This supplies predictive supervision that encourages consistency between the learned outputs; it is not an explicit physical constraint. Whether that supervision improves control needs a matched ablation. It does not guarantee a causally correct simulator, force estimation, or safe exploration.</p>
 <div class="wam-equation"><code>VLA: p(A | O, L, s)<br>WAM: p(O+, A | O, L, s, g?)<br>L = λvideo Lvideo + λaction Laction</code></div>

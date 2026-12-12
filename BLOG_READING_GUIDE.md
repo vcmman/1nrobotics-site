@@ -22,16 +22,16 @@
 
 建立几何证据，连接决策，再规划导航试点
 
-1. [DUSt3R → Pi3X → MapAnything，与 ViewCrafter](posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html) — 几何基础：使用重建世界前，先区分观测几何与生成外观
-2. [BEVFormer → UniAD → WorldEngine 与 SimScale](posts/bevformer-uniad-worldengine-simscale-robotics.html) — 技术演进：从空间表征追到规划与交互数据生成
-3. [Compass 1：相机、几何标签与记忆](posts/compass1-camera-geometry-memory-navigation.html) — 系统分析：拆解导航系统、真机评测与剩余部署问题
-4. [ROAM：语义判断走向野外导航](posts/roam-vlm-risk-maps-quadruped-navigation.html) — 野外案例：把语义通行字段接到地图、导航与落脚，保留干预与开放边界
+1. [三维重建与生成的边界](posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html) — 几何基础：使用重建世界前，先区分观测几何与生成外观
+2. [自动驾驶如何学习示范之外的状态](posts/bevformer-uniad-worldengine-simscale-robotics.html) — 技术演进：从空间表征追到规划与交互数据生成
+3. [Compass 1 的视觉记忆](posts/compass1-camera-geometry-memory-navigation.html) — 系统分析：拆解导航系统、真机评测与剩余部署问题
+4. [ROAM 如何让四足机器人判断山路上哪里能走？](posts/roam-vlm-risk-maps-quadruped-navigation.html) — 野外案例：把语义通行字段接到地图、导航与落脚，保留干预与开放边界
 5. [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) — 工业案例：对照场地孪生、视觉增广、真机局部导航与全局规划
-6. [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) — 横向比较：把驾驶日志、程序化场景、动作接口与实测条件放到同一条分析链
-7. [从 VLMaps 到机器人使用智能体与导航 VLA](posts/vlmaps-rua-navigation-vla.html) — 室内系统比较：把地图查询、跨次记忆和到达复核接到可替换的导航执行器
+6. [EponaX 与 LightNav-0.5，汽车和机器人各从哪里学会选路？](posts/eponax-lightnav-driving-robot-navigation.html) — 横向比较：把驾驶日志、程序化场景、动作接口与实测条件放到同一条分析链
+7. [VLMaps 与会过期的空间记忆](posts/vlmaps-rua-navigation-vla.html) — 室内系统比较：把地图查询、跨次记忆和到达复核接到可替换的导航执行器
 8. [OpenFlyV2 与 LightNav‑0.5：两条无人机导航路线](posts/openflyv2-lightnav-aerial-navigation.html) — 空中导航：接续 LightNav 地面比较，加入空中数据、定高真机与三维动作的对照
-9. [空中 VLN 综述：从高飞团队出发，读懂五篇代表论文](posts/aerial-vln-fei-gao-five-papers.html) — 综述：沿高飞团队的技术路线，对照五篇空中 VLN 论文的接口与证据
-10. [从 Pi3X 几何到持续导航：一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
+9. [VLN-AR 与另外四种空中导航方案](posts/aerial-vln-fei-gao-five-papers.html) — 综述：沿高飞团队的技术路线，对照五篇空中 VLN 论文的接口与证据
+10. [Pi3X 与持续导航的一年规划](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
 
 ### 数据采集与仿真
 
@@ -39,8 +39,8 @@
 
 从可用示范出发，考察数据工厂与合成训练
 
-1. [Specialist 与 UMI 数据采集路线](posts/umi-specialist-data-collection-device-comparison.html) — 设备比较：从同步、感知、成本与机器人执行比较十三种接口
-2. [W0 之后的 Ropedia：Xperience 2 与可复用世界](posts/ropedia-xperience2-data-model-industry.html) — 后续分析：围绕采集、重建、数据复用与产业评测的后续分析
+1. [13 款 UMI 设备与 Specialist](posts/umi-specialist-data-collection-device-comparison.html) — 设备比较：从同步、感知、成本与机器人执行比较十三种接口
+2. [Ropedia Xperience 2 如何把人类示范对齐到三维场景？](posts/ropedia-xperience2-data-model-industry.html) — 后续分析：围绕采集、重建、数据复用与产业评测的后续分析
 3. [MuJoCo 4：仿真的产业价值](posts/mujoco-4-industrial-value.html) — 工程评估：通过集成、验证及真机试验成本判断仿真价值
 4. [Apple HALO：模块化合成数据管线](posts/apple-halo-humanoid-control-analysis.html) — 管线分析：拆解场景生成、渲染、动作训练及其迁移边界
 5. [NVIDIA 的神经视频渲染仿真路线](posts/nvidia-neural-rendering-cosmos-simulation.html) — 接续 HALO 的模块分工，比较实景重建、外观转换和交互预测的证据
@@ -53,7 +53,7 @@
 
 1. [HumanWAM 对比 GR00T 2：架构、数据与部署](posts/humanwam-groot2-wam-comparison.html) — 建议先读：总览 WAM 流派、可比基准与后训练选择
 2. [HumanScale 与 HumanWAM：人类数据路线](posts/humanscale-humanwam-analysis.html) — 专题研究：人类视频扩展与机器人对齐
-3. [GR00T 2：适配、恢复与运行时](posts/nvidia-gr00t-2-wam-analysis.html) — 模型深析：在跨模型比较后，深入 NVIDIA 系统的工程细节
+3. [GR00T 2 的任务适配与失败恢复](posts/nvidia-gr00t-2-wam-analysis.html) — 模型深析：在跨模型比较后，深入 NVIDIA 系统的工程细节
 4. [Ropedia W0：数据与跨本体预测](posts/ropedia-w0-data-model-analysis.html) — 模型与数据研究：理解后续 Xperience 2 分析所需的 W0 基础
 
 ### 控制与灵巧操作
@@ -63,8 +63,8 @@
 从全身精度走向接触、抓取与灵巧手学习
 
 1. [Anchor1、SONIC 与 SuperMimic](posts/anchor1-sonic-supermimic-control-analysis.html) — 控制比较：比较跟踪接口、动作数据、精度与训练成本
-2. [SuperMimic 的前世今生](posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html) — 训练与复现：从动力学梯度到分钟级基准和 Apple Silicon
-3. [从 Sharpa 看 CoRL 2026 灵巧操作](posts/corl-2026-dexterous-hands-sharpa.html) — 研究综述：借助共同硬件，比较数据、接触与学习选择
+2. [从 SuperMimic 到 MacMimic，训练加速省下了什么？](posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html) — 训练与复现：从动力学梯度到分钟级基准和 Apple Silicon
+3. [CoRL 2026 哪些灵巧策略用到了触觉？](posts/corl-2026-dexterous-hands-sharpa.html) — 研究综述：借助共同硬件，比较数据、接触与学习选择
 
 ### Agentic 机器人
 
@@ -72,10 +72,10 @@
 
 区分任务智能体、预测策略与改进它们的反馈循环
 
-1. [Agentic 机器人：NVIDIA 与 TinyAstral](posts/agentic-robotics-nvidia-rsi-tinyastral.html) — 系统总览：从系统层面理解导航、操作与策略迭代开发
+1. [开发时改策略，运行时做恢复](posts/agentic-robotics-nvidia-rsi-tinyastral.html) — 系统总览：从系统层面理解导航、操作与策略迭代开发
 2. [RUA 兴起之后，VLA 和 WAM 还值得研究吗？](posts/robot-use-agents-vla-wam-research.html) — 阶段综述：从工具调用、低延迟后训练和接管数据，检验 RUA、VLA 与 WAM 的互补边界
-3. [Agentic WAM、MoT 与灵巧控制](posts/nvidia-agentic-wam-mot-dexterity-analysis.html) — 架构研究：检查技能程序、世界预测与快速控制之间的接口
-4. [GPT-6 Astra 与机器人系统分工](posts/gpt6-astra-robotics-new-stack.html) — 早期视角：通用模型、VLA／WAM 策略与控制的分工
+3. [AW-0 的三路信息流](posts/nvidia-agentic-wam-mot-dexterity-analysis.html) — 架构研究：检查技能程序、世界预测与快速控制之间的接口
+4. [GPT-6 Astra 能直接控制机械臂吗？](posts/gpt6-astra-robotics-new-stack.html) — 早期视角：通用模型、VLA／WAM 策略与控制的分工
 
 ## 后续新增文章如何维护
 

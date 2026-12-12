@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <meta name="description" content="Inside Archon’s navigation model: DJI Action 4 capture, monocular reconstruction, structured memory, video-action generation, and the gap to autonomous deployment" />
+  <meta name="description" content="How Compass 1 links a landmark to a past viewpoint, and why the robot still needs odometry to return" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="1N Robotics" />
-  <title>Compass 1: what a single camera, geometric labels, and usable memory solve in robot navigation | 1N Robotics</title>
+  <title>How Compass 1 helps robots find a landmark they passed earlier | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/posts/compass1-camera-geometry-memory-navigation.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=27" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
-  <meta property="og:title" content="Compass 1: what a single camera, geometric labels, and usable memory solve in robot navigation" />
-  <meta property="og:description" content="Inside Archon’s navigation model: DJI Action 4 capture, monocular reconstruction, structured memory, video-action generation, and the gap to autonomous deployment" />
+  <meta property="og:title" content="How Compass 1 helps robots find a landmark they passed earlier" />
+  <meta property="og:description" content="How Compass 1 links a landmark to a past viewpoint, and why the robot still needs odometry to return" />
   <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
   <meta property="og:url" content="https://1nrobotics.com/posts/compass1-camera-geometry-memory-navigation.html" />
   <meta property="og:type" content="article" />
@@ -42,8 +42,8 @@
       <header class="page-hero article-hero">
         <div class="container narrow">
           <p class="eyebrow">Technical analysis · Robot navigation</p>
-          <h1>Compass 1: what a single camera, geometric labels, and usable memory solve in robot navigation</h1>
-          <p class="lead article-deck">Inside Archon’s navigation model: DJI Action 4 capture, monocular reconstruction, structured memory, video-action generation, and the gap to autonomous deployment</p>
+          <h1>How Compass 1 helps robots find a landmark they passed earlier</h1>
+          <p class="lead article-deck">How Compass 1 links a landmark to a past viewpoint, and why the robot still needs odometry to return</p>
           <p class="post-meta"><time datetime="2026-11-14">November 14, 2026</time> · 17 min read · 1N Robotics</p>
         </div>
       </header>
@@ -52,11 +52,12 @@
         <div class="container narrow">
           <div class="article-body">
 <p>“Go to the chair, find the door, then return to the cone you passed earlier.” The last clause is harder than it sounds. The cone may no longer be visible. A robot has to remember which cone was meant, relate an old camera view to its current heading, and keep moving consistently while its body fails to execute every small command exactly. Compass 1 is built around this gap between recognizing a scene and navigating through a history of scenes.</p>
+            <p>Finding the cone in an old frame is only half of the problem. The robot has turned since then. Compass 1 retrieves the relevant view and uses the recorded camera position and heading to relate it to the robot’s current pose. In the main trials, inference ran on a remote RTX PRO 6000 and odometry supported velocity control. A single RGB camera describes the visual input, not the whole system. <a href="#compass-source-2">[2]</a></p>
 <p>Led by Archon Robotics with HKU, Shanghai Innovation Institute, Spatial Robotics, and Huawei, the work combines sparse visual memory with a video-action foundation model. Its most useful contribution is the training and execution recipe that makes history actionable: structured questions supervise stage, exploration, and target retrieval, while a spatial canvas records where keyframes were observed. The camera and reconstruction pipeline explain how that recipe gets its supervision. <a href="#compass-source-1" aria-label="Source 1">[1]</a> <a href="#compass-source-2" aria-label="Source 2">[2]</a></p>
 <div class="article-callout"><p>Evidence checked on 14 November 2026, based on Compass 1 paper v1, its official research page, and the release repository. Numbers are author-reported, not independently reproduced. This is Archon’s Compass 1 navigation model, distinct from other projects named COMPASS. We distinguish offline geometry labeling, online model inputs, and the physical control system throughout.</p></div>
 <h2 id="camera">1. Which camera does Compass 1 actually use?</h2>
 <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Stage / platform</th><th scope="col">Reported camera and height</th><th scope="col">What this establishes</th></tr></thead><tbody><tr><td>Self-collected training video</td><td>DJI Action 4, stabilization enabled; mainly around 1.0 m</td><td>Human-captured navigation video; not 500 h of robot teleoperation logs</td></tr><tr><td>Unitree Go2 main evaluation</td><td>DJI Action 4 bonded to the head, about 0.5 m</td><td>Main 320-trial benchmark tests a lower, moving viewpoint</td></tr><tr><td>AgileX wheeled / Booster K1 humanoid</td><td>DJI Action 4, 0.35 / 0.85 m</td><td>Cross-embodiment tests retain the same ground-camera family</td></tr><tr><td>Spatial Robotics drone</td><td>Native industrial camera, about 1.5 m</td><td>Exact camera model is not identified in the paper</td></tr></tbody></table></div>
-<p>Source: Sections 3 and 4.1. The policy’s visual input is monocular RGB; the experiment is not RGB-D navigation. However, every evaluated physical method relies on odometry for closed-loop velocity execution, and the main model runs remotely on an NVIDIA RTX PRO 6000 GPU. “Single camera” describes the visual modality, not a robot built from a camera and a network with no state estimation, controller, or communications dependency. <a href="#compass-source-2" aria-label="Source 2">[2]</a></p>
+<p>The main model used monocular RGB. Its ground and aerial cameras differed, so a cross-platform result also depends on viewpoint and mounting. See sections 3 and 4.1 of the paper. <a href="#compass-source-2">[2]</a></p>
 <p>The paper does not specify a complete capture profile covering resolution, lens mode, field of view, exposure, stabilization settings, and calibration files. Its 4 FPS example explains annotation-time temporal sampling; it is not a claim about the Action 4’s recording frame rate. For reproduction, those settings matter because stabilization and cropping can change the effective imaging geometry. This is an engineering concern to test, not a reported source of failure in the study.</p>
 <h2 id="geometry">2. Its 3D reconstruction primarily produces action labels</h2>
 <p>Compass 1 does not describe a WorldEngine-style 3D Gaussian scene that is rebuilt and rendered for every navigation episode. Its data pipeline combines π³ (Pi3) with MoGe-2 to recover metric motion from monocular video. Pi3 estimates camera poses and local point maps across views; MoGe-2 supplies a learned metric-scale estimate. Camera motion can then become continuous body-frame navigation increments: forward displacement Δx, lateral displacement Δy, and yaw change Δyaw. <a href="#compass-source-1" aria-label="Source 1">[1]</a> <a href="#compass-source-2" aria-label="Source 2">[2]</a> <a href="#compass-source-4" aria-label="Source 4">[4]</a> <a href="#compass-source-5" aria-label="Source 5">[5]</a></p>
@@ -92,7 +93,7 @@
 <p>For a robot navigation team, follow this work now and test its memory ideas before replacing the whole stack. Hold perception and control fixed, then compare ordinary frame history, indexed keyframes, and HRM plus retrieval supervision on return-to-landmark tasks. Evaluate on unseen sites and camera settings, count complete missions, collisions, interventions, and time, and stress the communication path. The next decisive advances would be reliable geometry under drift, uncertainty-aware recovery after target loss, local deployment with measured total latency, and independent replication after release. Compass 1 makes remembered experience more useful for navigation; a safe navigation product still has to manage the failures around that capability.</p>
 <section aria-labelledby="connections">
 <h2 id="connections">What the reconstruction comparison can establish</h2>
-<p>ROAM offers a complementary field-navigation case: explicit semantic maps connect VLM judgment to existing geometry and control. Its long-range route and localization support differ from Compass 1’s task protocol, so the two analyses explain interface choices rather than establish a shared performance ranking. <a href="roam-vlm-risk-maps-quadruped-navigation.html">ROAM: semantic judgment meets field navigation</a></p>
+<p>ROAM offers a complementary field-navigation case: explicit semantic maps connect VLM judgment to existing geometry and control. Its long-range route and localization support differ from Compass 1’s task protocol, so the two analyses explain interface choices rather than establish a shared performance ranking. <a href="roam-vlm-risk-maps-quadruped-navigation.html">How ROAM judges where a quadruped can walk on a mountain trail</a></p>
 
 <p>The geometry survey explains why Pi3X or MapAnything is a candidate label generator, not an established replacement for Pi3 + MoGe-2. The roadmap therefore starts with reference-measured motion error and a matched downstream policy. Neither a different geometry backbone nor removing a dense online map proves that memory is unnecessary. Archon’s Compass 1 also differs from NVIDIA’s COMPASS agent framework; their results must remain separate.</p>
 <ul>
@@ -103,7 +104,7 @@
 <h2 id="sources">Sources and implementation status</h2>
 <ol class="source-list"><li id="compass-source-1"><a href="https://www.yuance.ai/research/compass1" target="_blank" rel="noopener noreferrer">Compass 1 official research page — method, task counts, ablations</a></li><li id="compass-source-2"><a href="https://arxiv.org/pdf/2611.12087v1" target="_blank" rel="noopener noreferrer">Compass 1 paper v1 — hardware, labeling, model, and evaluation</a></li><li id="compass-source-3"><a href="https://github.com/OpenDriveLab/Compass/" target="_blank" rel="noopener noreferrer">Official Compass repository — December release schedule</a></li><li id="compass-source-4"><a href="https://github.com/yyfz/Pi3" target="_blank" rel="noopener noreferrer">Pi3 official code — camera geometry and point maps</a></li><li id="compass-source-5"><a href="https://github.com/microsoft/MoGe" target="_blank" rel="noopener noreferrer">MoGe-2 official code — metric monocular geometry</a></li><li id="compass-source-6"><a href="https://www.archon.tech/research/compass1" target="_blank" rel="noopener noreferrer">Original Archon Compass 1 research URL</a></li></ol>
 
-<nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="bevformer-uniad-worldengine-simscale-robotics.html">BEVFormer → UniAD → WorldEngine and SimScale</a></div><div><span>Next in this topic</span><a href="roam-vlm-risk-maps-quadruped-navigation.html">ROAM: semantic judgment meets field navigation</a></div></div></nav>
+<nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="bevformer-uniad-worldengine-simscale-robotics.html">Learning beyond demonstrations in autonomous driving</a></div><div><span>Next in this topic</span><a href="roam-vlm-risk-maps-quadruped-navigation.html">How ROAM judges where a quadruped can walk on a mountain trail</a></div></div></nav>
 </div>
         </div>
       </section>

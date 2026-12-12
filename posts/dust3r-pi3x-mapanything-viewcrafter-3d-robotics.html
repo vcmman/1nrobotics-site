@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <meta name="description" content="How learned reconstruction meets generative rendering—and why content creators and robots need different definitions of a good world" />
+  <meta name="description" content="DUSt3R, Pi3X and MapAnything estimate geometry. ViewCrafter can fill in a view the camera never saw" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="1N Robotics" />
-  <title>From DUSt3R to Pi3X and MapAnything: geometry, ViewCrafter, and usable 3D worlds | 1N Robotics</title>
+  <title>Which parts of a reconstructed 3D scene can a robot trust? | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=27" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
-  <meta property="og:title" content="From DUSt3R to Pi3X and MapAnything: geometry, ViewCrafter, and usable 3D worlds" />
-  <meta property="og:description" content="How learned reconstruction meets generative rendering—and why content creators and robots need different definitions of a good world" />
+  <meta property="og:title" content="Which parts of a reconstructed 3D scene can a robot trust?" />
+  <meta property="og:description" content="DUSt3R, Pi3X and MapAnything estimate geometry. ViewCrafter can fill in a view the camera never saw" />
   <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
   <meta property="og:url" content="https://1nrobotics.com/posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html" />
   <meta property="og:type" content="article" />
@@ -42,8 +42,8 @@
       <header class="page-hero article-hero">
         <div class="container narrow">
           <p class="eyebrow">Technical analysis · 3D geometry and generation</p>
-          <h1>From DUSt3R to Pi3X and MapAnything: geometry, ViewCrafter, and usable 3D worlds</h1>
-          <p class="lead article-deck">How learned reconstruction meets generative rendering—and why content creators and robots need different definitions of a good world</p>
+          <h1>Which parts of a reconstructed 3D scene can a robot trust?</h1>
+          <p class="lead article-deck">DUSt3R, Pi3X and MapAnything estimate geometry. ViewCrafter can fill in a view the camera never saw</p>
           <p class="post-meta"><time datetime="2026-11-15">November 15, 2026</time> · 18 min read · 1N Robotics</p>
         </div>
       </header>
@@ -51,8 +51,9 @@
       <section class="content-section">
         <div class="container narrow">
           <div class="article-body">
-<p>A few photographs can now become a point cloud, a moving camera shot, and an interactive Gaussian scene. Those outputs look like successive stages of the same reconstruction. They contain different kinds of evidence. A visible tabletop may be geometrically estimated from several observations; its unseen underside may be invented by a generative prior. That distinction is manageable in a creative asset and consequential in a robot’s collision map.</p>
+<p>A camera sees the edge of a table. Several views let a reconstruction model estimate the height of the surface. A generated view from below might even show a convincing underside. Which of these tells a robot that its base will fit underneath? A single hidden crossbar can change the answer.</p>
 <p>DUSt3R makes dense geometry a learned output. Pi3 and its Pi3X update rethink multi-view reasoning and practical inputs. MapAnything factors geometry into components that can absorb measurements when available. ViewCrafter supplies the complementary branch: use coarse geometry to steer video diffusion, then fit a renderable representation. The useful trajectory is toward a world representation whose measurements, estimates, and inventions remain distinguishable.</p>
+            <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Evidence in the same table scene"><table class="comparison-table"><thead><tr><th scope="col">Origin</th><th scope="col">What the robot has</th><th scope="col">Remaining question</th></tr></thead><tbody><tr><th scope="row">Observation</th><td>Table edges in recorded frames</td><td>Which regions were occluded?</td></tr><tr><th scope="row">Estimate</th><td>A surface fitted across views</td><td>How accurate is the metric scale?</td></tr><tr><th scope="row">Generation</th><td>An unseen underside rendered from a new angle</td><td>Is there clearance? Inspect before using the gap.</td></tr></tbody></table></div>
 <div class="article-callout"><p>Evidence checked on 15 November 2026. ViewCrafter is the generative focus because its published pipeline directly uses DUSt3R. The release timeline below distinguishes the original work from later updates. Experimental results are author-reported; proposed integrations and industrial conclusions are 1N Robotics’ analysis.</p></div>
 <h2 id="lineage">1. A conceptual progression, with a separate generative branch</h2>
 <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Work</th><th scope="col">Public timeline</th><th scope="col">Central change</th></tr></thead><tbody><tr><td>DUSt3R</td><td>December 2023 preprint; CVPR 2024</td><td>Regress paired dense point maps, then align pairs for larger reconstructions</td></tr><tr><td>Pi3 / Pi3X</td><td>Pi3: July 2025 preprint; Pi3X: December 2025 repository update</td><td>Symmetric multi-view reasoning; Pi3X adds practical priors and approximate metric output</td></tr><tr><td>MapAnything</td><td>September 2025 preprint; 3DV 2026; updated model in January 2026</td><td>Factor rays, depth, poses, and scale; accept optional geometry</td></tr><tr><td>ViewCrafter</td><td>September 2024 preprint; TPAMI 2025</td><td>Point-cloud-conditioned video diffusion and optional 3D Gaussian optimization</td></tr></tbody></table></div>
@@ -110,7 +111,7 @@
 <ol class="source-list"><li id="geometry-source-1"><a href="https://arxiv.org/abs/2312.14132" target="_blank" rel="noopener noreferrer">DUSt3R paper — point maps, training, and alignment</a></li><li id="geometry-source-2"><a href="https://arxiv.org/abs/2507.13347" target="_blank" rel="noopener noreferrer">Pi3 paper — permutation-equivariant geometry and training data</a></li><li id="geometry-source-3"><a href="https://github.com/yyfz/Pi3" target="_blank" rel="noopener noreferrer">Pi3 / Pi3X repository — update history, inputs, and licenses</a></li><li id="geometry-source-4"><a href="https://map-anything.github.io/assets/MapAnything.pdf" target="_blank" rel="noopener noreferrer">MapAnything technical paper — factorization and Table 2</a></li><li id="geometry-source-5"><a href="https://arxiv.org/abs/2409.02048" target="_blank" rel="noopener noreferrer">ViewCrafter paper — generation, training, and Table 2</a></li><li id="geometry-source-6"><a href="https://github.com/naver/dust3r" target="_blank" rel="noopener noreferrer">DUSt3R official code and reconstruction pipeline</a></li><li id="geometry-source-7"><a href="https://github.com/yyfz/Pi3/blob/main/pi3/models/pi3x.py" target="_blank" rel="noopener noreferrer">Pi3X implementation — metric scaling and outputs</a></li><li id="geometry-source-8"><a href="https://github.com/facebookresearch/map-anything" target="_blank" rel="noopener noreferrer">MapAnything official code and Apache checkpoint</a></li><li id="geometry-source-9"><a href="https://drexubery.github.io/ViewCrafter/" target="_blank" rel="noopener noreferrer">ViewCrafter project — examples and Gaussian reconstruction</a></li><li id="geometry-source-10"><a href="https://github.com/Drexubery/ViewCrafter" target="_blank" rel="noopener noreferrer">ViewCrafter official code</a></li></ol>
 <p class="caption"><a href="compass1-camera-geometry-memory-navigation.html">Related: geometry supervision and Compass 1 navigation</a> · <a href="apple-halo-humanoid-control-analysis.html">Related: HALO and generative rendering for robot training</a></p>
 
-<nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Next in this topic</span><a href="bevformer-uniad-worldengine-simscale-robotics.html">BEVFormer → UniAD → WorldEngine and SimScale</a></div></div></nav>
+<nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Next in this topic</span><a href="bevformer-uniad-worldengine-simscale-robotics.html">Learning beyond demonstrations in autonomous driving</a></div></div></nav>
 </div>
         </div>
       </section>

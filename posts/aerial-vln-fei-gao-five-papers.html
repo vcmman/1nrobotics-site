@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <meta name="description" content="Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight" />
+  <meta name="description" content="Five aerial VLN papers, starting with Fei Gao’s team and its work on turning a language goal into a flight trajectory" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="1N Robotics" />
-  <title>Aerial vision-language navigation through five papers | 1N Robotics</title>
+  <title>What counts as arrival in aerial navigation? VLN-AR and four other approaches | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=30" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
-  <meta property="og:title" content="Aerial vision-language navigation through five papers" />
-  <meta property="og:description" content="Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight" />
+  <meta property="og:title" content="What counts as arrival in aerial navigation? VLN-AR and four other approaches" />
+  <meta property="og:description" content="Five aerial VLN papers, starting with Fei Gao’s team and its work on turning a language goal into a flight trajectory" />
   <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
   <meta property="og:url" content="https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html" />
   <meta property="og:type" content="article" />
@@ -41,13 +41,13 @@
     <article>
       <header class="page-hero article-hero"><div class="container narrow">
         <p class="eyebrow">Aerial navigation survey</p>
-        <h1>Aerial vision-language navigation through five papers</h1>
-        <p class="lead article-deck">Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight</p>
+        <h1>What counts as arrival in aerial navigation? VLN-AR and four other approaches</h1>
+        <p class="lead article-deck">Five aerial VLN papers, starting with Fei Gao’s team and its work on turning a language goal into a flight trajectory</p>
         <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time> · <span>13 min read</span> · <span>1N Robotics</span></p>
       </div></header>
       <section class="content-section"><div class="container narrow"><div class="article-body">
         <p>An inspection drone hears “find the third skylight and stop where you can see its frame.” A controller can hold the aircraft steady. It still needs to know which end of the roof to count from, whether the feature in the image is the right one, and what pose gives a useful view. Aerial vision-language navigation (VLN) starts where an ordinary waypoint mission leaves off. It must keep the evidence for a language goal connected to a physically feasible flight. <a href="#survey-source-1">[1]</a> <a href="#survey-source-3">[3]</a></p>
-        <p>As of December 10, 2026, our five-paper reading order is VLN-AR, OpenFlyV2, Fly0, SpatioSight and NaviBridge. It prioritizes controlled physical evidence, informative benchmark results and experiments that isolate an architectural or data change. A final-image landmark judgment, a surveyed five-metre arrival and an entire multi-leg route are different outcomes. This is a research shortlist. Each success rate stays with its original protocol. <a href="#survey-source-1">[1]</a> <a href="#survey-source-5">[5]</a> <a href="#survey-source-7">[7]</a> <a href="#survey-source-8">[8]</a> <a href="#survey-source-9">[9]</a></p>
+        <p>The aircraft could photograph the skylight from a distance, enter a surveyed radius while looking the wrong way, or capture the inspection view the operator needs. Each outcome could count as success under a different rule. This review starts with VLN-AR from Fei Gao’s team and examines OpenFlyV2, Fly0, SpatioSight and NaviBridge under their own protocols. The selection reflects evidence available on 10 December 2026. <a href="#survey-source-1">[1]</a> <a href="#survey-source-5">[5]</a> <a href="#survey-source-7">[7]</a> <a href="#survey-source-8">[8]</a> <a href="#survey-source-9">[9]</a></p>
         <h2 id="gao-lineage">Fei Gao’s line from trajectory planning to navigation with evidence</h2>
         <p>Fei Gao and Xin Zhou’s Zhejiang University and Differential Robotics line starts with a clean interface. In the 2020 EGO-Planner paper, the input is already a geometric goal. The planner optimizes locally around obstacles without building a complete Euclidean signed distance field, and adjusts timing when the trajectory exceeds dynamical limits. The 2025 VLA-AN report adds a learned interface that converts language and images into structured goals. A lightweight action module carries out those goals with geometric correction, and 3D Gaussian Splatting (3DGS) supplies rendered flight data. VLN-AR, with Zhou and Gao as corresponding authors, adds task decomposition, dynamic memory, a decision to look again and a faster onboard visual-language path. <a href="#survey-source-1">[1]</a> <a href="#survey-source-2">[2]</a> <a href="#survey-source-4">[4]</a></p>
         <p>A short 2026 perspective co-authored by Gao makes this design logic explicit. A command should imply a measurement question. Movement can answer that question by revealing a feature, changing scale or bringing a structure into view. In an inspection workflow, the language module might request another view because two skylights both fit the description. The geometry module decides which observations are physically reachable. This interpretation helps explain why the group keeps a measurable 3D target between semantics and flight control. <a href="#survey-source-1">[1]</a> <a href="#survey-source-3">[3]</a></p>
@@ -96,7 +96,7 @@
 <li id="survey-source-16"><a href="https://arxiv.org/abs/2605.15964" target="_blank" rel="noopener noreferrer">Zhao et al. · WorldVLN</a></li>
 <li id="survey-source-17"><a href="https://arxiv.org/html/2612.05977v1" target="_blank" rel="noopener noreferrer">NaviX-WAM · OpenFly closed-loop simulation, Table 2</a></li>
 </ol>
-        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="openflyv2-lightnav-aerial-navigation.html">OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</a></div><div><span>Next in this topic</span><a href="bevformer-uniad-pi3x-compass-one-year-roadmap.html">From Pi3X geometry to persistent navigation: a one-year plan</a></div></div></nav>
+        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="openflyv2-lightnav-aerial-navigation.html">OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</a></div><div><span>Next in this topic</span><a href="bevformer-uniad-pi3x-compass-one-year-roadmap.html">A year of geometry and memory tests with Pi3X</a></div></div></nav>
       </div></div></section>
     </article>
   </main>
