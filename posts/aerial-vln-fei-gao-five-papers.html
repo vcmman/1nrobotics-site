@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="description" content="Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="1N Robotics" />
+  <title>Aerial vision-language navigation through five papers | 1N Robotics</title>
+  <link rel="canonical" href="https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html" />
+  <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
+  <link rel="stylesheet" href="../style.css?v=16" />
+  <script src="../i18n.js?v=30" defer></script>
+
+  <meta property="og:title" content="Aerial vision-language navigation through five papers" />
+  <meta property="og:description" content="Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight" />
+  <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
+  <meta property="og:url" content="https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html" />
+  <meta property="og:type" content="article" />
+  <script src="../site-stats.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="brand-link"><img src="../logo-images/logo-old.png" alt="1N Robotics Logo" class="logo" /><span class="brand-wordmark">1N Robotics</span></a>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../product.html">Product</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="mailto:contact@1nrobotics.com" class="nav-cta">Contact</a>
+        <button class="language-switch" type="button" data-language-toggle aria-label="切换到中文">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="page-hero article-hero"><div class="container narrow">
+        <p class="eyebrow">Aerial navigation survey</p>
+        <h1>Aerial vision-language navigation through five papers</h1>
+        <p class="lead article-deck">Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight</p>
+        <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time> · <span>13 min read</span> · <span>1N Robotics</span></p>
+      </div></header>
+      <section class="content-section"><div class="container narrow"><div class="article-body">
+        <p>An inspection drone hears “find the third skylight and stop where you can see its frame.” A controller can hold the aircraft steady. It still needs to know which end of the roof to count from, whether the feature in the image is the right one, and what pose gives a useful view. Aerial vision-language navigation (VLN) starts where an ordinary waypoint mission leaves off. It must keep the evidence for a language goal connected to a physically feasible flight. <a href="#survey-source-1">[1]</a> <a href="#survey-source-3">[3]</a></p>
+        <p>As of December 10, 2026, our five-paper reading order is VLN-AR, OpenFlyV2, Fly0, SpatioSight and NaviBridge. It prioritizes controlled physical evidence, informative benchmark results and experiments that isolate an architectural or data change. A final-image landmark judgment, a surveyed five-metre arrival and an entire multi-leg route are different outcomes. This is a research shortlist. Each success rate stays with its original protocol. <a href="#survey-source-1">[1]</a> <a href="#survey-source-5">[5]</a> <a href="#survey-source-7">[7]</a> <a href="#survey-source-8">[8]</a> <a href="#survey-source-9">[9]</a></p>
+        <h2 id="gao-lineage">Fei Gao’s line from trajectory planning to navigation with evidence</h2>
+        <p>Fei Gao and Xin Zhou’s Zhejiang University and Differential Robotics line starts with a clean interface. In the 2020 EGO-Planner paper, the input is already a geometric goal. The planner optimizes locally around obstacles without building a complete Euclidean signed distance field, and adjusts timing when the trajectory exceeds dynamical limits. The 2025 VLA-AN report adds a learned interface that converts language and images into structured goals. A lightweight action module carries out those goals with geometric correction, and 3D Gaussian Splatting (3DGS) supplies rendered flight data. VLN-AR, with Zhou and Gao as corresponding authors, adds task decomposition, dynamic memory, a decision to look again and a faster onboard visual-language path. <a href="#survey-source-1">[1]</a> <a href="#survey-source-2">[2]</a> <a href="#survey-source-4">[4]</a></p>
+        <p>A short 2026 perspective co-authored by Gao makes this design logic explicit. A command should imply a measurement question. Movement can answer that question by revealing a feature, changing scale or bringing a structure into view. In an inspection workflow, the language module might request another view because two skylights both fit the description. The geometry module decides which observations are physically reachable. This interpretation helps explain why the group keeps a measurable 3D target between semantics and flight control. <a href="#survey-source-1">[1]</a> <a href="#survey-source-3">[3]</a></p>
+        <figure class="wam-figure"><figcaption>Figure 1 · What each design hands to the flight stack</figcaption><div class="wam-lane"><h3>Language and task state</h3><div class="wam-step">VLN-AR predicts a structured 3D goal and keeps track of the current subtask</div><div class="wam-step">Fly0 maintains a target anchor in world coordinates across temporary occlusion</div><div class="wam-step">A geometric planner checks what can be flown</div></div><div class="wam-lane"><h3>Learned local motion</h3><div class="wam-step">OpenFlyV2 turns aerial history into a fresh action chunk onboard</div><div class="wam-step">SpatioSight conditions action on predicted geometry. NaviBridge shares waypoint training across embodiments.</div><div class="wam-step">A tracker and flight controller execute the chosen local trajectory</div></div><p class="wam-figure-note">The interfaces describe the reported systems. They suggest testable combinations for a shared aircraft. <a href="#survey-source-1">[1]</a> <a href="#survey-source-5">[5]</a> <a href="#survey-source-7">[7]</a> <a href="#survey-source-8">[8]</a> <a href="#survey-source-9">[9]</a></p></figure>
+        <h2 id="five-papers">Five papers to put side by side</h2>
+        <div class="comparison-table-wrap" tabindex="0" aria-label="Aerial VLN reading priorities and evaluation conditions"><table class="comparison-table"><thead><tr><th scope="col">Reading priority</th><th scope="col">System and inputs</th><th scope="col">Strongest relevant evidence</th><th scope="col">Comparison boundary</th></tr></thead><tbody>
+<tr><th scope="row">1 · VLN-AR</th><td>Onboard visual-language model, task agent and geometric action expert</td><td>Authors’ simulation: 78.15% AerialVLN and 76.88% OpenFly. Physical: 91/101 on two aircraft. Large height change: 19/20 in a separate robustness test. <a href="#survey-source-1">[1]</a> <a href="#survey-source-10">[10]</a></td><td>Outdoor simulation used a 5 m target tolerance. Physical trials combine several task types.</td></tr>
+<tr><th scope="row">2 · OpenFlyV2</th><td>Flight-trained vision-language-action policy with motion memory and a compact flow action expert</td><td>160/300 physical flights overall, 127/233 at unseen sites. Generates 12-waypoint chunks at 10 Hz on Orin NX. <a href="#survey-source-5">[5]</a> <a href="#survey-source-6">[6]</a></td><td>DJI M30T held altitude. Success required route compliance and the landmark in the final camera view.</td></tr>
+<tr><th scope="row">3 · Fly0</th><td>Zero-shot semantic grounding, RGB-D lifting and a persistent anchor, with LiDAR and Ego-Planner</td><td>V2 reports 70.4% on AerialVLN and 64.7% on OpenFly in its simulation setup, and 62.9% on Fly0-Real. <a href="#survey-source-7">[7]</a></td><td>Own physical benchmark, 160 instructions and 800 executed episodes in the paper. Safety aborts fail. Semantic model runs offboard.</td></tr>
+<tr><th scope="row">4 · SpatioSight</th><td>Motion-intent prediction, latent future 3D geometry and a flow action expert</td><td>Simulation overall success: 49.53% IndoorUAV-VLA, 46.55% OpenFly and 60.00% OpenFlyV2. The last unseen split was 42.00%. <a href="#survey-source-8">[8]</a></td><td>One paper’s evaluation suite. Three selected physical flights use offboard inference and show feasibility.</td></tr>
+<tr><th scope="row">5 · NaviBridge</th><td>Shared diffusion waypoints across ground robots, drones and driving, with corrective training</td><td>OpenFly released scenes, with required altitude changes counted as failures: 51.55% seen, 47.28% unseen. Pooled, 50.58% joint versus 38.89% UAV-only. <a href="#survey-source-9">[9]</a></td><td>Horizontal action interface. The physical demonstrations mix one held-out task with four tasks given a demonstration.</td></tr>
+</tbody></table></div>
+        <h2 id="the-evidence">What the five comparisons teach</h2>
+        <p>VLN-AR has the strongest claim here for a broad, fully onboard hierarchical system. Its pipeline reconstructs scenes in 3DGS, samples navigable tasks, uses dynamics-constrained experts to produce routes and records aligned RGB, depth, LiDAR and odometry in simulation at 10 Hz. The roughly four million mixed samples include grounding and question answering alongside navigation, so they do not correspond to four million physical flights. Training moves from grounding-oriented supervision to navigation supervision and then closed-loop reinforcement fine-tuning. At runtime the task agent maintains a queue and can seek another view, with an asynchronous 2 Hz model and a reported action-expert loop above 200 Hz. The latter is the fast geometric layer. The paper’s 7.1–9.4× result measures per-token decoding speed on Orin NX, a third timing measure. <a href="#survey-source-1">[1]</a> <a href="#survey-source-10">[10]</a></p>
+        <p>In VLN-AR’s Table II, OpenFly goes from 64.67% for the preceding VLA-AN to 76.88% for VLN-AR within the reported evaluation. That improvement combines data, training and system changes. In the more focused agent ablation on long-horizon tasks, success goes from 57.4% without the agent to 88.0% with it. The 19/20 result for vertical transitions exceeding 5 m is useful evidence for controlled height changes. It covers a specific robustness test, while the 91/101 aggregate covers object navigation, spatial grounding, reasoning, long-horizon planning and tracking among other tasks. Neither figure determines flight reliability on a new high-altitude route. <a href="#survey-source-1">[1]</a> <a href="#survey-source-10">[10]</a></p>
+        <p>OpenFlyV2 answers a narrower engineering question well. A 1B model can generate local flight actions on the aircraft without training on actual flight trajectories. Motion-adaptive memory compresses visual history and a learned motion prior makes one flow integration step practical. The released checkpoint and simulator code make it a strong replication target. Its 300 physical flights used a fixed-altitude controller and a visual landmark endpoint. Wrong buildings and excessive turns dominate the reported failures. This is the most informative place to compare a lightweight visual policy with an added verifier. <a href="#survey-source-5">[5]</a> <a href="#survey-source-6">[6]</a></p>
+        <p>Fly0 tests whether the interface itself can improve without policy training. It grounds a language referent, lifts a depth-supported image region into space and maintains a world-frame, relation-aware target through changes in viewpoint. Under a matched backbone, sensors and planner, the paper reports success rising from 62.1% with a transient point to 70.4% with its full interface on AerialVLN. It also shows how a wrong persistent target can keep a drone moving in the wrong direction. Anchor validation matters. The semantic service runs at 0.5–1 Hz on an offboard server, with Ego-Planner reported at 50 Hz onboard. This is a concrete reuse of the planner co-authored by Zhou and Gao, from a separate research team. <a href="#survey-source-4">[4]</a> <a href="#survey-source-7">[7]</a></p>
+        <p>SpatioSight asks which future the policy needs to imagine. A delta-motion head predicts short-term intent. A small predictor estimates how geometry features will change under that motion, and an action expert uses the result to propose local actions. There is a useful asymmetry in its cost. On the accelerated Orin NX configuration, nine-frame geometry aggregation took 2.619 s of the reported 3.989 s full inference. The future predictor itself was about 19 ms in the original configuration. The authors used cloud inference for their three selected physical cases. This shifts the efficiency question toward getting the geometric evidence cheaply. The 60.00% pooled OpenFlyV2 result also needs its split. The same paper reports 42.00% on unseen data. The OpenFlyV2 paper reports 51.33% unseen in its own v3 evaluation, and SpatioSight’s baseline table does not supply a matched OpenFlyV2-policy comparison. <a href="#survey-source-5">[5]</a> <a href="#survey-source-8">[8]</a></p>
+        <p>NaviBridge asks what a drone can learn from the ground. Its altitude-checked OpenFly appendix compares UAV-only training with training jointly across embodiments on 1,795 tasks. On the constant-altitude cases, the joint model adds 42 entries to the goal region and loses 168 fewer successes after entry, yielding 210 more completed tasks. The second effect is larger. More shared data appears to help the policy decide when to stop once near a target. Its horizontal waypoint output and the physical demonstration setup, which used a nearby RTX 3070, define the scope of that finding. <a href="#survey-source-9">[9]</a></p>
+        <h2 id="ranking">A useful ranking starts with a test protocol</h2>
+        <p>AerialVLN and OpenFly put semantic flight into outdoor scenes and make closed-loop comparisons possible. OpenFlyV2 builds a related but distinct trajectory and evaluation suite. IndoorUAV separates multi-step navigation from finer-grained action tasks. The same benchmark name still leaves scene subsets, sensors, position sources, altitude assumptions and terminal criteria to check. Even the camera can shift the comparisons. LightNav-0.5’s airborne results include a fixed-altitude single-camera zero-shot ground model and a later aerial-trained variant. Its public interface documents horizontal displacement and yaw, and its aerial performance numbers are from simulations. <a href="#survey-source-5">[5]</a> <a href="#survey-source-11">[11]</a> <a href="#survey-source-12">[12]</a> <a href="#survey-source-13">[13]</a> <a href="#survey-source-14">[14]</a></p>
+        <p>There are models worth benchmarking beyond the five-paper reading list. SimpleNav reports 52.8% success on its OpenFly seen release setting and supplies a public training and rollout stack. WorldVLN is a useful indoor predictive baseline. In SpatioSight’s IndoorUAV-VLA comparison, WorldVLN reaches 41.19% on hard tasks versus 26.31% for SpatioSight, even though SpatioSight leads overall. A credible replication should preserve both results, since an average can rise while the hardest cases get worse. <a href="#survey-source-8">[8]</a> <a href="#survey-source-15">[15]</a> <a href="#survey-source-16">[16]</a></p>
+        <p>NaviX-WAM is a newer OpenFly result worth tracking. Its December preprint reports 64.3% success on test-unseen and 40.0% on test-seen under the authors’ use of the official splits. It jointly predicts visual futures and actions and adds visual–action consistency during post-training. The reported training runs used 384 H20 GPUs for the initial stage and 128 for post-training across embodiments. For a resource-constrained UAV comparison, it is a high-priority simulation baseline. Its OpenFly result does not provide an onboard physical-flight comparison. <a href="#survey-source-17">[17]</a></p>
+        <h2 id="next-tests">What a robotics team should compare next</h2>
+        <p>For a platform with a working local planner, the shortest serious experiment starts at the interface. Hold the aircraft, sensors, route and safety monitor fixed. Compare a direct image-to-waypoint policy, the same planner with a semantic 3D target, and the latter with task memory and a verifier. Use paired routes with similar landmarks, hidden targets and commanded altitude changes. Define whether arrive means a visible landmark, a measured position, or a viewpoint that meets a particular inspection requirement. Log wrong-target finishes, pilot interventions, missed turns recovered in flight and the 95th-percentile observation-to-command delay.</p>
+        <p>Our first implementation priority is the handoff used in Gao’s line. Make the goal measurable, let the planner reject an infeasible candidate, and let the task layer ask for new evidence when the goal is uncertain. Keep OpenFlyV2 as the onboard learned comparison and add Fly0-style anchors for temporarily invisible targets. Test SpatioSight-style prediction after measuring what a cheap geometry baseline misses. Use NaviBridge’s stopping analysis to decide which additional demonstrations to collect. This sequence targets the main failures reported across these papers without making model size the first design choice. <a href="#survey-source-1">[1]</a> <a href="#survey-source-5">[5]</a> <a href="#survey-source-7">[7]</a> <a href="#survey-source-8">[8]</a> <a href="#survey-source-9">[9]</a></p>
+        <h2 id="related">Related analyses</h2>
+        <ul><li><a href="openflyv2-lightnav-aerial-navigation.html">OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</a></li><li><a href="compass1-camera-geometry-memory-navigation.html">Compass 1 and the geometry behind persistent navigation</a></li></ul>
+        <h2 id="sources">Primary sources and replication references</h2>
+        <ol class="source-list">
+<li id="survey-source-1"><a href="https://arxiv.org/html/2611.23930" target="_blank" rel="noopener noreferrer">Wu et al. · VLN-AR paper and Tables II–VI</a></li>
+<li id="survey-source-2"><a href="https://arxiv.org/abs/2512.15258" target="_blank" rel="noopener noreferrer">Wu et al. · VLA-AN technical report</a></li>
+<li id="survey-source-3"><a href="https://pubmed.ncbi.nlm.nih.gov/43054921/" target="_blank" rel="noopener noreferrer">Zhou, Wu, Liu and Gao · Aerial embodied intelligence</a></li>
+<li id="survey-source-4"><a href="https://arxiv.org/abs/2008.08835" target="_blank" rel="noopener noreferrer">Zhou et al. · EGO-Planner</a></li>
+<li id="survey-source-5"><a href="https://arxiv.org/html/2610.39287v3" target="_blank" rel="noopener noreferrer">Liu et al. · OpenFlyV2 paper v3</a></li>
+<li id="survey-source-6"><a href="https://github.com/SHAILAB-IPEC/OpenFlyV2" target="_blank" rel="noopener noreferrer">OpenFlyV2 released checkpoint and replication code</a></li>
+<li id="survey-source-7"><a href="https://arxiv.org/html/2602.15875v2" target="_blank" rel="noopener noreferrer">Xu et al. · Fly0 v2, persistent metric anchoring</a></li>
+<li id="survey-source-8"><a href="https://arxiv.org/html/2612.04110v1" target="_blank" rel="noopener noreferrer">Li et al. · SpatioSight, Table 1 and Appendix B</a></li>
+<li id="survey-source-9"><a href="https://arxiv.org/html/2611.37301v1" target="_blank" rel="noopener noreferrer">NaviBridge · Cross-embodiment results and altitude-checked appendix</a></li>
+<li id="survey-source-10"><a href="https://wyz000.github.io/VLN-AR/" target="_blank" rel="noopener noreferrer">VLN-AR project and physical flight videos</a></li>
+<li id="survey-source-11"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Liu_AerialVLN_Vision-and-Language_Navigation_for_UAVs_ICCV_2023_paper.html" target="_blank" rel="noopener noreferrer">Liu et al. · Original AerialVLN benchmark</a></li>
+<li id="survey-source-12"><a href="https://arxiv.org/html/2502.18041" target="_blank" rel="noopener noreferrer">Yunpeng Gao et al. · Original OpenFly benchmark</a></li>
+<li id="survey-source-13"><a href="https://arxiv.org/abs/2512.19024" target="_blank" rel="noopener noreferrer">Liu et al. · IndoorUAV benchmark</a></li>
+<li id="survey-source-14"><a href="https://www.lightorigins.com/en/blog/lightnav-0.5" target="_blank" rel="noopener noreferrer">Light Origins · LightNav-0.5 technical report</a></li>
+<li id="survey-source-15"><a href="https://github.com/OpenBMB/SimpleNav/blob/main/docs/guides/BENCHMARKS_RELEASE01.md" target="_blank" rel="noopener noreferrer">SimpleNav Release 01 benchmark and protocol</a></li>
+<li id="survey-source-16"><a href="https://arxiv.org/abs/2605.15964" target="_blank" rel="noopener noreferrer">Zhao et al. · WorldVLN</a></li>
+<li id="survey-source-17"><a href="https://arxiv.org/html/2612.05977v1" target="_blank" rel="noopener noreferrer">NaviX-WAM · OpenFly closed-loop simulation, Table 2</a></li>
+</ol>
+        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="openflyv2-lightnav-aerial-navigation.html">OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</a></div><div><span>Next in this topic</span><a href="bevformer-uniad-pi3x-compass-one-year-roadmap.html">From Pi3X geometry to persistent navigation: a one-year plan</a></div></div></nav>
+      </div></div></section>
+    </article>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <p>© 2026 1N Robotics. Build toward general intelligence for robots.</p>
+      <div class="footer-links">
+        <a href="https://github.com/1nrobotics/star-nav">GitHub</a><a href="../index.html">Home</a><a href="../product.html">Product</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></div>
+    </div>
+    <div class="container site-stats" aria-label="Site statistics">
+      <span><span>Site views</span> <strong data-site-views>—</strong></span>
+      <span>Since 12 Nov 2026</span>
+      <span><span>Counter by</span> <a href="https://busuanzi.ibruce.info/" target="_blank" rel="noopener noreferrer">Busuanzi</a></span>
+      <span data-stats-unavailable hidden>Count unavailable</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="description" content="What aerial data teaches, what runs on the aircraft, and what the flight trials measure" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="1N Robotics" />
+  <title>OpenFlyV2 and LightNav-0.5 take two routes to drone navigation | 1N Robotics</title>
+  <link rel="canonical" href="https://1nrobotics.com/posts/openflyv2-lightnav-aerial-navigation.html" />
+  <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
+  <link rel="stylesheet" href="../style.css?v=16" />
+  <script src="../i18n.js?v=30" defer></script>
+
+  <meta property="og:title" content="OpenFlyV2 and LightNav-0.5 take two routes to drone navigation" />
+  <meta property="og:description" content="What aerial data teaches, what runs on the aircraft, and what the flight trials measure" />
+  <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
+  <meta property="og:url" content="https://1nrobotics.com/posts/openflyv2-lightnav-aerial-navigation.html" />
+  <meta property="og:type" content="article" />
+  <script src="../site-stats.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="brand-link"><img src="../logo-images/logo-old.png" alt="1N Robotics Logo" class="logo" /><span class="brand-wordmark">1N Robotics</span></a>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../product.html">Product</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="mailto:contact@1nrobotics.com" class="nav-cta">Contact</a>
+        <button class="language-switch" type="button" data-language-toggle aria-label="切换到中文">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="page-hero article-hero"><div class="container narrow">
+        <p class="eyebrow">Aerial navigation comparison</p>
+        <h1>OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</h1>
+        <p class="lead article-deck">What aerial data teaches, what runs on the aircraft, and what the flight trials measure</p>
+        <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time> · <span>12 min read</span> · <span>1N Robotics</span></p>
+      </div></header>
+      <section class="content-section"><div class="container narrow"><div class="article-body">
+        <p>“Fly to the building with the clock, then turn toward the white roof.” The hard part is knowing which clock the instruction refers to and when the first leg is finished. A drone can track an impeccable trajectory toward the wrong building. OpenFlyV2 trains for the view from the aircraft and makes its action generator fit onboard. LightNav-0.5 starts with a broad navigation model and asks how much of its spatial skill transfers to flight. The comparison turns on what data changes which failure. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-2">[2]</a> <a href="#aerial-source-3">[3]</a></p>
+        <h2 id="air-data">Two ways to buy aerial experience</h2>
+        <p>OpenFlyV2-130K pairs 72,352 language-guided trajectories with a separate collection of 60,006 visual question–answer pairs. The collection covers 13 environments. Six come from AirSim and Unreal Engine, and seven are 3D Gaussian Splatting (3DGS) reconstructions, including campuses and ruins. Ten environments were used for training, with three held out from both tasks. Annotated landmarks carry 3D location and geometry. The team generates routes through these landmarks, renders the flight and produces language instructions from the image sequence. A question about which roof is closer and a route that turns at that roof supervise different skills on related views. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-2">[2]</a> <a href="#aerial-source-4">[4]</a></p>
+        <p>The imagery used to reconstruct real sites and the trajectories used to train the policy are distinct. The policy learns on rendered flights, including rendered views of some real locations. Annotation is also a real cost. The authors say 200 reviewers verified generated annotations and retained 60% of the generated samples. The repository currently excludes two reconstructed ruins from its public data release. The paper gives a better account of coverage and quality control than of cost per retained hour. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-4">[4]</a> <a href="#aerial-source-5">[5]</a></p>
+        <p>LightNav-0.5 spends its data budget differently. Light World Engine keeps scanned scenes and adds program-generated layouts, lighting and interactive behavior. Scene geometry aligns what the camera sees with expert actions and route wording. Light Origins reports growth from over 2,000 to over 10,000 environments and from over 4,000 to roughly 20,000 hours of navigation post-training. Those totals describe the broader program. The technical report confirms a later ground-plus-aerial training run, with limited detail on its aerial hours, altitude distribution, camera pitch or proportion of corrective flights. Comparing 20,000 hours with OpenFlyV2’s trajectory count would hide the very thing a drone team needs to know. <a href="#aerial-source-3">[3]</a></p>
+        <p>The two data recipes suggest a useful experiment. At fixed flight hours and identical action labels, compare adding views of another campus with adding difficulty within the same campus. New neighborhoods test place generalization. Multiple approach headings, tilted cameras and nearly identical buildings test whether the model has learned the geometry and language needed to tell two routes apart. An aerial dataset earns its cost when those tests diverge in an interpretable way.</p>
+        <h2 id="model-and-actions">A flight-specific action expert and a shared navigation decoder</h2>
+        <figure class="wam-figure"><figcaption>Figure 1 · From observations to the flight controller</figcaption><div class="wam-lane"><h3>OpenFlyV2</h3><div class="wam-step">Aerial image, instruction, relative state and compressed motion-event history</div><div class="wam-step">Qwen3.5-0.8B conditions a compact action expert with a learned motion prior</div><div class="wam-step">Twelve waypoints, each with body-frame XYZ increments and a stop signal</div><div class="wam-step">The onboard tracker and DJI controller execute the trajectory at a fixed altitude in physical trials</div></div><div class="wam-lane"><h3>LightNav-0.5</h3><div class="wam-step">Camera history, language and, for supported checkpoints, robot-body parameters</div><div class="wam-step">Visual pointing and action tokens decoded using residual vector quantization</div><div class="wam-step">The released protocol returns local forward, lateral and yaw waypoints</div><div class="wam-step">The reported aerial variant adds vertical motion and aerial training</div></div><p class="wam-figure-note">The LightNav aerial branch is described in the report. The public waypoint schema is the one documented for the released model. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-6">[6]</a> <a href="#aerial-source-7">[7]</a></p></figure>
+        <p>OpenFlyV2’s Motion-Adaptive Memory (MAM) summarizes changes in motion, with images at the start and end of each event. Its Motion-Structured Prior (MSP) picks among four learned trajectory prototypes and adjusts the chosen shape to the context. A 0.2B-parameter action expert refines the whole candidate chunk with conditional flow matching. The motion prior gives the flow a coherent starting point, so one integration step can be enough under the onboard budget. Prediction and execution overlap. The next chunk is conditioned on the part of the current motion already committed, so it can continue the turn instead of restarting it. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-5">[5]</a></p>
+        <p>LightNav’s released model card lists a Qwen3.5 4B backbone. It generates three residual vector quantization (RVQ) action tokens, which the serving stack decodes into a short metric trajectory scaled by the robot’s motion limits. It can also output image points for the direction of travel and the observed target. The public navigation configuration uses ten waypoints spaced by 0.1 s. The report describes an aerial variant with elevation change and lateral motion, but the released WebSocket response documents forward, lateral and yaw, with no altitude field. The public files do not identify a separate aerial checkpoint and 3D action decoder for reproducing the reported aerial numbers. Broad camera support is useful for integration, although a real aerial camera with a different pitch is a separate transfer question. <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-6">[6]</a> <a href="#aerial-source-7">[7]</a> <a href="#aerial-source-8">[8]</a> <a href="#aerial-source-9">[9]</a></p>
+        <p>The two systems also revise their policies with simulated feedback. OpenFlyV2 samples 4,000 training tasks for group-relative reinforcement learning and updates only the action expert. Perturbed turn starts expose the policy to recovery decisions, while the reward penalizes collisions and incorrect stops. Light Origins reports online reinforcement learning gains as scene coverage expands. Its road-crossing and object-goal experiments support the broader data recipe. They leave open how much air-specific reinforcement learning contributed to the flight results. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-5">[5]</a></p>
+        <h2 id="benchmarks">Read the flight results with their test conditions</h2>
+        <div class="comparison-table-wrap" tabindex="0" aria-label="Aerial navigation evaluation and test conditions"><table class="comparison-table"><thead><tr><th scope="col">Setting</th><th scope="col">Reported result</th><th scope="col">What was measured</th></tr></thead><tbody>
+<tr><th scope="row">OpenFlyV2 · onboard physical flights</th><td>160/300 (53.3%) overall and 127/233 (54.5%) at unseen sites <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-2">[2]</a></td><td>DJI M30T, fixed altitude, 10 sites. Observer judged route and final landmark in frame. Clear deviations were terminated and counted as failures.</td></tr>
+<tr><th scope="row">OpenFlyV2 · own simulator protocol</th><td>506/800 (63.25%) seen and 154/300 (51.33%) unseen in paper v3 <a href="#aerial-source-1">[1]</a></td><td>Terminal goal error below 25 m under the paper’s metric, with no detected collision in the episode.</td></tr>
+<tr><th scope="row">LightNav-0.5 · IndoorUAV-VLN</th><td>Unseen success was 28.6% with the fixed-altitude zero-shot ground model and 61.9% after mixed training. Level-flight subsets were 38.9% and 69.4%. <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-10">[10]</a></td><td>Indoor simulation. The zero-shot run used one forward RGB camera and no drone training data.</td></tr>
+<tr><th scope="row">LightNav-0.5 · public OpenFly subset</th><td>39.9% seen and 32.3% unseen after aerial training <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-11">[11]</a></td><td>Outdoor long-range simulation. The technical report presents aggregate outcomes without an altitude-stratified physical result.</td></tr>
+</tbody></table></div>
+        <p>The OpenFly benchmark and OpenFlyV2’s own evaluation suite are different protocols. Even OpenFlyV2’s physical and simulator success criteria ask different questions. A building in the final camera view can establish that the aircraft found the landmark under the physical protocol. Precision arrival at a surveyed point requires an independent measurement. In the paper’s 300 physical trials, the 95% confidence interval for aggregate success is 47.7–58.9%. The main failure modes were confusing visually similar buildings and turning too far. The distribution of sites and tasks also differs between the seen and unseen samples, so the higher observed unseen score is weak evidence about the effect of site novelty itself. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-11">[11]</a></p>
+        <p>LightNav’s indoor numbers change both the training data and the action setting. The level-flight subset is a more focused indicator of transfer, even there the training recipe changes with the checkpoint. Likewise, LightNav’s city demo on a ground robot follows turn-by-turn text from a map service. It demonstrates a useful route interface. The evidence for aerial closed-loop evaluation comes from the simulation results and videos in the aerial section of the report. <a href="#aerial-source-3">[3]</a></p>
+        <h2 id="onboard">Three different clocks in the navigation loop</h2>
+        <p>OpenFlyV2 reports 10 Hz generation of complete action chunks on the DJI M30T’s Jetson Orin NX. In its supervised component ablation, MAM reduces input from 446 tokens to at most 218, and the measured action-expert stage falls from 80 to 20 ms at one integration step. Across the 1,100 pooled simulated episodes, adding MSP to the one-step MAM variant moves success from 53.45% to 57.09%. With two integration steps, MAM alone outperforms MAM plus MSP. The prior pays off most when compute constrains refinement. That is an architecture result at fixed integration budgets. Adding more training data does not, by itself, increase the rate at which a device can process images. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-2">[2]</a></p>
+        <p>Waypoint spacing is the first clock. New predictions are the second. Camera exposure to a command reaching the flight controller is the third. LightNav’s public 0.1 s waypoint interval describes the first clock. Its serving protocol reports server-side timing, yet the report does not provide a comparable sustained onboard aerial measurement. OpenFlyV2 gives the second clock on actual aircraft hardware. Comparing the third would require synchronized measurements through preprocessing, queues, the policy and tracking, with tail latency and dropped frames reported under steady load. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-6">[6]</a> <a href="#aerial-source-7">[7]</a></p>
+        <h2 id="what-to-train">Which failures should get more training data?</h2>
+        <div class="comparison-table-wrap" tabindex="0" aria-label="Candidate data interventions for aerial deployment"><table class="comparison-table"><thead><tr><th scope="col">Capability</th><th scope="col">Data intervention</th><th scope="col">Test with a held-out split</th></tr></thead><tbody>
+<tr><th scope="row">Recognize the intended landmark</th><td>Pair similar roofs and facades with verified positive targets, hard negatives and target-absent views. Vary pitch, height and approach direction.</td><td>Wrong-landmark stops, target-absent false alarms and correct choices at new sites</td></tr>
+<tr><th scope="row">Know when to turn, stop or move to the next leg</th><td>Label intermediate landmarks and leg completion. Collect overshoots, skipped first landmarks and corrected sequences alongside clean demonstrations.</td><td>Correct landmark order, early or late stop, recovery time and complete task success</td></tr>
+<tr><th scope="row">Transfer to the real camera and aircraft</th><td>Pair simulated trajectories with a small, synchronized flight-log set that records camera calibration, image, state, commanded movement and observed response.</td><td>Use a held-out site or camera mount. Compare equal-hour additions of rendered and physical data.</td></tr>
+<tr><th scope="row">Choose a better short trajectory after a deviation</th><td>Replay safe deviations in simulation from the state where the policy made the mistake. Compare recovery labels with reinforcement updates that preserve the same observation and control interface.</td><td>Completion after perturbation, unnecessary interventions, and trajectory rejections under the same time budget</td></tr>
+</tbody></table></div>
+        <p>These are proposed experiments. OpenFlyV2’s real failure modes make landmark disambiguation and missed-turn recovery the first hypotheses to test. Reinforcement learning that updates only the action expert can change how a visual cue is acted on. To improve the landmark representation itself, train and evaluate the vision-language backbone on those hard examples. A compact action expert can learn to reject a bad direction only if the observations distinguish it from a good one. Two identical roofs seen from one angle may call for a new viewpoint or an independent location cue. Collecting more copies of the same approach will do little for that ambiguity. <a href="#aerial-source-1">[1]</a></p>
+        <p>Training can improve the next trajectory or teach an uncertainty signal. A workable aircraft still requires timestamped state estimation, independent flight limits, and a controller that can hold or stop when observations go stale. A data-driven vertical policy also requires a vertical action interface and an evaluation that measures altitude error and physical clearance. Use separately supervised flight controls for those constraints. More images or a higher simulator success rate leave these interfaces and measurements as engineering work.</p>
+        <h2 id="deployment">The next test worth flying</h2>
+        <p>Our working judgment is to test a flight-specific executor for the segments where recognizing a landmark matters, while keeping route management and flight constraints explicit. OpenFlyV2 is a credible starting point for that executor because its action interface and onboard loop are documented and its authors provide controlled physical-flight evidence. LightNav is a useful baseline for the proposition that a large general navigation corpus transfers to flight. Its published ground interface permits a fixed-altitude comparison, while its reported aerial variant requires the corresponding weights and decoder to reproduce. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-5">[5]</a> <a href="#aerial-source-6">[6]</a></p>
+        <p>Start with the same aircraft, camera, flight envelope and task instructions. Compare a route-and-waypoint baseline, that baseline with visual landmark verification, and each reproducible learned executor. Use paired routes with single and sequential landmarks plus visually ambiguous stops. Log whether the correct target was reached and independently verify position. Report interventions, recovery after a wrong turn, sustained inference timing and compute per completed mission. Then repeat on a held-out site before expanding the altitude envelope. This separates the value of learning what to look for from improvements in the planner and controller that execute the flight.</p>
+        <h2 id="related">Related analyses</h2>
+        <ul><li><a href="eponax-lightnav-driving-robot-navigation.html">EponaX and LightNav-0.5: two paths from camera input to navigation</a></li><li><a href="compass1-camera-geometry-memory-navigation.html">Compass 1 and the geometry behind persistent navigation</a></li><li><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></li></ul>
+        <h2 id="sources">Primary sources and code</h2>
+        <ol class="source-list">
+<li id="aerial-source-1"><a href="https://arxiv.org/html/2610.39287v3" target="_blank" rel="noopener noreferrer">OpenFlyV2 paper, December 1 revision</a></li>
+<li id="aerial-source-2"><a href="https://shailab-ipec.github.io/OpenFlyV2/" target="_blank" rel="noopener noreferrer">OpenFlyV2 project and onboard flight videos</a></li>
+<li id="aerial-source-3"><a href="https://www.lightorigins.com/en/blog/lightnav-0.5" target="_blank" rel="noopener noreferrer">LightNav-0.5 report, especially the aerial protocols in Figure 14</a></li>
+<li id="aerial-source-4"><a href="https://huggingface.co/datasets/IPEC-COMMUNITY/AeroBrain" target="_blank" rel="noopener noreferrer">OpenFlyV2-130K public dataset</a></li>
+<li id="aerial-source-5"><a href="https://github.com/SHAILAB-IPEC/OpenFlyV2" target="_blank" rel="noopener noreferrer">OpenFlyV2 training, inference and release notes</a></li>
+<li id="aerial-source-6"><a href="https://github.com/lightorigins/LightNav-0.5/blob/main/docs/PROTOCOL.md" target="_blank" rel="noopener noreferrer">LightNav-0.5 streaming protocol and waypoint schema</a></li>
+<li id="aerial-source-7"><a href="https://github.com/lightorigins/LightNav-0.5/blob/main/docs/CONFIGURATION.md" target="_blank" rel="noopener noreferrer">LightNav-0.5 action decoding and timing configuration</a></li>
+<li id="aerial-source-8"><a href="https://huggingface.co/LightOriginsHQ/LightNav-0.5#model-details" target="_blank" rel="noopener noreferrer">LightNav-0.5 released weights and action codebooks</a></li>
+<li id="aerial-source-9"><a href="https://github.com/lightorigins/LightNav-0.5/blob/main/docs/CAMERAS.md" target="_blank" rel="noopener noreferrer">LightNav-0.5 camera adaptation and stitching</a></li>
+<li id="aerial-source-10"><a href="https://arxiv.org/abs/2512.19024" target="_blank" rel="noopener noreferrer">IndoorUAV benchmark</a></li>
+<li id="aerial-source-11"><a href="https://arxiv.org/html/2502.18041" target="_blank" rel="noopener noreferrer">Original OpenFly aerial navigation benchmark</a></li>
+</ol>
+        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="vlmaps-rua-navigation-vla.html">Semantic maps, robot-use agents, and navigation VLA</a></div><div><span>Next in this topic</span><a href="aerial-vln-fei-gao-five-papers.html">Aerial vision-language navigation through five papers</a></div></div></nav>
+      </div></div></section>
+    </article>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <p>© 2026 1N Robotics. Build toward general intelligence for robots.</p>
+      <div class="footer-links">
+        <a href="https://github.com/1nrobotics/star-nav">GitHub</a><a href="../index.html">Home</a><a href="../product.html">Product</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></div>
+    </div>
+    <div class="container site-stats" aria-label="Site statistics">
+      <span><span>Site views</span> <strong data-site-views>—</strong></span>
+      <span>Since 12 Nov 2026</span>
+      <span><span>Counter by</span> <a href="https://busuanzi.ibruce.info/" target="_blank" rel="noopener noreferrer">Busuanzi</a></span>
+      <span data-stats-unavailable hidden>Count unavailable</span>
+    </div>
+  </footer>
+</body>
+</html>

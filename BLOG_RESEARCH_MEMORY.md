@@ -8,7 +8,7 @@
 
 ## 阅读路线与文章关系
 
-技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（8）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（3）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
+技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（10）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（4）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
 
 综合比较、单模型研究与后续分析保持不同职责；本次调整目录和导航没有重新验证旧文实验或发布状态。新增文章应插入对应主题并更新相邻导航，不恢复倒序大杂烩。周报仍独立按日期倒序。
 
@@ -16,6 +16,9 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
+| 2026-12-12 | [空中 VLN 综述：从高飞团队出发，读懂五篇代表论文](posts/aerial-vln-fei-gao-five-papers.html) | VLN-AR、OpenFlyV2、Fly0、SpatioSight、NaviBridge | 从高飞团队技术演进到五篇空中 VLN 对照 |
+| 2026-12-12 | [OpenFlyV2 与 LightNav‑0.5：两条无人机导航路线](posts/openflyv2-lightnav-aerial-navigation.html) | OpenFlyV2、LightNav-0.5、IndoorUAV-VLN、OpenFly | 空中数据、机载动作生成、真机定高与可训练能力 |
+| 2026-12-12 | [RUA 兴起之后，VLA 和 WAM 还值得研究吗？](posts/robot-use-agents-vla-wam-research.html) | OpenRUA、TinyAstral、AMP1、Fast-RUA、PAT、RoboIntervene、SO-101 Bench | 从工具调用到可验证交接，检验 VLA／WAM 的研究价值 |
 | 2026-12-12 | [从 VLMaps 到机器人使用智能体与导航 VLA](posts/vlmaps-rua-navigation-vla.html) | VLMaps、OneMap、HOV‑SG、OVI‑MAP、SuperNav‑1.5、AECNav、LightNav‑0.5、DualVLN、Qwen‑RobotNav | 语义建图、跨次记忆、目标复核、技能式导航与学习型策略，及同条件真机验证方案 |
 | 2026-12-11 | [第 50 周具身智能周报](posts/embodied-ai-weekly-2026-12-11.html) | Dex-DAgger、EMBODY、MOCNav | 纠错回合、视频到仿真轨迹、多视角复核及实际部署成本 |
 | 2026-12-09 | [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) | EponaX、LightNav-0.5、NAVSIM、Light World Engine | 真实日志与仿真数据扩展、迁移、轨迹生成与部署证据 |
@@ -509,3 +512,35 @@
 - RUA 方案是上层架构。可让学习型 VLA 作为执行技能，把目标验证、地图和任务进度留在策略之外。Qwen‑RobotNav 的任务模式与相机／上下文控制是现有接口案例。StarNav 组合只是提案，保持与 Compass 1 学习历史表征、ROAM 显式风险图的证据边界。试点可用 OneMap 打底，比较首次到访、换起点、目标搬动以及多目标约束，记录完整成功、错停、接管、恢复、p95 延迟和全任务成本
 
 来源：[VLMaps](https://vlmaps.github.io/)、[OneMap](https://github.com/KTH-RPL/OneMap)、[SuperNav‑1.5](https://arxiv.org/html/2611.29912v1)、[AECNav](https://arxiv.org/html/2608.10817v1)、[LightNav‑0.5](https://github.com/lightorigins/LightNav-0.5)、[Qwen‑RobotNav](https://arxiv.org/html/2606.18112v1)。
+
+
+## RUA 阶段综述与 VLA／WAM 之辩
+
+- 2026 年 9 月至 12 月 9 日为主窗口，CaP-X 与 ASPIRE 初版作前史。区分运行时智能体、回合之间的程序或框架迭代，以及训练执行者权重。模型名、动作接口与预置工具一起记录。开放框架不等于开放模型或开放数据。
+- OpenRUA 700／800／500 仿真回合，CaP-Bench 99.0%、LIBERO-PRO 87.0%、RoboCasa365 未见组合 28.1%（160 回合），仿真推理期间暂停，单回合墙钟上限 240 分钟。K1 同模型换工具的 61.1→88.9% 为作者 LIBERO-PRO 子集。
+- AMP1 真机 104/108，去控制器错误恢复 94/108；真实 12 项任务各九次，FR3 和平行夹爪。SO-101 仿真 60 配对回合 21→40→51，VLA 单独 32；45 真机配对 29 对 24，McNemar p=0.30。PAT 二轮 UR3 三项各 20 次每组，55.0% 对 33.3%，起始 VLA 已遥操作微调，其后混合成功片段，非零样本。
+- Fast-RUA 2,793 仿真教师轨迹、33,932 决策步，FR3 五项未见任务 35/50 对同工具原始模型 9/50。亚秒指观测提交到收到工具调用，排除动作执行。Neso OpenARM 12/40。RoboIntervene 12,230 条仿真修正是局部验收记录，整任务成功另计。
+- VLA 在快速闭环、重复动作与接触上有验证价值；WAM 要分训练监督、运行时预测、外部可交互仿真。固定数据与架构的未来视频消融支持熟悉任务收益，随机化不稳定。GR00T 2 的 292/300 是编排、策略和恢复的系统结果。
+- 建议按同本体、同传感、同工具权限和预算对照 RUA、独立策略与混合方案，测完整任务、错误打断、干预后回接、端到端尾延迟和合格任务成本。未独立复跑文中实验。
+
+来源：[AMP1](https://arxiv.org/html/2611.09892v1)、[SO-101 Bench](https://arxiv.org/html/2610.36420v1)、[Fast-RUA](https://arxiv.org/html/2612.06021v1)、[PAT](https://arxiv.org/html/2612.04896v1)、[WAM 受控消融](https://arxiv.org/html/2610.34593v2)。
+
+## OpenFlyV2 与 LightNav-0.5：无人机导航的数据与执行
+
+- OpenFlyV2 论文 v3（2026-12-01）为 72,352 条语言轨迹、60,006 组视觉问答、13 个场景中 10 个训练。渲染包含真实场地的 3DGS 重建，真机零样本指未用真实飞行动作训练、未做试验点微调。公开数据暂缺两个废墟场景。
+- Qwen3.5-0.8B 与 0.2B 动作专家，MAM 压缩运动历史、MSP 运动先验加一步流匹配，12 路点三轴位移与停止。Orin NX 真机 10 Hz 更新动作块。动作专家 80→20 毫秒是组件消融，不是端到端延迟。
+- DJI M30T 定高真机 160/300，未见场地 127/233。观察员按路线与终止画面确认，明显偏离人工终止计失败。v3 自有仿真为已见 506/800、未见 154/300。真机和仿真门槛不同，勿把与 OpenFly 公开子集同名误当成同场对照。
+- LightNav-0.5 的约 20,000 小时为通用导航后训练，未披露空中比例。空中定高零样本 IndoorUAV-VLN 未见 28.6%，混合训练 61.9%；平飞子集 38.9%／69.4%，OpenFly 公开子集含空中数据为 39.9%／32.3%。均仿真。公开接口前向、横向、偏航，0.1 秒路点间隔不代表无人机机载闭环 10 Hz；三维空中评测需要核对对应权重和解码器。
+- 围绕相似地标、找不到目标、过度转向、分段验证、自身观测和动作失配采集纠正数据。独立飞控和真机净空验证另有接口责任。后续优先控制同机、同输入、同预算，测正确到达、干预、恢复和尾延迟。
+
+来源：[OpenFlyV2 论文 v3](https://arxiv.org/html/2610.39287v3)、[OpenFlyV2 代码](https://github.com/SHAILAB-IPEC/OpenFlyV2)、[LightNav-0.5 技术报告](https://www.lightorigins.com/en/blog/lightnav-0.5)、[LightNav 推理协议](https://github.com/lightorigins/LightNav-0.5/blob/main/docs/PROTOCOL.md)。
+
+## 空中 VLN 五篇综述与高飞团队路线
+
+- 周鑫／高飞等 EGO-Planner 局部几何 → VLA-AN 3DGS 与结构化动作 → VLN-AR 任务 Agent、机载视觉语言模型和动作专家。指令要变成可以检验的测量问题。OpenFly 初代作者 Yunpeng Gao 与高飞是不同研究者。
+- VLN-AR Table II，作者室外仿真 5 米阈值下 AerialVLN 78.15%、OpenFly 76.88%，VLA-AN 同表 67.37%／64.67%。两种平台机载真机混合任务 91/101。另设超过 5 米高差 19/20。Agent 长程消融 57.4%→88.0%。2 Hz VLM、超过 200 Hz 动作专家、7.1–9.4 倍每 token 解码属于不同测量。
+- OpenFlyV2 v3 真机定高 160/300，未见 127/233，10 Hz 机载动作块。Fly0 v2 在自己的协议下 AerialVLN 70.4%、OpenFly 64.7%、Fly0-Real 62.9%，真机采用机外语义模型、RGB-D／LiDAR／VIO 与机载规划。Ego-Planner 是 Fly0 独立团队对高飞等工作的复用。
+- SpatioSight OpenFlyV2 自设评测总体 60.00%、未见 42.00%，不要与 OpenFlyV2 策略 v3 真机或其他仿真结果混排。九帧几何编码是 Orin NX 瓶颈，三条真机案例为选例、机外推理。NaviBridge 按需升降计失败后 OpenFly 已见／未见 51.55%／47.28%，1,795 任务总体联合训练 50.58% 对无人机单训 38.89%。物理演示含四任务各一示范与一任务级留出，RTX 3070 近端推理。
+- 五篇是阅读优先级。横评统一数据切分、相机、位置源、动作自由度、到达与接管判据，再分清明确到达、视觉捕获目标和任务完成。未独立复跑论文飞行实验。
+
+来源：[VLN-AR](https://arxiv.org/html/2611.23930)、[空中具身智能观点](https://doi.org/10.1093/nsr/nwag404)、[OpenFlyV2](https://arxiv.org/html/2610.39287v3)、[Fly0](https://arxiv.org/html/2602.15875v2)、[SpatioSight](https://arxiv.org/html/2612.04110v1)、[NaviBridge](https://arxiv.org/html/2611.37301v1)。

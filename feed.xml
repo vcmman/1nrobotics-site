@@ -5,8 +5,32 @@
     <link>https://1nrobotics.com/blog.html</link>
     <description>Weekly briefings and technical analysis on embodied intelligence, data, robot learning, and deployment.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 10:40:49 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 10:45:21 +0800</lastBuildDate>
     <atom:link href="https://1nrobotics.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Aerial vision-language navigation through five papers</title>
+      <link>https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html</link>
+      <guid isPermaLink="true">https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html</guid>
+      <pubDate>Sat, 12 Dec 2026 10:45:21 +0800</pubDate>
+      <category>Technical analysis</category>
+      <description>Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight</description>
+    </item>
+    <item>
+      <title>OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</title>
+      <link>https://1nrobotics.com/posts/openflyv2-lightnav-aerial-navigation.html</link>
+      <guid isPermaLink="true">https://1nrobotics.com/posts/openflyv2-lightnav-aerial-navigation.html</guid>
+      <pubDate>Sat, 12 Dec 2026 10:45:21 +0800</pubDate>
+      <category>Technical analysis</category>
+      <description>What aerial data teaches, what runs on the aircraft, and what the flight trials measure</description>
+    </item>
+    <item>
+      <title>Are VLA and WAM still worth studying in the age of robot-use agents?</title>
+      <link>https://1nrobotics.com/posts/robot-use-agents-vla-wam-research.html</link>
+      <guid isPermaLink="true">https://1nrobotics.com/posts/robot-use-agents-vla-wam-research.html</guid>
+      <pubDate>Sat, 12 Dec 2026 10:45:21 +0800</pubDate>
+      <category>Technical analysis</category>
+      <description>What changed in robot-use agents from September to December 2026, and where learned control earns its place</description>
+    </item>
     <item>
       <title>From VLMaps to robot-use agents and navigation VLA</title>
       <link>https://1nrobotics.com/posts/vlmaps-rua-navigation-vla.html</link>

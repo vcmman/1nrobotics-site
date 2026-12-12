@@ -29,7 +29,9 @@
 5. [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) — 工业案例：对照场地孪生、视觉增广、真机局部导航与全局规划
 6. [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) — 横向比较：把驾驶日志、程序化场景、动作接口与实测条件放到同一条分析链
 7. [从 VLMaps 到机器人使用智能体与导航 VLA](posts/vlmaps-rua-navigation-vla.html) — 室内系统比较：把地图查询、跨次记忆和到达复核接到可替换的导航执行器
-8. [从 Pi3X 几何到持续导航：一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
+8. [OpenFlyV2 与 LightNav‑0.5：两条无人机导航路线](posts/openflyv2-lightnav-aerial-navigation.html) — 空中导航：接续 LightNav 地面比较，加入空中数据、定高真机与三维动作的对照
+9. [空中 VLN 综述：从高飞团队出发，读懂五篇代表论文](posts/aerial-vln-fei-gao-five-papers.html) — 综述：沿高飞团队的技术路线，对照五篇空中 VLN 论文的接口与证据
+10. [从 Pi3X 几何到持续导航：一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) — 研究路线建议：将前述思路转为分阶段实验与明确决策门槛
 
 ### 数据采集与仿真
 
@@ -71,8 +73,9 @@
 区分任务智能体、预测策略与改进它们的反馈循环
 
 1. [Agentic 机器人：NVIDIA 与 TinyAstral](posts/agentic-robotics-nvidia-rsi-tinyastral.html) — 系统总览：从系统层面理解导航、操作与策略迭代开发
-2. [Agentic WAM、MoT 与灵巧控制](posts/nvidia-agentic-wam-mot-dexterity-analysis.html) — 架构研究：检查技能程序、世界预测与快速控制之间的接口
-3. [GPT-6 Astra 与机器人系统分工](posts/gpt6-astra-robotics-new-stack.html) — 早期视角：通用模型、VLA／WAM 策略与控制的分工
+2. [RUA 兴起之后，VLA 和 WAM 还值得研究吗？](posts/robot-use-agents-vla-wam-research.html) — 阶段综述：从工具调用、低延迟后训练和接管数据，检验 RUA、VLA 与 WAM 的互补边界
+3. [Agentic WAM、MoT 与灵巧控制](posts/nvidia-agentic-wam-mot-dexterity-analysis.html) — 架构研究：检查技能程序、世界预测与快速控制之间的接口
+4. [GPT-6 Astra 与机器人系统分工](posts/gpt6-astra-robotics-new-stack.html) — 早期视角：通用模型、VLA／WAM 策略与控制的分工
 
 ## 后续新增文章如何维护
 
