@@ -66,3 +66,16 @@
 ## 2026-12-12 新增语义导航、RUA 与 VLA 对比
 
 [语义导航对比](posts/vlmaps-rua-navigation-vla.html) 接续 ROAM 的显式语义接口，把问题收敛到室内物体实例、可达观察位姿和跨次记忆。与 Compass 1 的学习型历史表征和既有一年路线相互补充。文章区分路线指令跟随、找物、跨次重定位与动态物体重找，保留不同相机、样本、停止规则和重试条件。所提 StarNav 组合仍待配对真机验证。
+
+
+## 2026-12-09 新增：RUA 阶段综述与 VLA／WAM 辩论
+
+新增 [RUA 兴起之后，VLA 和 WAM 还值得研究吗？](posts/robot-use-agents-vla-wam-research.html)，位于 Agentic 机器人系统总览与 AW-0 架构分析之间。沿用 TinyAstral 的框架改进与模型训练分工，用 AMP1 恢复消融、SO-101 Bench 混合执行、PAT 真机自举及 Fast-RUA 的决策延迟补充新证据。WAM 未来监督收益与跨域、在线预测分别检验。文章不把仿真进度分当真机任务成功率，也不把受控演示当规模化部署。
+
+## 2026-12-10 新增：空中导航对照
+
+新增 [OpenFlyV2 与 LightNav‑0.5：两条无人机导航路线](posts/openflyv2-lightnav-aerial-navigation.html)，位于 EponaX／LightNav 导航比较之后、一年路线之前。沿用 LightNav 的程序化数据、动作码本与公开时钟口径，补充 OpenFlyV2 v3 的动作专家、机载闭环、300 次定高真机证据。OpenFly 基准与 OpenFlyV2 自有仿真分列，空中动作可表达的升降与真机测试的定高条件分开。数据建议按错地标、过度转向、提前宣布到达和传感迁移分别验收。未独立复跑飞行实验。
+
+## 2026-12-10 新增：高飞团队与空中 VLN 五篇综述
+
+新增 [空中 VLN 综述：从高飞团队出发，读懂五篇代表论文](posts/aerial-vln-fei-gao-five-papers.html)，排在 OpenFlyV2／LightNav 空中对照之后、一年路线之前。前篇聚焦空中数据和动作流程，本篇沿高飞团队的 EGO-Planner、VLA-AN、VLN-AR 技术线，看任务层、语义几何接口和机载动作分工。五篇用各自实测条件对照，尤其避免把 OpenFly 与 OpenFlyV2 同名使用、混排定高与变高试飞，以及混用单 token、动作块与端到端延迟。
