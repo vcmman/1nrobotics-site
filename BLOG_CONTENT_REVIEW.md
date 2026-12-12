@@ -61,3 +61,8 @@
 ## 2026-12-09 新增：驾驶与机器人导航比较
 
 新增 [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html)，放在 Idealworks COMPASS 与一年路线之间。衔接 BEVFormer／UniAD 的表征和规划分工、Compass 1 的几何与历史、Idealworks 的现场部署。保留两套系统的相机与路线先验、后训练和实测分母。NAVSIM 分数不与仿真导航成功率混排；双 5090 规划更新与机器人的输入采样分开。以 LightNav-0.5 官方资料核查模型名，不把固定高度零样本与加空中数据后的结果合并。
+
+
+## 2026-12-12 新增语义导航、RUA 与 VLA 对比
+
+[语义导航对比](posts/vlmaps-rua-navigation-vla.html) 接续 ROAM 的显式语义接口，把问题收敛到室内物体实例、可达观察位姿和跨次记忆。与 Compass 1 的学习型历史表征和既有一年路线相互补充。文章区分路线指令跟随、找物、跨次重定位与动态物体重找，保留不同相机、样本、停止规则和重试条件。所提 StarNav 组合仍待配对真机验证。

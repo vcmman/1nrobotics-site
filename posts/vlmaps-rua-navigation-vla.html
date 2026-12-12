@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="description" content="What robots should store about a place, when to search again, and where learned navigation fits" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="1N Robotics" />
+  <title>From VLMaps to robot-use agents and navigation VLA | 1N Robotics</title>
+  <link rel="canonical" href="https://1nrobotics.com/posts/vlmaps-rua-navigation-vla.html" />
+  <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
+  <link rel="stylesheet" href="../style.css?v=16" />
+  <script src="../i18n.js?v=29" defer></script>
+
+  <meta property="og:title" content="From VLMaps to robot-use agents and navigation VLA" />
+  <meta property="og:description" content="What robots should store about a place, when to search again, and where learned navigation fits" />
+  <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
+  <meta property="og:url" content="https://1nrobotics.com/posts/vlmaps-rua-navigation-vla.html" />
+  <meta property="og:type" content="article" />
+  <script src="../site-stats.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="brand-link"><img src="../logo-images/logo-old.png" alt="1N Robotics Logo" class="logo" /><span class="brand-wordmark">1N Robotics</span></a>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../product.html">Product</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="mailto:contact@1nrobotics.com" class="nav-cta">Contact</a>
+        <button class="language-switch" type="button" data-language-toggle aria-label="切换到中文">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="page-hero article-hero">
+        <div class="container narrow">
+          <p class="eyebrow">Technical analysis · Semantic navigation</p>
+          <h1>From VLMaps to robot-use agents and navigation VLA</h1>
+          <p class="lead article-deck">What robots should store about a place, when to search again, and where learned navigation fits</p>
+          <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time> · 9 min read · 1N Robotics</p>
+        </div>
+      </header>
+      <section class="content-section">
+        <div class="container narrow">
+          <div class="article-body">
+            <p>Ask a robot to go to the printer by the meeting-room door. On Monday it finds the printer. On Tuesday it starts from the other end of the hall and should get there faster. On Wednesday the printer has moved. The same shortcut now leads to an empty corner. These three runs test discovery, recall, and correction, and a strong result on the first says little about the other two.</p>
+            <p>VLMaps made a map searchable in natural language. Recent systems make its contents easier to verify and revise, while learned navigation has become much better at following routes from camera history. For recurring indoor tasks, our design choice is a metric map with editable object memory, a robot-use agent (RUA) to choose the next skill, and a learned navigator where it improves local execution. Here RUA describes an architecture, and vision-language navigation (VLN) describes a task. A vision-language-action (VLA) policy can carry out that task on its own or as a skill inside the agent.</p>
+            <p class="article-callout">Evidence reviewed on 10 December 2026. The numbers below come from the authors’ reported experiments. The StarNav design and trial are proposals from 1N Robotics.</p>
+            <h2 id="maps">How semantic maps became useful for search</h2>
+            <p>VLMaps back-projects language-aligned pixel features from posed RGB-D frames into a common map. A text query retrieves spatial evidence for a category or a relation such as “between the sofa and TV.” This works best where measurements already cover the scene. VLFM extends the idea to unknown space by ranking exploration frontiers, the boundaries between observed free space and unknown space. SG-Nav adds online object and room context, then reobserves candidates to correct recognition errors. The map now helps the robot decide where to look next. <a href="#semantic-nav-source-1">[1]</a> <a href="#semantic-nav-source-2">[2]</a> <a href="#semantic-nav-source-3">[3]</a></p>
+            <p>OneMap keeps the dense feature-map approach and updates it probabilistically as new views arrive. Its code includes single- and multi-object evaluation, and the authors report real-time physical operation on a Jetson AGX Orin. Instance maps offer a different trade-off. HOV-SG organizes floors, rooms, and objects, while OVI-MAP first builds 3D instance geometry and then extracts semantics from selected views. For “the printer by the door,” an instance record can point to that particular printer, its doorway, and the snapshots that justify the match. <a href="#semantic-nav-source-4">[4]</a> <a href="#semantic-nav-source-5">[5]</a> <a href="#semantic-nav-source-6">[6]</a></p>
+            <p>The practical map has two layers. Geometry answers whether a pose is traversable. A semantic index proposes where to look. Keep a few posed keyframes as evidence and tie instance coordinates to the SLAM pose graph so that a loop-closure correction can move them with the map. Descriptions can help rank candidates, especially for unfamiliar names, while measured depth, visibility and clearance still determine where the robot can stand. <a href="#semantic-nav-source-5">[5]</a> <a href="#semantic-nav-source-6">[6]</a> <a href="#semantic-nav-source-7">[7]</a></p>
+            <h2 id="memory">How a robot reuses and updates spatial memory</h2>
+            <p>SuperNav-1.5 gives its agent a room-like partition of the occupancy map and lets it create or update named memory nodes linked to SLAM poses. It also retains intermediate keyframes and annotates them asynchronously. At the start of a new session, semantic recall narrows the likely area, then geometric alignment estimates the transform back into the stored map. The memory can then answer a route query from a different start. <a href="#semantic-nav-source-7">[7]</a></p>
+            <p>A map match gives you a coordinate. It cannot tell you whether the printer still sits there. DovSG and EvoNav-Bench make scene change a separate problem. In our proposed design, a record carries the last observation time, pose uncertainty, and alternative matches. A missed detection only counts against an old record if the expected location was within view and sufficiently clear. After a confirmed change, keep the old sighting as history and update the current location. AECNav’s negative evidence and MOCNav’s separate viewing directions give practical ways to avoid trusting a single bad view. <a href="#semantic-nav-source-8">[8]</a> <a href="#semantic-nav-source-9">[9]</a> <a href="#semantic-nav-source-10">[10]</a> <a href="#semantic-nav-source-11">[11]</a></p>
+            <h2 id="agent">A RUA design for StarNav</h2>
+            <p>Give the task agent access to a short list of skills with structured results. It can look up a place, ground an object in the current view, explore a frontier, navigate to a pose, or verify arrival. A location lookup returns candidate IDs and observation times. Navigation returns a reached pose, a blocked route or a timeout, plus the evidence needed to decide what to do next. The agent has a task and search budget. The local executor retains authority over obstacle avoidance, braking and motion limits, including when an API is slow or unavailable. <a href="#semantic-nav-source-7">[7]</a> <a href="#semantic-nav-source-12">[12]</a> <a href="#semantic-nav-source-13">[13]</a></p>
+            <figure class="wam-figure">
+              <figcaption>From a language request to a verified stop</figcaption>
+              <div class="wam-lanes">
+                <div class="wam-lane">
+                  <h3>Resolve the goal</h3>
+                  <div class="wam-step">Extract the object and spatial constraints</div>
+                  <div class="wam-step">Retrieve instances and inspect recent evidence</div>
+                </div>
+                <div class="wam-lane">
+                  <h3>Reach a viewpoint</h3>
+                  <div class="wam-step">Plan to a reachable observation pose</div>
+                  <div class="wam-step">Explore an informative frontier if the evidence is weak</div>
+                </div>
+                <div class="wam-lane">
+                  <h3>Verify and update</h3>
+                  <div class="wam-step">Check the object identity, visibility and distance</div>
+                  <div class="wam-step">Stop on confirmation or record the failure and replan</div>
+                </div>
+              </div>
+            </figure>
+            <p>For the printer task, the goal is a reachable pose facing the correct printer, clear of the doorway. The last image should confirm the target and fresh depth should support the stand-off distance. If the corridor is blocked, keep the long-lived object location and change the route. If the object is absent, revise the object hypothesis and look elsewhere. Those failures should produce different updates. RTNav’s asynchronous execution is relevant here because delaying control while perception or reasoning runs also changes the wall-clock result. <a href="#semantic-nav-source-10">[10]</a> <a href="#semantic-nav-source-13">[13]</a> <a href="#semantic-nav-source-14">[14]</a></p>
+            <h2 id="policies">What learned navigation policies do well</h2>
+            <div class="comparison-table-wrap" role="region" aria-label="Architecture comparison for indoor navigation" tabindex="0">
+              <table class="comparison-table">
+                <thead><tr>
+                  <th scope="col">Approach</th>
+                  <th scope="col">State and execution</th>
+                  <th scope="col">Best uses and costs</th>
+                </tr></thead>
+                <tbody>
+                <tr>
+                  <td>Semantic map + planner</td>
+                  <td>Metric state, object observations and semantic frontier scores. A geometric planner executes the route.</td>
+                  <td>Repeated object queries, inspectable errors and low task-label costs. Mapping, calibration and relocalization still cost engineering time. <a href="#semantic-nav-source-4">[4]</a> <a href="#semantic-nav-source-10">[10]</a></td>
+                </tr>
+                <tr>
+                  <td>Learned policy, such as LightNav-0.5</td>
+                  <td>Camera views, language and history condition action predictions. Route and visual priors come from training.</td>
+                  <td>Long instruction following and transfer across trained sensor configurations. Persistent site memory requires an explicit interface of its own. <a href="#semantic-nav-source-15">[15]</a></td>
+                </tr>
+                <tr>
+                  <td>Dual-system navigator, such as DualVLN</td>
+                  <td>A slower model resolves a local visual or latent goal. A faster diffusion policy generates the trajectory.</td>
+                  <td>Useful for smooth short-horizon execution. The system still needs a plan for global revisits and contradictory observations. <a href="#semantic-nav-source-16">[16]</a></td>
+                </tr>
+                <tr>
+                  <td>RUA with a learned navigation skill</td>
+                  <td>Task state and site memory persist outside the policy. The agent selects tools and checks receipts. A geometry or learned executor handles motion.</td>
+                  <td>Useful when goals involve ambiguity, ordered visits or recovery. Calls, retries and memory maintenance count toward total cost. <a href="#semantic-nav-source-7">[7]</a> <a href="#semantic-nav-source-12">[12]</a> <a href="#semantic-nav-source-17">[17]</a></td>
+                </tr></tbody>
+              </table>
+            </div>
+            <p>The data budgets explain part of the gap. LightNav-0.5’s authors grew the training worlds from over 2,000 to over 10,000, and the post-training corpus from over 4,000 to roughly 20,000 hours, using reconstructed and procedurally generated worlds. That teaches the policy priors it can use on the first visit. A map-based system acquires site facts at run time and spends its budget on camera calibration, depth quality, map alignment and revisit data. It may require no task-specific navigation training, though its detectors and language models are still pretrained. For a RUA, collect failed lookups, blocked routes and incorrect stops as well as successful runs. Those examples test the boundaries between skills. <a href="#semantic-nav-source-4">[4]</a> <a href="#semantic-nav-source-10">[10]</a> <a href="#semantic-nav-source-12">[12]</a> <a href="#semantic-nav-source-15">[15]</a></p>
+            <p>Qwen-RobotNav makes the overlap concrete. Its upper planner can switch the learned executor’s task mode, camera weights and history budget by subtask, then use returned trajectory evidence to plan again. That is a viable alternative to making an agent perform every perception and motion decision itself. For instance, use the explicit map to route to a room, then ask the policy to follow a local language cue while the executor monitors clearance and arrival. <a href="#semantic-nav-source-17">[17]</a></p>
+            <h2 id="evidence">What the public results actually measure</h2>
+            <p>Room-to-Room and Room-across-Room (R2R and RxR) measure instruction following. ObjectNav measures whether the robot finds and stops at a requested object. The open-vocabulary version, HM3D-OVON, expands the vocabulary. A separate revisit test measures whether site memory helps after the starting pose changes. SR means success rate and SPL weights successes by path efficiency. Read each result with its own sensor and stopping rule. <a href="#semantic-nav-source-7">[7]</a> <a href="#semantic-nav-source-15">[15]</a> <a href="#semantic-nav-source-18">[18]</a></p>
+            <div class="comparison-table-wrap" role="region" aria-label="Author-reported results and evaluation conditions" tabindex="0">
+              <table class="comparison-table">
+                <thead><tr>
+                  <th scope="col">Question</th>
+                  <th scope="col">Reported result</th>
+                  <th scope="col">What was tested</th>
+                </tr></thead>
+                <tbody>
+                <tr>
+                  <td>Can a learned policy follow long route instructions?</td>
+                  <td>LightNav-0.5 reaches 79.5% SR on R2R-CE and 85.3% on RxR-CE</td>
+                  <td>Unseen validation splits in simulation, panoramic RGB, shared weights without benchmark-specific fine-tuning <a href="#semantic-nav-source-15">[15]</a></td>
+                </tr>
+                <tr>
+                  <td>Can it find an unseen category?</td>
+                  <td>LightNav-0.5 reports 53.8% SR / 29.6% SPL with a pinhole view and 58.0% / 34.8% with panorama</td>
+                  <td>HM3D-OVON val-unseen in simulation. Camera configuration changes. HarnessVLN separately reports 59.3% SR / 36.6% SPL over 3,000 HM3D-OVON tasks with RGB-D, a 500-step budget and a 1 m criterion. <a href="#semantic-nav-source-12">[12]</a> <a href="#semantic-nav-source-15">[15]</a></td>
+                </tr>
+                <tr>
+                  <td>Does accumulated evidence help a zero-shot search?</td>
+                  <td>AECNav reports 84.7% SR / 45.3% SPL. Disabling evidence consolidation lowers SR to 71.9%.</td>
+                  <td>1,000 HM3D-v2 RGB-D simulation episodes with six fixed categories. Separately, 38/40 on a Go2 across four indoor scenes, with about 197 ms per decision on an external workstation. <a href="#semantic-nav-source-10">[10]</a></td>
+                </tr>
+                <tr>
+                  <td>Does memory help after a restart?</td>
+                  <td>SuperNav-1.5 improves SR from 78% to 82% and SPL from 43.64% to 50.22%</td>
+                  <td>150 Habitat-GS simulation episodes, same target on the second run from a changed spawn. Its separate 78.33% HM3D-OVON result used 120 tasks, a 500-step budget, a 1 m threshold and three unreachable cases counted as successes. <a href="#semantic-nav-source-7">[7]</a></td>
+                </tr></tbody>
+              </table>
+            </div>
+            <p>The final stop is a bottleneck in both families. On StopWatch’s audited HM3D-OVON subset of 2,309 tasks, its split perception-policy system reports 69.6% success at the 0.25 m criterion. Replacing predicted grounding with ground truth raises that same policy to 91.6%. Light Origins also reports 76.1% for panoramic LightNav-0.5 on that clean protocol. Read those results with the camera coverage in view. We would test a separate arrival check with the executor held fixed. <a href="#semantic-nav-source-14">[14]</a> <a href="#semantic-nav-source-15">[15]</a></p>
+            <h2 id="trial">Start with a test that can separate the gains</h2>
+            <p>For StarNav, first reproduce OneMap as a map-and-search baseline. Then add persistent object records and independent stop verification. Run a learned policy alone on the same tasks, and run it again as a skill under the agent with the same geometric safety envelope. Keep the camera, starting poses, compute budget, retry policy and stopping rule fixed where possible. If a native RGB-only policy and an RGB-D system receive different sensors, report that difference and also run a common-sensor comparison where the interfaces permit it. <a href="#semantic-nav-source-4">[4]</a> <a href="#semantic-nav-source-7">[7]</a> <a href="#semantic-nav-source-13">[13]</a> <a href="#semantic-nav-source-15">[15]</a></p>
+            <p>Use held-out buildings and isolate four cases in the trial: first visit, another start in the same building, a moved target, and instructions with an ordered or spatial constraint. Record task completion, wrong stops, safety interventions, recovery rate, elapsed time and path length. Include p95 end-to-end decision delay, mapping and labeling labor, and per-task compute or API cost. Count aborts and retries in the wall-clock result. Report scores separately for each case so an easy revisit cannot hide poor performance on new sites. <a href="#semantic-nav-source-9">[9]</a> <a href="#semantic-nav-source-13">[13]</a> <a href="#semantic-nav-source-18">[18]</a></p>
+            <p>Our near-term bet is on combining explicit site memory with a replaceable executor. The strongest direct evidence is narrower: memory improved second-session path efficiency in SuperNav-1.5, and multi-view evidence helped AECNav reject lookalikes. The proposed combination still needs repeatable physical trials, especially with moved objects and blocked routes. If a learned skill brings no measurable gain on approach, recovery or latency, keep the geometric executor. If the agent reduces wrong stops and repeat search at a comparable cost, keep the agent and continue improving the policy beneath it. <a href="#semantic-nav-source-7">[7]</a> <a href="#semantic-nav-source-10">[10]</a></p>
+            <h2 id="related">Continue the reading path</h2>
+            <ul>
+              <li><a href="compass1-camera-geometry-memory-navigation.html">Compass 1 and the learned geometry-to-action route</a></li>
+              <li><a href="agentic-robotics-nvidia-rsi-tinyastral.html">Agentic robotics and the boundary between planner and policy</a></li>
+              <li><a href="https://github.com/1nrobotics/star-nav" target="_blank" rel="noopener noreferrer">StarNav repository</a></li>
+            </ul>
+            <h2 id="sources">Primary sources and reproducibility references</h2>
+            <ol class="source-list">
+              <li id="semantic-nav-source-1"><a href="https://vlmaps.github.io/" target="_blank" rel="noopener noreferrer">VLMaps project, paper and code</a></li>
+              <li id="semantic-nav-source-2"><a href="https://arxiv.org/abs/2312.03275" target="_blank" rel="noopener noreferrer">VLFM and semantic frontier exploration</a></li>
+              <li id="semantic-nav-source-3"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/098491b37deebbe6c007e69815729e09-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">SG-Nav and online scene graphs</a></li>
+              <li id="semantic-nav-source-4"><a href="https://github.com/KTH-RPL/OneMap" target="_blank" rel="noopener noreferrer">OneMap implementation and evaluation</a></li>
+              <li id="semantic-nav-source-5"><a href="https://hovsg.github.io/" target="_blank" rel="noopener noreferrer">HOV-SG and hierarchical maps</a></li>
+              <li id="semantic-nav-source-6"><a href="https://ovi-map.github.io/" target="_blank" rel="noopener noreferrer">OVI-MAP and online instance-semantic mapping</a></li>
+              <li id="semantic-nav-source-7"><a href="https://arxiv.org/html/2611.29912v1" target="_blank" rel="noopener noreferrer">SuperNav-1.5 paper and cross-session evaluation</a></li>
+              <li id="semantic-nav-source-8"><a href="https://github.com/BJHYZJ/DovSG" target="_blank" rel="noopener noreferrer">DovSG and local updates to scene graphs</a></li>
+              <li id="semantic-nav-source-9"><a href="https://arxiv.org/abs/2609.08292" target="_blank" rel="noopener noreferrer">EvoNav-Bench and scene changes between tasks</a></li>
+              <li id="semantic-nav-source-10"><a href="https://arxiv.org/html/2608.10817v1" target="_blank" rel="noopener noreferrer">AECNav ablations and real-robot trials</a></li>
+              <li id="semantic-nav-source-11"><a href="https://arxiv.org/html/2612.12386v1" target="_blank" rel="noopener noreferrer">MOCNav multi-view confirmation</a></li>
+              <li id="semantic-nav-source-12"><a href="https://arxiv.org/html/2609.15195v1" target="_blank" rel="noopener noreferrer">HarnessVLN tool interfaces and evaluation</a></li>
+              <li id="semantic-nav-source-13"><a href="https://arxiv.org/abs/2608.26496" target="_blank" rel="noopener noreferrer">RTNav and real-time evaluation</a></li>
+              <li id="semantic-nav-source-14"><a href="https://arxiv.org/html/2610.23841v1" target="_blank" rel="noopener noreferrer">StopWatch goal grounding and the audited split</a></li>
+              <li id="semantic-nav-source-15"><a href="https://github.com/lightorigins/LightNav-0.5" target="_blank" rel="noopener noreferrer">LightNav-0.5 training summary and evaluation tables</a></li>
+              <li id="semantic-nav-source-16"><a href="https://arxiv.org/abs/2512.08186" target="_blank" rel="noopener noreferrer">DualVLN and its dual-system architecture</a></li>
+              <li id="semantic-nav-source-17"><a href="https://arxiv.org/html/2606.18112v1" target="_blank" rel="noopener noreferrer">Qwen-RobotNav task-adaptive interface</a></li>
+              <li id="semantic-nav-source-18"><a href="https://arxiv.org/abs/2409.14296" target="_blank" rel="noopener noreferrer">HM3D-OVON benchmark definition</a></li>
+            </ol>
+            <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="eponax-lightnav-driving-robot-navigation.html">EponaX and LightNav-0.5: two paths from camera input to navigation</a></div><div><span>Next in this topic</span><a href="bevformer-uniad-pi3x-compass-one-year-roadmap.html">From Pi3X geometry to persistent navigation: a one-year plan</a></div></div></nav>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <p>© 2026 1N Robotics. Build toward general intelligence for robots.</p>
+      <div class="footer-links">
+        <a href="https://github.com/1nrobotics/star-nav">GitHub</a><a href="../index.html">Home</a><a href="../product.html">Product</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></div>
+    </div>
+    <div class="container site-stats" aria-label="Site statistics">
+      <span><span>Site views</span> <strong data-site-views>—</strong></span>
+      <span>Since 12 Nov 2026</span>
+      <span><span>Counter by</span> <a href="https://busuanzi.ibruce.info/" target="_blank" rel="noopener noreferrer">Busuanzi</a></span>
+      <span data-stats-unavailable hidden>Count unavailable</span>
+    </div>
+  </footer>
+</body>
+</html>
