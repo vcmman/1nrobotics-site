@@ -5,15 +5,15 @@
     <link>https://1nrobotics.com/blog.html</link>
     <description>Weekly briefings and technical analysis on embodied intelligence, data, robot learning, and deployment.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 10:45:21 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 19:31:30 +0800</lastBuildDate>
     <atom:link href="https://1nrobotics.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Aerial vision-language navigation through five papers</title>
+      <title>What counts as arrival in aerial navigation? VLN-AR and four other approaches</title>
       <link>https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html</guid>
       <pubDate>Sat, 12 Dec 2026 10:45:21 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>Fei Gao’s research lineage, the strongest results under their own protocols, and what holds up in flight</description>
+      <description>Five aerial VLN papers, starting with Fei Gao’s team and its work on turning a language goal into a flight trajectory</description>
     </item>
     <item>
       <title>OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://1nrobotics.com/posts/openflyv2-lightnav-aerial-navigation.html</guid>
       <pubDate>Sat, 12 Dec 2026 10:45:21 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>What aerial data teaches, what runs on the aircraft, and what the flight trials measure</description>
+      <description>OpenFlyV2 reports fixed-altitude flight trials. LightNav’s aerial benchmark runs in simulation and its long outdoor demonstration uses a ground robot</description>
     </item>
     <item>
       <title>Are VLA and WAM still worth studying in the age of robot-use agents?</title>
@@ -32,12 +32,12 @@
       <description>What changed in robot-use agents from September to December 2026, and where learned control earns its place</description>
     </item>
     <item>
-      <title>From VLMaps to robot-use agents and navigation VLA</title>
+      <title>Beyond VLMaps, how should a robot find a printer that moved?</title>
       <link>https://1nrobotics.com/posts/vlmaps-rua-navigation-vla.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/vlmaps-rua-navigation-vla.html</guid>
       <pubDate>Sat, 12 Dec 2026 10:40:49 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>What robots should store about a place, when to search again, and where learned navigation fits</description>
+      <description>When to trust an old observation, when to look again and when to update an object’s location</description>
     </item>
     <item>
       <title>What counts as useful robot experience?</title>
@@ -48,12 +48,12 @@
       <description>Dex-DAgger, EMBODY and MOCNav test three ways to get better evidence from a correction, a human recording and a second view</description>
     </item>
     <item>
-      <title>EponaX and LightNav-0.5: two paths from camera input to navigation</title>
+      <title>How EponaX and LightNav-0.5 learn from driving logs and simulated routes</title>
       <link>https://1nrobotics.com/posts/eponax-lightnav-driving-robot-navigation.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/eponax-lightnav-driving-robot-navigation.html</guid>
       <pubDate>Wed, 09 Dec 2026 09:04:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>How driving logs, simulated worlds, and trajectory models shape what cars and robots can do</description>
+      <description>Who supplies the route? Comparing driving logs, generated environments and turn-by-turn instructions</description>
     </item>
     <item>
       <title>From generated actions to changing goals</title>
@@ -80,12 +80,12 @@
       <description>From NuRec scene reconstruction to Cosmos video generation, how NVIDIA separates camera realism from physics and what that means for deployment</description>
     </item>
     <item>
-      <title>From SuperMimic to MacMimic</title>
+      <title>What gets faster from SuperMimic to MacMimic?</title>
       <link>https://1nrobotics.com/posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html</guid>
       <pubDate>Sat, 21 Nov 2026 08:27:46 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>How humanoid motion tracking went from large motion libraries to minute-scale experiments and Apple Silicon</description>
+      <description>Short GPU training runs and a separate Apple Silicon port measure different costs, from time to checkpoint to all attempted runs</description>
     </item>
 <item>
 <title>From successful demos to sustained operation</title>
@@ -96,52 +96,52 @@
 <description>HandUMI, InteractVLA, thermally aware locomotion, and ROAM show why data quality, correction interfaces, and operating limits belong in the same deployment budget</description>
 </item>
     <item>
-      <title>ROAM: turning VLM judgment into usable robot navigation</title>
+      <title>How ROAM judges where a quadruped can walk on a mountain trail</title>
       <link>https://1nrobotics.com/posts/roam-vlm-risk-maps-quadruped-navigation.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/roam-vlm-risk-maps-quadruped-navigation.html</guid>
       <pubDate>Thu, 19 Nov 2026 19:35:41 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>Why explicit semantic maps connect slow VLM reasoning to fast learned control, and what the hiking trials and intervention records establish</description>
+      <description>A fence in Zermatt exposed the gap between recognizing an obstacle and placing it on the map</description>
     </item>
     <item>
-      <title>UMI after the gripper: Specialist and the engineering of useful robot data</title>
+      <title>Choosing among 13 UMI devices through the lens of Specialist</title>
       <link>https://1nrobotics.com/posts/umi-specialist-data-collection-device-comparison.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/umi-specialist-data-collection-device-comparison.html</guid>
       <pubDate>Mon, 16 Nov 2026 21:04:27 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>Thirteen UMI Arena devices, a closer look at Specialist, and the tradeoffs between portable capture, contact sensing, data scale, and camera robustness</description>
+      <description>Compare tracking, contact sensing and operator time across the UMI Arena devices, with a closer look at Specialist’s two cameras</description>
     </item>
     <item>
-      <title>From DUSt3R to Pi3X and MapAnything: geometry, ViewCrafter, and usable 3D worlds</title>
+      <title>Which parts of a reconstructed 3D scene can a robot trust?</title>
       <link>https://1nrobotics.com/posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html</guid>
       <pubDate>Sun, 15 Nov 2026 09:21:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>How learned reconstruction meets generative rendering—and why content creators and robots need different definitions of a good world</description>
+      <description>DUSt3R, Pi3X and MapAnything estimate geometry. ViewCrafter can fill in a view the camera never saw</description>
     </item>
     <item>
-      <title>From BEVFormer to UniAD: a one-year route from Pi3X geometry to persistent navigation</title>
+      <title>From Pi3X to persistent navigation: a year of proposed tests for geometry and memory</title>
       <link>https://1nrobotics.com/posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html</guid>
       <pubDate>Sun, 15 Nov 2026 02:25:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>What to transfer into Compass 1-style systems, which experiments must come first, and when a robotics team should continue, simplify, or stop</description>
+      <description>A proposed sequence for checking metric labels, landmark recall and recovery in a Compass 1-style system</description>
     </item>
     <item>
-      <title>Compass 1: what a single camera, geometric labels, and usable memory solve in robot navigation</title>
+      <title>How Compass 1 helps robots find a landmark they passed earlier</title>
       <link>https://1nrobotics.com/posts/compass1-camera-geometry-memory-navigation.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/compass1-camera-geometry-memory-navigation.html</guid>
       <pubDate>Sat, 14 Nov 2026 16:53:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>Inside Archon’s navigation model: DJI Action 4 capture, monocular reconstruction, structured memory, video-action generation, and the gap to autonomous deployment</description>
+      <description>How Compass 1 links a landmark to a past viewpoint, and why the robot still needs odometry to return</description>
     </item>
     <item>
-      <title>From BEVFormer and UniAD to WorldEngine and SimScale: learning from the states that demonstrations miss</title>
+      <title>From BEVFormer to WorldEngine, how do driving systems learn beyond demonstrations?</title>
       <link>https://1nrobotics.com/posts/bevformer-uniad-worldengine-simscale-robotics.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/bevformer-uniad-worldengine-simscale-robotics.html</guid>
       <pubDate>Sat, 14 Nov 2026 16:53:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>How spatial memory and planning-oriented learning led to interactive data engines, and which lessons transfer from autonomous driving to robotics</description>
+      <description>BEVFormer and UniAD connect perception to planning. WorldEngine and SimScale turn deviations into training examples</description>
     </item>
     <item>
       <title>Anchor1, SONIC, and SuperMimic: precision, scale, and the cost of control</title>
@@ -149,18 +149,18 @@
       <guid isPermaLink="true">https://1nrobotics.com/posts/anchor1-sonic-supermimic-control-analysis.html</guid>
       <pubDate>Sat, 14 Nov 2026 16:53:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>Why a humanoid that can track a backflip can still miss a stationary reach, and what three control systems change about that problem</description>
+      <description>Why a humanoid that can land a backflip may still reach past a handle, and how control experiments measure the difference</description>
     </item>
     <item>
-      <title>Ropedia's next step: from human video to reusable robot worlds</title>
+      <title>How Ropedia Xperience 2 aligns human demonstrations with 3D scenes</title>
       <link>https://1nrobotics.com/posts/ropedia-xperience2-data-model-industry.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/ropedia-xperience2-data-model-industry.html</guid>
       <pubDate>Sat, 14 Nov 2026 16:15:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>Xperience 2, reconstruction, world models, and control: what the data can support, where the interfaces remain incomplete, and how industrial teams should measure value</description>
+      <description>What it takes to turn a recording and a room scan into a reusable manipulation example</description>
     </item>
     <item>
-      <title>Robot learning after pretraining | Embodied AI Weekly</title>
+      <title>Robot learning after pretraining</title>
       <link>https://1nrobotics.com/posts/embodied-ai-weekly-2026-11-13.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/embodied-ai-weekly-2026-11-13.html</guid>
       <pubDate>Fri, 13 Nov 2026 18:05:00 +0800</pubDate>
@@ -176,15 +176,15 @@
       <description>How human video, robot logs, and corrected kinematics become Xp-Data—and what the prediction and policy results actually establish</description>
     </item>
     <item>
-      <title>Why agentic robotics is accelerating: NVIDIA's loops and TinyAstral's RSI</title>
+      <title>How NVIDIA and TinyAstral use robot failures to improve decisions</title>
       <link>https://1nrobotics.com/posts/agentic-robotics-nvidia-rsi-tinyastral.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/agentic-robotics-nvidia-rsi-tinyastral.html</guid>
       <pubDate>Thu, 12 Nov 2026 22:05:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>NVIDIA's navigation, manipulation, policy-research, and agentic WAM loops, compared with TinyAstral's harness RSI and compact-model distillation.</description>
+      <description>How NVIDIA’s robotics projects and TinyAstral use feedback during a task and between training runs</description>
     </item>
     <item>
-      <title>From HumanWAM to GR00T 2: world-action models, data, and deployment</title>
+      <title>HumanWAM vs GR00T 2: architecture, data, and deployment</title>
       <link>https://1nrobotics.com/posts/humanwam-groot2-wam-comparison.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/humanwam-groot2-wam-comparison.html</guid>
       <pubDate>Thu, 12 Nov 2026 22:00:00 +0800</pubDate>
@@ -192,12 +192,12 @@
       <description>Architectures, aligned human and UMI data, benchmark protocols, reinforcement learning, and deployment costs across HumanWAM and GR00T 2.</description>
     </item>
     <item>
-      <title>CoRL 2026 dexterous hands: what Sharpa helps us see</title>
+      <title>Which dexterous policies at CoRL 2026 actually used touch?</title>
       <link>https://1nrobotics.com/posts/corl-2026-dexterous-hands-sharpa.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/corl-2026-dexterous-hands-sharpa.html</guid>
       <pubDate>Thu, 12 Nov 2026 12:00:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>A CoRL 2026 dexterity analysis through Sharpa Wave, comparing learning routes, tactile feedback, real-robot protocols, generalization, and industrial value.</description>
+      <description>Four studies using Sharpa Wave show how to tell which signals reach the deployed controller</description>
     </item>
     <item>
       <title>Apple HALO: how a humanoid learns to move through a home</title>
@@ -216,36 +216,36 @@
       <description>The industrial value of better contact simulation, shared debugging, and calibrated training, now with an analysis of Google Antigravity Robotics and what its hardware demos establish.</description>
     </item>
     <item>
-      <title>NVIDIA GR00T 2: World-Action Models Meet Deployment Reality</title>
+      <title>How GR00T 2 and a recovery agent completed 292 of 300 assembly trials</title>
       <link>https://1nrobotics.com/posts/nvidia-gr00t-2-wam-analysis.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/nvidia-gr00t-2-wam-analysis.html</guid>
       <pubDate>Thu, 12 Nov 2026 09:00:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>A deployment-focused analysis of GR00T 2's world-action architecture, data, generalization, dexterity, agentic recovery, and onboard latency.</description>
+      <description>Three toy assemblies expose the different roles of a learned policy, corrective demonstrations and an agent that can retry</description>
     </item>
     <item>
-      <title>Did GPT-6 Astra Change the Robotics Roadmap?</title>
+      <title>Can GPT-6 Astra control a robot arm directly?</title>
       <link>https://1nrobotics.com/posts/gpt6-astra-robotics-new-stack.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/gpt6-astra-robotics-new-stack.html</guid>
       <pubDate>Sat, 07 Nov 2026 21:00:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>A post-release evaluation of how GPT-6 Astra changes the division of labor among VLA, WAM, agentic systems, embodied in-context learning, and tactile control.</description>
+      <description>What Astra chose in simulation, what the arm executed, and how demonstrations changed real-world progress scores</description>
     </item>
     <item>
-      <title>From Predicting the Next Frame to Orchestrating the Next Step: Agentic WAM, MoT, and Dexterous Control</title>
+      <title>How AW-0 connects code, video and robot actions with MoT</title>
       <link>https://1nrobotics.com/posts/nvidia-agentic-wam-mot-dexterity-analysis.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/nvidia-agentic-wam-mot-dexterity-analysis.html</guid>
       <pubDate>Sat, 07 Nov 2026 15:00:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>An analysis of the three-expert MoT in NVIDIA-linked AW-0, compared with EgoScale, T-Rex, DexTacWAM, and Dexplore.</description>
+      <description>Inside AW-0’s masked attention, and why a correct program can still lose its grip on a bottle cap</description>
     </item>
     <item>
-      <title>From Human Video to Robot Action: DA Group's HumanScale and HumanWAM Roadmap</title>
+      <title>From Human Video to Robot Action: The HumanScale and HumanWAM Roadmap</title>
       <link>https://1nrobotics.com/posts/humanscale-humanwam-analysis.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/humanscale-humanwam-analysis.html</guid>
       <pubDate>Sat, 07 Nov 2026 09:00:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>How Open-HumanScale-50K, HumanWAM-Vanilla, and HumanWAM-Goal transfer egocentric human experience into robot action.</description>
+      <description>What HumanScale’s robot trials measured and how Open-HumanWAM turned human video into action supervision</description>
     </item>
     <item>
       <title>Tactile reaction, field reliability, and collaborative robot learning</title>

@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <meta name="description" content="How driving logs, simulated worlds, and trajectory models shape what cars and robots can do" />
+  <meta name="description" content="Who supplies the route? Comparing driving logs, generated environments and turn-by-turn instructions" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="1N Robotics" />
-  <title>EponaX and LightNav-0.5: two paths from camera input to navigation | 1N Robotics</title>
+  <title>How EponaX and LightNav-0.5 learn from driving logs and simulated routes | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/posts/eponax-lightnav-driving-robot-navigation.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=29" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
-  <meta property="og:title" content="EponaX and LightNav-0.5: two paths from camera input to navigation" />
-  <meta property="og:description" content="How driving logs, simulated worlds, and trajectory models shape what cars and robots can do" />
+  <meta property="og:title" content="How EponaX and LightNav-0.5 learn from driving logs and simulated routes" />
+  <meta property="og:description" content="Who supplies the route? Comparing driving logs, generated environments and turn-by-turn instructions" />
   <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
   <meta property="og:url" content="https://1nrobotics.com/posts/eponax-lightnav-driving-robot-navigation.html" />
   <meta property="og:type" content="article" />
@@ -41,8 +41,8 @@
     <article>
       <header class="page-hero article-hero"><div class="container narrow">
         <p class="eyebrow">Navigation comparison</p>
-        <h1>EponaX and LightNav-0.5: two paths from camera input to navigation</h1>
-        <p class="lead article-deck">How driving logs, simulated worlds, and trajectory models shape what cars and robots can do</p>
+        <h1>How EponaX and LightNav-0.5 learn from driving logs and simulated routes</h1>
+        <p class="lead article-deck">Who supplies the route? Comparing driving logs, generated environments and turn-by-turn instructions</p>
         <p class="post-meta"><time datetime="2026-12-09">December 9, 2026</time> · <span>10 min read</span> · <span>1N Robotics</span></p>
       </div></header>
       <section class="content-section"><div class="container narrow"><div class="article-body">
@@ -70,7 +70,8 @@
 <tr><th scope="row">LightNav-0.5 · object goals and new tasks</th><td>65.8% MP3D ObjectNav and 58.0% HM3D-OVON Unseen with panorama; LightWorld-Bench 72.6% vs LightNav-0 at 22.9%</td><td>Object-goal success on public splits; authors’ own LightWorld-Bench spans nine simulated task types</td></tr>
 </tbody></table></div>
         <p>PDMS and EPDMS combine driving criteria such as collision, progress and comfort. The LightNav percentages score episode outcomes. EponaX and EponaV2 also use different camera coverage in the paper’s comparison. Among recent systems, LoopDrive reports 48.6 EPDMS on navhard with its navtrain recipe, a useful reference point for how competitive 48.3 is. For LightNav, SimpleVLN’s reported R2R success is 76.7% with one camera. The panorama result leads that comparison, while the pinhole result is slightly lower. See the evaluation code for details such as navmesh settings and how stopping is counted. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a> <a href="#source-9">[9]</a> <a href="#source-10">[10]</a> <a href="#source-11">[11]</a></p>
-        <p>Transfer has two distinct meanings here. EponaX tests its NAVSIM-trained planner on nuScenes and CARLA Bench2Drive without target-domain fine-tuning. The table measures displacement and collision over one to three seconds. It leaves open full-route transfer. For LightNav, the primary release reports an IndoorUAV-VLN unseen success rate of 28.6% with the ground model flying at fixed altitude and no drone training data. The 61.9% result uses additional aerial training. These figures describe different model and control settings, and the benchmark takes place in simulation. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+        <p>EponaX transferred its NAVSIM planner to nuScenes and CARLA Bench2Drive without further target-domain tuning. The table measures displacement and collisions over one to three seconds. For LightNav the distinction is between following directions and finding the route in the first place. In the long outdoor example, a third-party map service already provides the turns. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+            <p><a href="openflyv2-lightnav-aerial-navigation.html">Aerial transfer and fixed-altitude tests are covered in the OpenFlyV2 comparison</a></p>
         <h2 id="deployment">Road tests, robot demos and industrial readiness</h2>
         <p>EponaX provides unusually useful denominators for a vehicle research prototype. Its safety-driver study covered four Shanghai loops, three laps per loop and roughly 240 km. Two parallel inference replicas on two RTX 5090 GPUs maintained 10 Hz planning. Across the twelve laps the authors recorded 64 interventions, or about 27 per 100 km. They classify 12 as safety-related, about five per 100 km pooled, with the hardest route at 10.3 per 100 km. Signal handling and route compliance dominate the remaining workload. The public results establish that the prototype can run on a real vehicle and quantify where it still needs a driver. <a href="#source-1">[1]</a></p>
         <p>The most actionable ablation concerns access to intermediate features. Reading all 28 layers and reading only the final layer scored 90.3 and 90.2 PDMS, yet the corresponding R1 laps recorded nine and 76 driver interventions. Each variant ran one lap of the same route under varying traffic. This is a reason to repeat a matched test for starts and braking, with more laps and explicit intervention criteria. The size of that effect across cities remains an open question. Horizon markets production HSD on Journey 6P. Public material for EponaX describes the dual-GPU test rig and a project site with figures, video and replay data. We found no public EponaX checkpoint or confirmation of the same model running on that production platform. <a href="#source-1">[1]</a> <a href="#source-12">[12]</a> <a href="#source-13">[13]</a></p>
@@ -78,9 +79,9 @@
         <p>There is a timing distinction that matters to a product. EponaX reports a sustained planning update rate on its road-test hardware. LightNav documents 10 Hz RGB ingestion and waypoint spacing. Its Habitat runner normally executes three waypoints between predictions, and its deployment guide provides a GPU-host WebSocket server. A robot integration still needs to measure observation age at actuation, tail latency under load, and the response to an expired plan. Those measurements and compute or energy costs would let buyers compare hardware configurations. <a href="#source-1">[1]</a> <a href="#source-4">[4]</a> <a href="#source-11">[11]</a></p>
         <h2 id="synthesis">What transfers across cars and robots</h2>
         <p>Both models benefit from rich observation history, an explicit goal interface, compact action representations and post-training. Their strongest lessons apply at different points in the pipeline. LightNav’s environment scaling is a way to increase training coverage before a robot fleet exists. EponaX’s supervision and layer-wise planner are ways to preserve evidence that the deployed trajectory policy can use. LightNav offers a reproducible starting point for a bounded navigation pilot. EponaX offers an architecture and a road-test protocol to study, with production portability still to establish.</p>
-        <p>For 1N Robotics, a useful test would fix the robot, controller and safety supervisor, then vary two inputs to learning. First, keep the episode budget fixed and substitute new environments for repeated runs in familiar layouts. Next, keep the data and runtime budget fixed and compare the same planner with and without additional prediction supervision. Finish with the same unseen routes and report completed missions without assistance, stops and interventions by cause, and time from sensing to actuation. A test with a late route change or a surprise crossing is more informative than another average score on routine recordings.</p>
+        <p>To isolate the value of more environments, hold the episode count fixed and replace repeated runs with new layouts. To isolate prediction supervision, keep the planner, data and inference budget fixed. A late route change on a held-out road is more informative here than another replay of the original route.</p>
         <p>This comparison extends our earlier work on BEVFormer, UniAD and interactive driving data. Those systems help frame what a shared spatial representation should provide to planning. Our Compass 1 analysis gives a related robot case in which offline geometry and online history have distinct jobs. The Idealworks study adds a production contrast: a learned local policy and a separate route planner can be evaluated independently on real hardware.</p>
-        <ul><li><a href="bevformer-uniad-worldengine-simscale-robotics.html">From BEVFormer and UniAD to WorldEngine and SimScale</a></li><li><a href="compass1-camera-geometry-memory-navigation.html">Compass 1: cameras, geometric labels, and memory</a></li><li><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></li></ul>
+        <ul><li><a href="bevformer-uniad-worldengine-simscale-robotics.html">From BEVFormer and UniAD to WorldEngine and SimScale</a></li><li><a href="compass1-camera-geometry-memory-navigation.html">Visual memory in Compass 1</a></li><li><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></li></ul>
         <h2 id="sources">Primary sources and code</h2>
         <ol class="source-list">
 <li id="source-1"><a href="https://arxiv.org/html/2611.35081v1" target="_blank" rel="noopener noreferrer">EponaX preprint v1, architecture, benchmarks and road tests</a></li>
@@ -98,7 +99,7 @@
 <li id="source-13"><a href="https://github.com/GarlicBa/EponaX" target="_blank" rel="noopener noreferrer">EponaX project site source and replay assets</a></li>
 <li id="source-14"><a href="https://github.com/lightorigins/LightNav-0.5/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LightNav-0.5 Model License</a></li>
 </ol>
-        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></div><div><span>Next in this topic</span><a href="vlmaps-rua-navigation-vla.html">Semantic maps, robot-use agents, and navigation VLA</a></div></div></nav>
+        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></div><div><span>Next in this topic</span><a href="vlmaps-rua-navigation-vla.html">VLMaps and the lifetime of spatial memory</a></div></div></nav>
       </div></div></section>
     </article>
   </main>

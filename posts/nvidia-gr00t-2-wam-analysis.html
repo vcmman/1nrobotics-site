@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <meta name="description" content="A deployment-focused analysis of NVIDIA GR00T 2: its world-action architecture, Human-1M data, cross-embodiment adaptation, dexterity, agentic recovery, and onboard latency." />
+  <meta name="description" content="Three toy assemblies expose the different roles of a learned policy, corrective demonstrations and an agent that can retry" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="1N Robotics" />
-  <title>NVIDIA GR00T 2: World-Action Models Meet Deployment Reality | 1N Robotics</title>
+  <title>How GR00T 2 and a recovery agent completed 292 of 300 assembly trials | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/posts/nvidia-gr00t-2-wam-analysis.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=27" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
-  <meta property="og:title" content="NVIDIA GR00T 2: World-Action Models Meet Deployment Reality" />
-  <meta property="og:description" content="What changed from VLA to WAM—and what the reported generalization, dexterity, agentic recovery, and edge-deployment results actually prove." />
+  <meta property="og:title" content="How GR00T 2 and a recovery agent completed 292 of 300 assembly trials" />
+  <meta property="og:description" content="Three toy assemblies expose the different roles of a learned policy, corrective demonstrations and an agent that can retry" />
   <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
   <meta property="og:url" content="https://1nrobotics.com/posts/nvidia-gr00t-2-wam-analysis.html" />
   <meta property="og:type" content="article" />
@@ -42,8 +42,8 @@
       <header class="page-hero article-hero">
         <div class="container narrow">
           <p class="eyebrow">Research analysis · NVIDIA GR00T 2</p>
-          <h1>GR00T 2: World-Action Models Meet Deployment Reality</h1>
-          <p class="lead article-deck">NVIDIA has moved GR00T from a vision-language-action policy to a model that predicts future video and actions together. The important question is not whether it can imagine the next frame, but whether that representation lowers the cost of adapting, controlling, and recovering a real robot.</p>
+          <h1>How GR00T 2 and a recovery agent completed 292 of 300 assembly trials</h1>
+          <p class="lead article-deck">Three toy assemblies expose the different roles of a learned policy, corrective demonstrations and an agent that can retry</p>
           <p class="post-meta"><time datetime="2026-11-12">November 12, 2026</time> · 15 min read · 1N Robotics</p>
         </div>
       </header>
@@ -51,8 +51,9 @@
       <section class="content-section">
         <div class="container narrow article-layout">
           <div class="article-body">
-            <p>GR00T 2 is NVIDIA's clearest statement yet that robot foundation models are moving beyond the classic VLA recipe. Instead of reading images and language and directly producing actions, one 2-billion-parameter diffusion transformer jointly denoises future video and robot action chunks. The action is therefore conditioned not only on what the robot sees, but also on the future the model is generating.</p>
-            <p>That architectural change sits inside a much larger system: roughly 436,000 hours of heterogeneous pretraining data, embodiment-specific action heads, few-shot LoRA adaptation, real-world reinforcement learning, an external reasoning agent, recovery programs, and a fast whole-body controller. GR00T 2 is best understood as a stack, not a single policy.</p>
+            <p>Three toy assemblies, 300 trials and 292 completions. To understand that result, follow a dropped part. Who notices the assembly has stalled? Who decides to retry? What actually picks the part back up? NVIDIA reports the outcome of a system that shares those jobs across a policy, a reasoning agent and recovery programs. <a href="#edit-ref-2">[2]</a></p>
+            <p>The world-action model (WAM) predicts future camera views and a chunk of robot actions together. Corrective demonstrations teach the policy states it can encounter after a mistake. A slower agent can inspect progress and call a recovery skill. Each changes a different part of the trial. <a href="#edit-ref-2">[2]</a></p>
+            <ul><li><a href="#agentic">Go to the assembly breakdown</a></li><li><a href="#generalization">How the few-shot tasks were selected</a></li><li><a href="#turbo">What the runtime measurement includes</a></li></ul>
 
             <div class="analysis-stats" aria-label="Key reported GR00T 2 results">
               <div><strong>436k h</strong><span>human video, UMI, and robot teleoperation combined</span></div>
@@ -84,10 +85,10 @@
               <div><span>Fast</span><strong>Robot controller / SONIC</strong><small>tracks whole-body motion and balance at 50 Hz</small></div>
             </div>
 
-            <p class="takeaway"><strong>1N Robotics interpretation:</strong> the core innovation is not “video generation for robots” by itself. It is a common predictive space in which human experience, several robot bodies, and agentic steering can meet. The remaining per-robot heads and controllers show exactly where embodiment-specific engineering still lives.</p>
+            <p>A shared video representation can transfer across robots. The cost of matching camera placement, state measurements and action heads still belongs in each platform’s integration budget.</p>
 
             <h2 id="data">3. The data pyramid: scale comes mostly from humans, grounding still comes from robots</h2>
-            <p>NVIDIA reports 402,730 hours of egocentric human work video, 10,184 hours of handheld UMI demonstrations spanning 2,897 tasks, and 23,500 hours of robot teleoperation. By raw hours, human video is more than 92% of the mixture. But an hour of passive human video, a task-focused UMI trajectory, and a synchronized robot episode are not equivalent units; the paper explicitly says their exchange rate is unknown.</p>
+            <p>NVIDIA reports 402,730 hours of egocentric human work video, 10,184 hours of handheld UMI demonstrations spanning 2,897 tasks, and 23,500 hours of robot teleoperation. By raw hours, human video is more than 92% of the mixture. But an hour of passive human video, a task-focused UMI trajectory, and a synchronized robot episode are not equivalent units; the paper explicitly says their exchange rate is unknown. <a href="#edit-ref-2">[2]</a></p>
 
             <div class="comparison-table-wrap">
               <table class="comparison-table">
@@ -100,11 +101,11 @@
               </table>
             </div>
 
-            <p>A controlled scaling study is the strongest evidence that human video matters: across 72 downstream Dexter tasks, increasing human-video pretraining from none to the full mixture raised video-rollout progress from 64% to 77% and real-robot progress from 50% to 70%. This is evidence of a positive scaling effect, not yet a scaling law. The full 402,730-hour corpus is also not the same as the announced Human-1M-100K open subset.</p>
+            <p>A controlled scaling study is the strongest evidence that human video matters: across 72 downstream Dexter tasks, increasing human-video pretraining from none to the full mixture raised video-rollout progress from 64% to 77% and real-robot progress from 50% to 70%. This is evidence of a positive scaling effect, not yet a scaling law. The full 402,730-hour corpus is also not the same as the announced Human-1M-100K open subset. <a href="#edit-ref-2">[2]</a></p>
 
             <h2 id="generalization">4. Generalization: a real transfer result with an important selection condition</h2>
-            <p>For Dexter-50, the target robot had no task-specific training data for the 50 evaluated skills; the tasks appeared in human video, YAM teleoperation, or both. The pretrained model averaged 40% zero-shot success. One target-robot episode per task followed by LoRA fine-tuning raised success to 71%; five episodes, less than three minutes of robot data per task, reached 95%. Each adapter took about 30 minutes to train on one RTX 5090.</p>
-            <p>Two labels matter. First, one-shot and five-shot are <strong>fine-tuned</strong> results, not in-context learning. Second, the 50 tasks were selected from tasks that achieved at least 80% after five episodes, so the 95% five-shot number is high partly by construction. The zero-shot result is still meaningful, but the suite is not an unbiased sample of arbitrary new tasks.</p>
+            <p>For Dexter-50, the target robot had no task-specific training data for the 50 evaluated skills; the tasks appeared in human video, YAM teleoperation, or both. The pretrained model averaged 40% zero-shot success. One target-robot episode per task followed by LoRA fine-tuning raised success to 71%; five episodes, less than three minutes of robot data per task, reached 95%. Each adapter took about 30 minutes to train on one RTX 5090. <a href="#edit-ref-2">[2]</a></p>
+            <p>Two labels matter. First, one-shot and five-shot are <strong>fine-tuned</strong> results, not in-context learning. Second, the 50 tasks were selected from tasks that achieved at least 80% after five episodes, so the 95% five-shot number is high partly by construction. The zero-shot result is still meaningful, but the suite is not an unbiased sample of arbitrary new tasks. <a href="#edit-ref-2">[2]</a></p>
 
             <div class="comparison-table-wrap">
               <table class="comparison-table">
@@ -122,19 +123,20 @@
             <p>The recipe still uses task-agnostic play data to describe the target embodiment in several settings. Human or UMI demonstrations specify <em>what</em> to do; robot play specifies <em>how this body moves</em>; pretraining links them. This can reduce expensive task-by-task teleoperation, but it does not eliminate robot-side calibration or embodiment data.</p>
 
             <h2 id="dexterity">6. Dexterity and RL: the WAM helps, but touch remains incomplete</h2>
-            <p>On seven post-trained long-horizon dexterous tasks, GR00T 2 reports 68.6% average success, compared with 0.7% for GR00T 1.7 and 0% for π0.5 under that evaluation. Individual results include 85% for seating GB300 memory and 65% for toy-truck assembly. The separate four-task precision study in Appendix F.4 evaluates each method over 50 autonomous trials per task. Direct GRPO changes SFT success from 66/58/76/40% to 86/72/92/94% for fixed-pipe fittings, finger placement, Ethernet insertion, and charger insertion, respectively. Self-imitation on successful GRPO rollouts reaches 88/98/94/96%. These are separate stages: self-imitation inherits the cost of collecting the RL rollouts, even though it needs no additional collection phase. At this sample size, the paper reports statistically significant direct-GRPO gains only for the pipe and charger tasks.</p>
+            <p>On seven post-trained long-horizon dexterous tasks, GR00T 2 reports 68.6% average success, compared with 0.7% for GR00T 1.7 and 0% for π0.5 under that evaluation. Individual results include 85% for seating GB300 memory and 65% for toy-truck assembly. The separate four-task precision study in Appendix F.4 evaluates each method over 50 autonomous trials per task. Direct GRPO changes SFT success from 66/58/76/40% to 86/72/92/94% for fixed-pipe fittings, finger placement, Ethernet insertion, and charger insertion, respectively. Self-imitation on successful GRPO rollouts reaches 88/98/94/96%. These are separate stages: self-imitation inherits the cost of collecting the RL rollouts, even though it needs no additional collection phase. At this sample size, the paper reports statistically significant direct-GRPO gains only for the pipe and charger tasks. <a href="#edit-ref-2">[2]</a></p>
             <p>These are strong within-paper comparisons, but they are not independent replications. Most tasks use up to 20 trials, enough to show a large gap but not enough to distinguish deployment targets such as 95% versus 99%. The paper estimates that comparison would require roughly 285 trials per policy.</p>
             <p>There is also a sensing boundary. GR00T 2 can predict force targets learned from DexUMI and use them to adjust hand stiffness, but it does not take touch as an input. Visual prediction cannot fully observe incipient slip, contact pressure, or a hidden jam. High-rate tactile feedback remains a separate open problem.</p>
 
             <h2 id="agentic">7. Agentic GR00T 2: reliability comes from recovery, not policy confidence</h2>
-            <p>GR00T 2 exposes a WAM interface to a slower multimodal reasoning agent. The agent decomposes tasks, checks progress, and calls code-as-policy recovery skills when the robot drops a part or stalls. From randomly dumped, unseen clutter, the combined system completed 98/100 toy-plane assemblies, 97/100 tractor assemblies, and 97/100 Hot Wheels assemblies. A trial needing human help counted as a failure.</p>
-            <p>This is one of the most deployment-relevant results in the report because it covers 300 long episodes lasting roughly 5–14 minutes. It also shows that reliability is a system property: supervised policies alone achieved 23–69%; adding DAgger reached 71–84%; the agent and recovery library produced the final 292/300.</p>
-            <p>The same hierarchy carries a throughput cost. In visually steered trash sorting, a median agent turn took 7.5 seconds, versus about 0.6 seconds for an unaccelerated policy call, and the robot waited for the agent during a median 38% of an episode. Visual target marks improved short tasks, but on the Dexter long-horizon tests they rarely completed an entire task. Image-space points express <em>where</em> to act, not final orientation, force, or motion.</p>
+            <p>GR00T 2 exposes a WAM interface to a slower multimodal reasoning agent. The agent decomposes tasks, checks progress, and calls code-as-policy recovery skills when the robot drops a part or stalls. From randomly dumped, unseen clutter, the combined system completed 98/100 toy-plane assemblies, 97/100 tractor assemblies, and 97/100 Hot Wheels assemblies. A trial needing human help counted as a failure. <a href="#edit-ref-2">[2]</a></p>
+            <p>This is one of the most deployment-relevant results in the report because it covers 300 long episodes lasting roughly 5–14 minutes. It also shows that reliability is a system property: supervised policies alone achieved 23–69%; adding DAgger reached 71–84%; the agent and recovery library produced the final 292/300. <a href="#edit-ref-2">[2]</a></p>
+            <p>These stages change the training data and the recovery options available during execution. Their ranges do not isolate a fixed gain from the agent alone. The timing example below uses a separate sorting task, so it cannot be assigned to those 300 assemblies.</p>
+            <p>The same hierarchy carries a throughput cost. In visually steered trash sorting, a median agent turn took 7.5 seconds, versus about 0.6 seconds for an unaccelerated policy call, and the robot waited for the agent during a median 38% of an episode. Visual target marks improved short tasks, but on the Dexter long-horizon tests they rarely completed an entire task. Image-space points express <em>where</em> to act, not final orientation, force, or motion. <a href="#edit-ref-2">[2]</a></p>
 
             <h2 id="turbo">8. GR00T 2 Turbo: “real time” is a hierarchy, not a 50 Hz foundation model</h2>
-            <p>The full model predicts a Dexter action chunk in a median 152.78 ms on a workstation RTX 5090. This reported pipeline timing excludes the prefetched observation-VAE encoding; it is not a camera-to-actuator latency measurement. Turbo keeps the 2B joint transformer but swaps in a higher-compression Wan 2.2 VAE, reducing the spatial latent grid by 4×. With TensorRT, CUDA graphs, FP8, and fewer denoising steps, Turbo reports 38 ms on RTX 5090 and 124 ms on the G1's onboard Jetson Thor at 120 W. Camera transport, queueing, control, and latency variation still need measurement on the deployed robot.</p>
+            <p>The full model predicts a Dexter action chunk in a median 152.78 ms on a workstation RTX 5090. This reported pipeline timing excludes the prefetched observation-VAE encoding; it is not a camera-to-actuator latency measurement. Turbo keeps the 2B joint transformer but swaps in a higher-compression Wan 2.2 VAE, reducing the spatial latent grid by 4×. With TensorRT, CUDA graphs, FP8, and fewer denoising steps, Turbo reports 38 ms on RTX 5090 and 124 ms on the G1's onboard Jetson Thor at 120 W. Camera transport, queueing, control, and latency variation still need measurement on the deployed robot. <a href="#edit-ref-2">[2]</a></p>
             <p>Turbo plans 1.6-second motion chunks roughly once per second while SONIC executes whole-body control at 50 Hz. This is a sensible engineering split: the WAM chooses a motion plan, and a much faster controller keeps the humanoid balanced and coordinated. It should not be described as GR00T 2 itself running low-level control at 50 Hz.</p>
-            <p>The speed-capability trade-off is visible. Turbo retains 65.0% average success on the six YAM long-horizon tasks but falls to 34.3% on the seven dexterous-hand tasks, versus 71.7% and 68.6% for the full model. Edge deployment is possible because NVIDIA accepts a smaller visual representation and moves stabilization outside the WAM.</p>
+            <p>The speed-capability trade-off is visible. Turbo retains 65.0% average success on the six YAM long-horizon tasks but falls to 34.3% on the seven dexterous-hand tasks, versus 71.7% and 68.6% for the full model. Edge deployment is possible because NVIDIA accepts a smaller visual representation and moves stabilization outside the WAM. <a href="#edit-ref-2">[2]</a></p>
 
             <h2 id="deployment">9. Deployment scorecard: what is measured, and what is still missing</h2>
 
@@ -177,14 +179,14 @@
 </ul>
 </section>
 <h2 id="sources">Primary sources</h2>
-            <ul class="source-list">
-              <li><a href="https://research.nvidia.com/labs/gear/gr00t-2/" target="_blank" rel="noopener noreferrer">NVIDIA GEAR: GR00T 2 project page</a></li>
-              <li><a href="https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf" target="_blank" rel="noopener noreferrer">GR00T 2 technical whitepaper</a></li>
-              <li><a href="https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/" target="_blank" rel="noopener noreferrer">NVIDIA: GR00T 2 and robotics simulation announcement</a></li>
-              <li><a href="https://developer.nvidia.com/blog/develop-humanoid-robot-policies-end-to-end-with-nvidia-isaac-gr00t/" target="_blank" rel="noopener noreferrer">NVIDIA technical blog: GR00T 1.7 architecture and data</a></li>
-              <li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Expands-Open-Model-Families-to-Power-the-Next-Wave-of-Agentic-Physical-and-Healthcare-AI/" target="_blank" rel="noopener noreferrer">NVIDIA: original GR00T N2 preview</a></li>
-              <li><a href="https://arxiv.org/abs/2503.14734" target="_blank" rel="noopener noreferrer">GR00T N1 technical report</a></li>
-            </ul>
+            <ol class="source-list">
+              <li id="edit-ref-1"><a href="https://research.nvidia.com/labs/gear/gr00t-2/" target="_blank" rel="noopener noreferrer">NVIDIA GEAR: GR00T 2 project page</a></li>
+              <li id="edit-ref-2"><a href="https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf" target="_blank" rel="noopener noreferrer">GR00T 2 technical whitepaper</a></li>
+              <li id="edit-ref-3"><a href="https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/" target="_blank" rel="noopener noreferrer">NVIDIA: GR00T 2 and robotics simulation announcement</a></li>
+              <li id="edit-ref-4"><a href="https://developer.nvidia.com/blog/develop-humanoid-robot-policies-end-to-end-with-nvidia-isaac-gr00t/" target="_blank" rel="noopener noreferrer">NVIDIA technical blog: GR00T 1.7 architecture and data</a></li>
+              <li id="edit-ref-5"><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Expands-Open-Model-Families-to-Power-the-Next-Wave-of-Agentic-Physical-and-Healthcare-AI/" target="_blank" rel="noopener noreferrer">NVIDIA: original GR00T N2 preview</a></li>
+              <li id="edit-ref-6"><a href="https://arxiv.org/abs/2503.14734" target="_blank" rel="noopener noreferrer">GR00T N1 technical report</a></li>
+            </ol>
           <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#world-action-models">World-action models</a><div class="series-links"><div><span>Previous in this topic</span><a href="humanscale-humanwam-analysis.html">HumanScale and HumanWAM: the human-data route</a></div><div><span>Next in this topic</span><a href="ropedia-w0-data-model-analysis.html">Ropedia W0: data and cross-embodiment prediction</a></div></div></nav>
 </div>
 

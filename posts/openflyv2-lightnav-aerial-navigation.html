@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <meta name="description" content="What aerial data teaches, what runs on the aircraft, and what the flight trials measure" />
+  <meta name="description" content="OpenFlyV2 reports fixed-altitude flight trials. LightNav’s aerial benchmark runs in simulation and its long outdoor demonstration uses a ground robot" />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="1N Robotics" />
   <title>OpenFlyV2 and LightNav-0.5 take two routes to drone navigation | 1N Robotics</title>
   <link rel="canonical" href="https://1nrobotics.com/posts/openflyv2-lightnav-aerial-navigation.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=30" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
   <meta property="og:title" content="OpenFlyV2 and LightNav-0.5 take two routes to drone navigation" />
-  <meta property="og:description" content="What aerial data teaches, what runs on the aircraft, and what the flight trials measure" />
+  <meta property="og:description" content="OpenFlyV2 reports fixed-altitude flight trials. LightNav’s aerial benchmark runs in simulation and its long outdoor demonstration uses a ground robot" />
   <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
   <meta property="og:url" content="https://1nrobotics.com/posts/openflyv2-lightnav-aerial-navigation.html" />
   <meta property="og:type" content="article" />
@@ -42,11 +42,12 @@
       <header class="page-hero article-hero"><div class="container narrow">
         <p class="eyebrow">Aerial navigation comparison</p>
         <h1>OpenFlyV2 and LightNav-0.5 take two routes to drone navigation</h1>
-        <p class="lead article-deck">What aerial data teaches, what runs on the aircraft, and what the flight trials measure</p>
+        <p class="lead article-deck">OpenFlyV2 reports fixed-altitude flight trials. LightNav’s aerial benchmark runs in simulation and its long outdoor demonstration uses a ground robot</p>
         <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time> · <span>12 min read</span> · <span>1N Robotics</span></p>
       </div></header>
       <section class="content-section"><div class="container narrow"><div class="article-body">
         <p>“Fly to the building with the clock, then turn toward the white roof.” The hard part is knowing which clock the instruction refers to and when the first leg is finished. A drone can track an impeccable trajectory toward the wrong building. OpenFlyV2 trains for the view from the aircraft and makes its action generator fit onboard. LightNav-0.5 starts with a broad navigation model and asks how much of its spatial skill transfers to flight. The comparison turns on what data changes which failure. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-2">[2]</a> <a href="#aerial-source-3">[3]</a></p>
+            <p>Keep two questions separate throughout the comparison. Can the aircraft recognize the intended building from the air? Can it finish at the position and viewing angle the job requires? A final frame can establish the first even when the second remains unmeasured. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-3">[3]</a></p>
         <h2 id="air-data">Two ways to buy aerial experience</h2>
         <p>OpenFlyV2-130K pairs 72,352 language-guided trajectories with a separate collection of 60,006 visual question–answer pairs. The collection covers 13 environments. Six come from AirSim and Unreal Engine, and seven are 3D Gaussian Splatting (3DGS) reconstructions, including campuses and ruins. Ten environments were used for training, with three held out from both tasks. Annotated landmarks carry 3D location and geometry. The team generates routes through these landmarks, renders the flight and produces language instructions from the image sequence. A question about which roof is closer and a route that turns at that roof supervise different skills on related views. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-2">[2]</a> <a href="#aerial-source-4">[4]</a></p>
         <p>The imagery used to reconstruct real sites and the trajectories used to train the policy are distinct. The policy learns on rendered flights, including rendered views of some real locations. Annotation is also a real cost. The authors say 200 reviewers verified generated annotations and retained 60% of the generated samples. The repository currently excludes two reconstructed ruins from its public data release. The paper gives a better account of coverage and quality control than of cost per retained hour. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-4">[4]</a> <a href="#aerial-source-5">[5]</a></p>
@@ -82,7 +83,7 @@
         <p>Our working judgment is to test a flight-specific executor for the segments where recognizing a landmark matters, while keeping route management and flight constraints explicit. OpenFlyV2 is a credible starting point for that executor because its action interface and onboard loop are documented and its authors provide controlled physical-flight evidence. LightNav is a useful baseline for the proposition that a large general navigation corpus transfers to flight. Its published ground interface permits a fixed-altitude comparison, while its reported aerial variant requires the corresponding weights and decoder to reproduce. <a href="#aerial-source-1">[1]</a> <a href="#aerial-source-3">[3]</a> <a href="#aerial-source-5">[5]</a> <a href="#aerial-source-6">[6]</a></p>
         <p>Start with the same aircraft, camera, flight envelope and task instructions. Compare a route-and-waypoint baseline, that baseline with visual landmark verification, and each reproducible learned executor. Use paired routes with single and sequential landmarks plus visually ambiguous stops. Log whether the correct target was reached and independently verify position. Report interventions, recovery after a wrong turn, sustained inference timing and compute per completed mission. Then repeat on a held-out site before expanding the altitude envelope. This separates the value of learning what to look for from improvements in the planner and controller that execute the flight.</p>
         <h2 id="related">Related analyses</h2>
-        <ul><li><a href="eponax-lightnav-driving-robot-navigation.html">EponaX and LightNav-0.5: two paths from camera input to navigation</a></li><li><a href="compass1-camera-geometry-memory-navigation.html">Compass 1 and the geometry behind persistent navigation</a></li><li><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></li></ul>
+        <ul><li><a href="eponax-lightnav-driving-robot-navigation.html">How EponaX and LightNav-0.5 learn from driving logs and simulated routes</a></li><li><a href="compass1-camera-geometry-memory-navigation.html">Compass 1 and the geometry behind persistent navigation</a></li><li><a href="idealworks-cosmos-compass-intralogistics-navigation.html">Idealworks COMPASS: from warehouse simulation to real navigation</a></li></ul>
         <h2 id="sources">Primary sources and code</h2>
         <ol class="source-list">
 <li id="aerial-source-1"><a href="https://arxiv.org/html/2610.39287v3" target="_blank" rel="noopener noreferrer">OpenFlyV2 paper, December 1 revision</a></li>
@@ -97,7 +98,7 @@
 <li id="aerial-source-10"><a href="https://arxiv.org/abs/2512.19024" target="_blank" rel="noopener noreferrer">IndoorUAV benchmark</a></li>
 <li id="aerial-source-11"><a href="https://arxiv.org/html/2502.18041" target="_blank" rel="noopener noreferrer">Original OpenFly aerial navigation benchmark</a></li>
 </ol>
-        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="vlmaps-rua-navigation-vla.html">Semantic maps, robot-use agents, and navigation VLA</a></div><div><span>Next in this topic</span><a href="aerial-vln-fei-gao-five-papers.html">Aerial vision-language navigation through five papers</a></div></div></nav>
+        <nav class="series-navigation" aria-label="Reading path"><p class="eyebrow">Reading path</p><a class="series-topic" href="../blog.html#spatial-navigation">Spatial perception and navigation</a><div class="series-links"><div><span>Previous in this topic</span><a href="vlmaps-rua-navigation-vla.html">VLMaps and the lifetime of spatial memory</a></div><div><span>Next in this topic</span><a href="aerial-vln-fei-gao-five-papers.html">VLN-AR and four approaches to aerial navigation</a></div></div></nav>
       </div></div></section>
     </article>
   </main>

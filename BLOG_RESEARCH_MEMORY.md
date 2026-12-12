@@ -6,6 +6,12 @@
 
 写新文章前先阅读 [博客编辑原则](BLOG_EDITORIAL_GUIDELINES.md)，并检索本文件避免重复选题。页面与发布约定见 [网页修改记忆](WEBSITE_EDITING_GUIDELINES.md)。
 
+## 2026-12-12 旧文修订与引用口径
+
+- 技术分析从具体问题切入，保留作者报告、复核与编辑推断的界限。专题无需反复介绍公司。周报的事后跟进注明日期，同一组试验跨文引用只算一次
+- [HumanScale 第 4 节与表 2](https://arxiv.org/html/2606.20521v1) 中等时长人类视频与机器人数据预训练比较的是验证损失（0.0204 与 0.0254）。真机熟悉物体 40% 到 92.5%、新实例 0% 到 90% 的基线是未经具身预训练的 Wan 2.2，两组接受相同后训练。引用差值用百分点
+- [AW-0 图 2](https://agentic-wam.github.io/) 区分代码、视频、动作三路生成流的可见范围。可读预测画面不能证明具有触觉反馈。[AMP1 附表 S1](https://arxiv.org/html/2611.09892v1) 同一批任务允许控制器报错恢复时完成 104/108，禁止时 94/108。耗时均值只统计各自的成功样本，不能相减推算恢复耗时
+
 ## 阅读路线与文章关系
 
 技术目录自 2026-11-16 起按五条路线组织：空间感知与导航（10）、数据采集与仿真（5）、世界动作模型（4）、控制与灵巧操作（3）、Agentic 机器人（4）。每篇只归一个主要主题，主题内按阅读依赖排列；文末连接同主题上一篇／下一篇。目录与后续维护规则见 [阅读与归档指南](BLOG_READING_GUIDE.md)。下方索引保留发布日期，用于查找历史文章，不作为网站展示顺序。
@@ -16,37 +22,37 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
-| 2026-12-12 | [空中 VLN 综述：从高飞团队出发，读懂五篇代表论文](posts/aerial-vln-fei-gao-five-papers.html) | VLN-AR、OpenFlyV2、Fly0、SpatioSight、NaviBridge | 从高飞团队技术演进到五篇空中 VLN 对照 |
+| 2026-12-12 | [从高飞团队的 VLN-AR 看空中导航，怎样才算飞到了？](posts/aerial-vln-fei-gao-five-papers.html) | VLN-AR、OpenFlyV2、Fly0、SpatioSight、NaviBridge | 从高飞团队技术演进到五篇空中 VLN 对照 |
 | 2026-12-12 | [OpenFlyV2 与 LightNav‑0.5：两条无人机导航路线](posts/openflyv2-lightnav-aerial-navigation.html) | OpenFlyV2、LightNav-0.5、IndoorUAV-VLN、OpenFly | 空中数据、机载动作生成、真机定高与可训练能力 |
 | 2026-12-12 | [RUA 兴起之后，VLA 和 WAM 还值得研究吗？](posts/robot-use-agents-vla-wam-research.html) | OpenRUA、TinyAstral、AMP1、Fast-RUA、PAT、RoboIntervene、SO-101 Bench | 从工具调用到可验证交接，检验 VLA／WAM 的研究价值 |
-| 2026-12-12 | [从 VLMaps 到机器人使用智能体与导航 VLA](posts/vlmaps-rua-navigation-vla.html) | VLMaps、OneMap、HOV‑SG、OVI‑MAP、SuperNav‑1.5、AECNav、LightNav‑0.5、DualVLN、Qwen‑RobotNav | 语义建图、跨次记忆、目标复核、技能式导航与学习型策略，及同条件真机验证方案 |
-| 2026-12-11 | [第 50 周具身智能周报](posts/embodied-ai-weekly-2026-12-11.html) | Dex-DAgger、EMBODY、MOCNav | 纠错回合、视频到仿真轨迹、多视角复核及实际部署成本 |
-| 2026-12-09 | [EponaX 与 LightNav-0.5：从相机到自主导航的两条路线](posts/eponax-lightnav-driving-robot-navigation.html) | EponaX、LightNav-0.5、NAVSIM、Light World Engine | 真实日志与仿真数据扩展、迁移、轨迹生成与部署证据 |
-| 2026-11-30 | [第 49 周具身智能周报](posts/embodied-ai-weekly-2026-11-30.html) | DataForgeVLA、DexLatentWorld、DTU-Bench | 视频动作标签、跨手型后训练边界、动态指令与接管 |
+| 2026-12-12 | [打印机搬走了，机器人该怎么找？从 VLMaps 看语义记忆](posts/vlmaps-rua-navigation-vla.html) | VLMaps、OneMap、HOV‑SG、OVI‑MAP、SuperNav‑1.5、AECNav、LightNav‑0.5、DualVLN、Qwen‑RobotNav | 语义建图、跨次记忆、目标复核、技能式导航与学习型策略，及同条件真机验证方案 |
+| 2026-12-11 | [什么样的机器人经验真正有用？](posts/embodied-ai-weekly-2026-12-11.html) | Dex-DAgger、EMBODY、MOCNav | 纠错回合、视频到仿真轨迹、多视角复核及实际部署成本 |
+| 2026-12-09 | [EponaX 与 LightNav-0.5，汽车和机器人各从哪里学会选路？](posts/eponax-lightnav-driving-robot-navigation.html) | EponaX、LightNav-0.5、NAVSIM、Light World Engine | 真实日志与仿真数据扩展、迁移、轨迹生成与部署证据 |
+| 2026-11-30 | [从生成动作到中途换目标](posts/embodied-ai-weekly-2026-11-30.html) | DataForgeVLA、DexLatentWorld、DTU-Bench | 视频动作标签、跨手型后训练边界、动态指令与接管 |
 | 2026-11-30 | [Idealworks COMPASS：从仓储仿真到真机导航](posts/idealworks-cosmos-compass-intralogistics-navigation.html) | Idealworks iw.hub、Isaac Lab、MobilityGen、Cosmos Transfer 2.5、X-Mobility、COMPASS | 场地孪生、训练分工、真机归因、保护停机和工业试点 |
 | 2026-11-30 | [NVIDIA 的神经视频渲染仿真路线](posts/nvidia-neural-rendering-cosmos-simulation.html) | NuRec、DiffusionRenderer、Cosmos Transfer、Cosmos Sim-Bimanual | 视觉与物理分层、流式延迟、Idealworks 真机证据与试点成本 |
-| 2026-11-21 | [SuperMimic 的前世今生](posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html) | SuperMimic v3、InstantTrack、BlinkMimic、XMimic、MacMimic、supermimic-m5、PartyMimic、NablaMimic | 从动力学代理到 GPU 并行与 Apple Silicon，区分训练集覆盖、留出泛化和真机证据 |
-| 2026-11-20 | [第 47 周具身智能周报](posts/embodied-ai-weekly-2026-11-20.html) | HandUMI、InteractVLA、Go2 热感知运动、ROAM | 有效数采成本、Agent／Policy 接口、真机分数与成功率、连续运行及干预边界 |
-| 2026-11-19 | [ROAM：VLM、风险地图与野外导航](posts/roam-vlm-risk-maps-quadruped-navigation.html) | ETH ROAM、ANYmal、语义高程地图、VLM＋RL | 通行判断、地图落地、多速率控制、野外干预、分母与可复现范围 |
-| 2026-11-16 | [UMI 设备与 Specialist 深度分析](posts/umi-specialist-data-collection-device-comparison.html) | UMI Arena D01–D13、Fisheye-VLA、CamVLA | Specialist 重点：双镜头分工、标签因子图、延迟与开放边界；数据规模、触觉和后训练接口 |
-| 2026-11-15 | [DUSt3R／Pi3X／MapAnything 与 ViewCrafter](posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html) | 稠密点图、排列等变、几何分解、点云条件视频扩散、3DGS | 数据单位、观测与生成来源、几何／外观分表、内容资产成本与机器人实测 |
-| 2026-11-15 | [BEVFormer／UniAD 到 Pi3X／Compass 一年路线](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) | BEVFormer、UniAD、Pi3X、Compass 1、MapAnything | 规划导向接口、离线几何教师、因果消融、五阶段门槛与有限试点 |
-| 2026-11-14 | [Compass 1 相机、几何与导航](posts/compass1-camera-geometry-memory-navigation.html) | Archon Compass 1、Pi3、MoGe-2、Cosmos3-Edge-4B | 离线几何与在线历史地图、问答监督、真机分母、异步吞吐与部署依赖 |
-| 2026-11-14 | [BEVFormer 到 WorldEngine／SimScale](posts/bevformer-uniad-worldengine-simscale-robotics.html) | BEVFormer、UniAD、WorldEngine、自动驾驶 SimScale | 空间表征、规划查询、交互经验、后训练、反事实数据与机器人迁移 |
-| 2026-11-14 | [Anchor1／SONIC／SuperMimic](posts/anchor1-sonic-supermimic-control-analysis.html) | Anchor1 v1、SONIC v4、SuperMimic v2 | 稀疏目标、解码器误差反馈、精细真机跟踪、训练集覆盖与算力成本 |
-| 2026-11-14 | [Ropedia 最新数据与模型路线](posts/ropedia-xperience2-data-model-industry.html) | Xperience 2、EgoX、Holi-World、W0、DONIC、A0／ETM | 真实开放范围、配准质量、模型分工、仿真轨迹验收与产业成本 |
-| 2026-11-13 | [第 46 周具身智能周报](posts/embodied-ai-weekly-2026-11-13.html) | AMP1、RoboScript／WICL、MR0 v3、NVIDIA CoRL 平台 | 纠错数据、演练记忆、恢复权限、实际耗时与复现成本 |
-| 2026-11-13 | [Ropedia W0 数据与模型分析](posts/ropedia-w0-data-model-analysis.html) | Xp-Data、Xp-Teleop、Ropedia W0 5B/A14B、FastWAM 初始化 | 采集与人工标注、同步字段、跨本体预测、控制迁移和复现成本 |
-| 2026-11-12 | [HumanWAM 到 GR00T 2 深度对比](posts/humanwam-groot2-wam-comparison.html) | HumanWAM 两个配置、GR00T 2、Zero-WAM、DreamZero、两项 OpenWAM、EgoWAM、GEN-1.5 | 架构、视角与动作对齐、可比评测、后训练与部署 |
-| 2026-11-12 | [Agentic 机器人与 TinyAstral RSI](posts/agentic-robotics-nvidia-rsi-tinyastral.html) | COMPASS、Vesta、ASPIRE、ENPIRE、AW-0、GR00T 2、TinyAstral | 运行与开发智能体、框架改进、策略更新、蒸馏与全成本 |
-| 2026-11-06 | [触觉反应、现场可靠性与协作学习周报](posts/embodied-ai-weekly-2026-11-06.html) | T-Rex、Stretch Gen 2、Sidekick、灵巧手综述 | 分层智能与现场反馈 |
-| 2026-11-07 | [HumanScale 与 HumanWAM](posts/humanscale-humanwam-analysis.html) | DA Group 的人类视频到机器人路线 | 数据配方、本体对齐、零样本与后训练 |
-| 2026-11-07 | [Agentic WAM、MoT 与灵巧手](posts/nvidia-agentic-wam-mot-dexterity-analysis.html) | AW-0、EgoScale、T-Rex、DexTacWAM、Dexplore | 多模态专家、技能组合与接触闭环 |
-| 2026-11-07 | [GPT-6 Astra 与机器人路线更新](posts/gpt6-astra-robotics-new-stack.html) | 直接控制、RoboICL、ASPIRE、ENPIRE、RoboHarm 等 | 通用模型进入控制回路后的系统分工 |
-| 2026-11-12 | [GR00T 2](posts/nvidia-gr00t-2-wam-analysis.html) | WAM、X-Adapt、Agentic GR00T、Turbo | 数据规模、适配成本、恢复与端侧延迟 |
-| 2026-11-12 | [MuJoCo 4 的产业价值](posts/mujoco-4-industrial-value.html) | 仿真、Studio、训练与数字资产 | 可靠性相同时能否降低试验与集成成本 |
-| 2026-11-12 | [Apple HALO 人形控制](posts/apple-halo-humanoid-control-analysis.html) | 数据生成、场景与渲染、动作生成器、跟踪器 | 模块化数据工厂与生成式渲染边界 |
-| 2026-11-12 | [CoRL 2026 灵巧手与 Sharpa](posts/corl-2026-dexterous-hands-sharpa.html) | Play2Perfect、OpenDexGrasp、DEX-X、WM-Craftnet、Touch2Trace | 同一硬件下的数据、触觉、控制与泛化差异 |
+| 2026-11-21 | [从 SuperMimic 到 MacMimic，训练加速省下了什么？](posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html) | SuperMimic v3、InstantTrack、BlinkMimic、XMimic、MacMimic、supermimic-m5、PartyMimic、NablaMimic | 从动力学代理到 GPU 并行与 Apple Silicon，区分训练集覆盖、留出泛化和真机证据 |
+| 2026-11-20 | [从成功演示走向持续运行](posts/embodied-ai-weekly-2026-11-20.html) | HandUMI、InteractVLA、Go2 热感知运动、ROAM | 有效数采成本、Agent／Policy 接口、真机分数与成功率、连续运行及干预边界 |
+| 2026-11-19 | [ROAM 如何让四足机器人判断山路上哪里能走？](posts/roam-vlm-risk-maps-quadruped-navigation.html) | ETH ROAM、ANYmal、语义高程地图、VLM＋RL | 通行判断、地图落地、多速率控制、野外干预、分母与可复现范围 |
+| 2026-11-16 | [13 款 UMI 设备怎么选？从 Specialist 看采集质量](posts/umi-specialist-data-collection-device-comparison.html) | UMI Arena D01–D13、Fisheye-VLA、CamVLA | Specialist 重点：双镜头分工、标签因子图、延迟与开放边界；数据规模、触觉和后训练接口 |
+| 2026-11-15 | [三维重建的边界：相机看见了什么，模型又补出了什么](posts/dust3r-pi3x-mapanything-viewcrafter-3d-robotics.html) | 稠密点图、排列等变、几何分解、点云条件视频扩散、3DGS | 数据单位、观测与生成来源、几何／外观分表、内容资产成本与机器人实测 |
+| 2026-11-15 | [从 Pi3X 到持续导航的第一年：先验证几何，再验证记忆](posts/bevformer-uniad-pi3x-compass-one-year-roadmap.html) | BEVFormer、UniAD、Pi3X、Compass 1、MapAnything | 规划导向接口、离线几何教师、因果消融、五阶段门槛与有限试点 |
+| 2026-11-14 | [Compass 1 如何让机器人找回刚才经过的地标？](posts/compass1-camera-geometry-memory-navigation.html) | Archon Compass 1、Pi3、MoGe-2、Cosmos3-Edge-4B | 离线几何与在线历史地图、问答监督、真机分母、异步吞吐与部署依赖 |
+| 2026-11-14 | [从 BEVFormer 到 WorldEngine，自动驾驶如何学习示范之外的状态？](posts/bevformer-uniad-worldengine-simscale-robotics.html) | BEVFormer、UniAD、WorldEngine、自动驾驶 SimScale | 空间表征、规划查询、交互经验、后训练、反事实数据与机器人迁移 |
+| 2026-11-14 | [Anchor1、SONIC 与 SuperMimic：精度、规模与控制成本](posts/anchor1-sonic-supermimic-control-analysis.html) | Anchor1 v1、SONIC v4、SuperMimic v2 | 稀疏目标、解码器误差反馈、精细真机跟踪、训练集覆盖与算力成本 |
+| 2026-11-14 | [Ropedia Xperience 2 如何把人类示范对齐到三维场景？](posts/ropedia-xperience2-data-model-industry.html) | Xperience 2、EgoX、Holi-World、W0、DONIC、A0／ETM | 真实开放范围、配准质量、模型分工、仿真轨迹验收与产业成本 |
+| 2026-11-13 | [预训练之后，机器人如何继续学习](posts/embodied-ai-weekly-2026-11-13.html) | AMP1、RoboScript／WICL、MR0 v3、NVIDIA CoRL 平台 | 纠错数据、演练记忆、恢复权限、实际耗时与复现成本 |
+| 2026-11-13 | [Ropedia W0：跨本体世界预测背后的数据工厂](posts/ropedia-w0-data-model-analysis.html) | Xp-Data、Xp-Teleop、Ropedia W0 5B/A14B、FastWAM 初始化 | 采集与人工标注、同步字段、跨本体预测、控制迁移和复现成本 |
+| 2026-11-12 | [HumanWAM 对比 GR00T 2：架构、数据与部署](posts/humanwam-groot2-wam-comparison.html) | HumanWAM 两个配置、GR00T 2、Zero-WAM、DreamZero、两项 OpenWAM、EgoWAM、GEN-1.5 | 架构、视角与动作对齐、可比评测、后训练与部署 |
+| 2026-11-12 | [机器人出错之后：NVIDIA 与 TinyAstral 的两种改进时机](posts/agentic-robotics-nvidia-rsi-tinyastral.html) | COMPASS、Vesta、ASPIRE、ENPIRE、AW-0、GR00T 2、TinyAstral | 运行与开发智能体、框架改进、策略更新、蒸馏与全成本 |
+| 2026-11-06 | [触觉反应、现场可靠性与协作式机器人学习](posts/embodied-ai-weekly-2026-11-06.html) | T-Rex、Stretch Gen 2、Sidekick、灵巧手综述 | 分层智能与现场反馈 |
+| 2026-11-07 | [从人类视频到机器人行动：HumanScale 与 HumanWAM 路线解析](posts/humanscale-humanwam-analysis.html) | DA Group 的人类视频到机器人路线 | 数据配方、本体对齐、零样本与后训练 |
+| 2026-11-07 | [AW-0 的 MoT 架构：代码、视频与动作之间的信息流](posts/nvidia-agentic-wam-mot-dexterity-analysis.html) | AW-0、EgoScale、T-Rex、DexTacWAM、Dexplore | 多模态专家、技能组合与接触闭环 |
+| 2026-11-07 | [GPT-6 Astra 能直接控制机械臂吗？](posts/gpt6-astra-robotics-new-stack.html) | 直接控制、RoboICL、ASPIRE、ENPIRE、RoboHarm 等 | 通用模型进入控制回路后的系统分工 |
+| 2026-11-12 | [GR00T 2 的 300 次装配试验：策略、纠错与失败恢复](posts/nvidia-gr00t-2-wam-analysis.html) | WAM、X-Adapt、Agentic GR00T、Turbo | 数据规模、适配成本、恢复与端侧延迟 |
+| 2026-11-12 | [MuJoCo 4：更好的仿真，如何创造产业价值](posts/mujoco-4-industrial-value.html) | 仿真、Studio、训练与数字资产 | 可靠性相同时能否降低试验与集成成本 |
+| 2026-11-12 | [Apple HALO：人形机器人如何学会在家里行动](posts/apple-halo-humanoid-control-analysis.html) | 数据生成、场景与渲染、动作生成器、跟踪器 | 模块化数据工厂与生成式渲染边界 |
+| 2026-11-12 | [CoRL 2026 的灵巧手研究中，哪些策略真的用到了触觉？](posts/corl-2026-dexterous-hands-sharpa.html) | Play2Perfect、OpenDexGrasp、DEX-X、WM-Craftnet、Touch2Trace | 同一硬件下的数据、触觉、控制与泛化差异 |
 
 `posts/my-first-post.html` 是历史占位文章，不计入研究分析，也不作为技术结论来源。
 
@@ -78,7 +84,7 @@
 
 后续跟踪：跨本体对齐成本、零样本失败类型、目标图像获取方式，以及新增真机数据的边际收益。
 
-来源入口：[官方项目](https://dagroup-pku.github.io/open-humanscale/)、[HumanScale](https://arxiv.org/abs/2606.20521)、[Open-HumanScale](https://arxiv.org/abs/2611.06817)、[代码](https://github.com/DAGroup-PKU/HumanNet/tree/open-humanscale)。
+来源入口：[官方项目](https://dagroup-pku.github.io/open-humanwam/)、[HumanScale](https://arxiv.org/abs/2606.20521)、[Open-HumanScale](https://arxiv.org/abs/2611.06817)、[代码](https://github.com/DAGroup-PKU/HumanNet/tree/open-humanscale)。
 
 ## 3. NVIDIA 参与的 Agentic WAM／MoT 与灵巧手路线
 
@@ -232,7 +238,7 @@
 
 ## 11. Ropedia W0：数据工厂与模型效果
 
-- 文章：[Ropedia W0 数据与模型分析](posts/ropedia-w0-data-model-analysis.html)，2026-11-13，技术分析栏目，完整中英文
+- 文章：[Ropedia W0：跨本体世界预测背后的数据工厂](posts/ropedia-w0-data-model-analysis.html)，2026-11-13，技术分析栏目，完整中英文
 - 核对来源：[论文 v1](https://arxiv.org/html/2610.26855v1)、[项目](https://ropedia.github.io/ropedia-w0/)、[代码库](https://github.com/Ropedia/ropedia-w0)、[Xp-Teleop 数据卡](https://huggingface.co/datasets/ropedia-ai/Xp-Teleop)、[模型卡](https://huggingface.co/ropedia-ai/Ropedia-W0)，再次引用需重新核查发布状态
 - Xp-Data 约 10k 人类小时（14 个公开数据集＋超过 6k 小时四鱼眼自采）与约 3k 机器人小时（13 个公开数据集）。自采多视角不等于每个模型输入都是四路 RGB；Xp-Teleop 是独立小型评测集，不应当成新增大规模训练数据
 - 关键数据工作：几何估计、人手重建、机器人 FK 投影人工修正、分层语言描述、质量核验与逐帧同步。数据采集费和标注费应分开，完整人工工时与每有效小时成本尚未建立
@@ -246,7 +252,7 @@
 
 ## 12. 第 46 周周报：预训练之后如何继续学习
 
-- 文章：[第 46 周具身智能周报](posts/embodied-ai-weekly-2026-11-13.html)，完整中英文，周报栏目。覆盖新加坡时间 2026-11-06 18:00 至 2026-11-13 18:00，已核对远程主分支避免同周重复
+- 文章：[预训练之后，机器人如何继续学习](posts/embodied-ai-weekly-2026-11-13.html)，完整中英文，周报栏目。覆盖新加坡时间 2026-11-06 18:00 至 2026-11-13 18:00，已核对远程主分支避免同周重复
 - 日期依据：AMP1 v1 为 UTC 11 月 6 日 18:59（新加坡 11 月 7 日）；WICL 为 UTC 11 月 9 日 18:59（新加坡 11 月 10 日）；NVIDIA 公告 11 月 9 日。MR0 v1 为 UTC 11 月 5 日，明确作为 v2／v3 的修订回顾，不能把所有结果称为本周新实验
 - [AMP1](https://arxiv.org/html/2611.09892v1)：真实 Franka 三实例、12 任务、各 9 次，Opus 5.5 完成 104/108；成功试验均值 280 秒，推理 211 秒。五分钟执行预算不含推理；主表 AMP1 可恢复控制器错误，基线遇错误终止，必须保留这一公平性限定。$1.39 是论文按当时表价核算的 RoboLab 仿真 API 回合费用，不是机器人总成本
 - [RoboScript](https://archeone-ai.github.io/RoboScript/)／[代码](https://github.com/ArcheOne-AI/RoboScript)：一条任务示范＋仿真演练＋冻结记忆，不等于零经验。50 RoboTwin 2.0 任务 clean 83.6%、random 83.2%、平均 83.4%，是 Agent 系统，不直接与纯 Policy 混排；仿真 ALOHA 到真 PiPER 需要坐标、运动学、夹爪适配。项目 API 费用 $308／$1,911 含全部 50 任务与 1,000 评测回合，非真机运营成本
@@ -257,7 +263,7 @@
 
 ## 13. Ropedia 最新进展：从人类视频到可复用机器人世界
 
-- 文章：[Ropedia 最新数据与模型路线](posts/ropedia-xperience2-data-model-industry.html)，2026-11-14，技术分析栏目，完整中英文；与 11 月 13 日 W0 专题互补，不重复宣称 W0 是最新发布
+- 文章：[Ropedia Xperience 2 如何把人类示范对齐到三维场景？](posts/ropedia-xperience2-data-model-industry.html)，2026-11-14，技术分析栏目，完整中英文；与 11 月 13 日 W0 专题互补，不重复宣称 W0 是最新发布
 - 最新依据：[Xperience 2 v1](https://arxiv.org/html/2611.17060v1)，UTC 11 月 12 日提交；其他模型线作为较早背景。各组件衔接属于我们的路线综合，尚不是已验证联合部署系统
 - 规模：论文发布扫描集合 1,589；更广采集清单为 596 地点、4,230 记录、74 任务、131 小时。场景按扫描计数，不等于独立物理地点。不能把 Xperience-10M／EgoX-Data-6M／Xp-Data／Xperience2 的规模相加
 - 核查 [当前 HF 数据卡](https://huggingface.co/datasets/ropedia-ai/Ropedia-Xperience-2)：首批126场景、约1.07TB；首批文件尚未附记录到扫描配准变换。网页 still-coming-soon 标记不能代替实际文件与数据卡状态。每次再引用须重查批次

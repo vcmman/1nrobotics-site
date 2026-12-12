@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://1nrobotics.com/posts/apple-halo-humanoid-control-analysis.html" />
   <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
   <link rel="stylesheet" href="../style.css?v=16" />
-  <script src="../i18n.js?v=27" defer></script>
+  <script src="../i18n.js?v=32" defer></script>
 
   <meta property="og:title" content="Apple HALO: how a humanoid learns to move through a home" />
   <meta property="og:description" content="How HALO separates synthetic data, rendering, and physical control—and where generative rendering could fit." />
@@ -73,7 +73,7 @@
 <p>Different skill rewards can have different scales. A critic for each skill family can estimate its own returns while the actor learns shared behavior. The student's depth input addresses another problem: the robot needs local geometry while executing the plan, especially when its body is close to furniture. Semantic recognition alone cannot tell a knee how to clear a table edge.</p>
 <p>The public tracker trains in Isaac Lab and supports MuJoCo and hardware deployment. The runtime hierarchy runs the orchestrator around 0.5 Hz, the motion generator around 3 Hz, and the tracker at 50 Hz. These clocks express different jobs: decide the active subtask, replan motion, and react while tracking. Neither the renderer nor the language model supplies the fast physical feedback alone. <a href="#source-7" aria-label="Source 7">[7]</a> <a href="#source-2" aria-label="Source 2">[2]</a></p>
 <h2>What the real-room tests establish</h2>
-<p>Apple reports 91% single-skill success over 360 real trials in six unseen, unscanned rooms. Three chained tasks average 70% over 30 trials in one room. This is zero-shot transfer to new deployment spaces, within the evaluated skill set. It is not an evaluation of arbitrary household skills. The chained-task gap is a useful warning about what happens at skill boundaries. <a href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>Apple reports 91% success across 360 single-skill trials in six previously unseen, unscanned rooms. The three chained tasks averaged 70% across 30 trials in one room. The rooms and task mix changed along with the number of steps. The 21-point difference cannot tell us how often the controller failed specifically at a handoff. A useful record would say whether the robot lost its footing during the turn, the approach or the final transfer of weight. <a href="#source-1">[1]</a></p>
 <p>A plausible plan can still leave the next skill in an awkward state: the robot finishes one action facing away from the next target, for example. Our deployment concern is that a skill library needs contracts for its exit states and recovery, as well as a success label. More visual diversity alone would not guarantee that the robot searches for a target it has lost.</p>
 <h2>Can generative rendering replace the simulator?</h2>
 <p>For HALO's offline RGB dataset, replacing the observation renderer is a reasonable experiment. A generated image could be conditioned on the same geometry, robot pose, camera calibration, depth, and segmentation. The motion labels would stay fixed. The proposed benefit is broader visual coverage without building every material and lighting setup by hand. HALO has not demonstrated that substitution; this is our proposed extension.</p>
