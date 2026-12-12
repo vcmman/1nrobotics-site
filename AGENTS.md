@@ -36,9 +36,13 @@ Whenever adding or updating a research blog post, read and follow
 
 These rules are mandatory for automated weekly posts as well as one-off analysis:
 
+- Lead with one concrete technical question. Use the editorial checklist to
+  evaluate evidence and let the article structure follow the question.
+- Focus on analysis of published work. Label proposed tests and distinguish
+  them from completed experiments. Keep company promotion out of the analysis.
 - Prioritize deployment-relevant evidence over paper or product announcements.
 - Analyze data, model family, generalization, runtime, safety, cost, and reproducibility.
-- Separate reported results, author claims, and 1N Robotics' interpretation.
+- Separate reported results, author claims, and editorial judgment.
 - Prefer official documentation, papers, project pages, datasets, and benchmark records.
 - State whether a result is in-distribution, zero-shot, few-shot, fine-tuned, simulated, or real-world.
 - Do not call a system general-purpose or deployment-ready from a single benchmark or selected demo.
