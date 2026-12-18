@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="description" content="From HWM-0’s sorting trials to TwinTrial’s video verdicts and the cost of correcting mistakes with DexLoop" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="1N Robotics" />
+  <title>When has a robot actually finished the job? | 1N Robotics</title>
+  <link rel="canonical" href="https://1nrobotics.com/posts/embodied-ai-weekly-2026-12-18.html" />
+  <link rel="alternate" type="application/rss+xml" title="Embodied AI Weekly" href="https://1nrobotics.com/feed.xml" />
+  <link rel="stylesheet" href="../style.css?v=16" />
+  <script src="../i18n.js?v=33" defer></script>
+
+  <meta property="og:title" content="When has a robot actually finished the job?" />
+  <meta property="og:description" content="From HWM-0’s sorting trials to TwinTrial’s video verdicts and the cost of correcting mistakes with DexLoop" />
+  <meta property="og:image" content="https://1nrobotics.com/logo-images/logo-old.png" />
+  <meta property="og:url" content="https://1nrobotics.com/posts/embodied-ai-weekly-2026-12-18.html" />
+  <meta property="og:type" content="article" />
+  <script src="../site-stats.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html" class="brand-link"><img src="../logo-images/logo-old.png" alt="1N Robotics Logo" class="logo" /><span class="brand-wordmark">1N Robotics</span></a>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../product.html">Product</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../blog.html" aria-current="page">Blog</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="mailto:contact@1nrobotics.com" class="nav-cta">Contact</a>
+        <button class="language-switch" type="button" data-language-toggle aria-label="切换到中文">中文</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="page-hero article-hero">
+        <div class="container narrow">
+          <p class="eyebrow">Embodied AI Weekly · Week 51</p>
+          <h1>When has a robot actually finished the job?</h1>
+          <p class="lead article-deck">From HWM-0’s sorting trials to TwinTrial’s video verdicts and the cost of correcting mistakes with DexLoop</p>
+          <p class="post-meta"><time datetime="2026-12-18">December 18, 2026</time> · <span>7 min read</span> · <span>1N Robotics</span></p>
+        </div>
+      </header>
+      <section class="content-section">
+        <div class="container narrow">
+          <div class="article-body">
+            <p>Red objects go in the right bin. The blue one goes on the left. The robot can start with either color. In Horizon Robotics’ physical sorting test, HWM-0 earned an average of 72 points out of 100. It never finished on time in ten attempts. <a href="#w51-source-2">[2]</a></p>
+            <p>If a person has to come back to finish each order, those 72 points tell us little about staffing. They might still help decide what to teach next. Three preprints this week make that distinction useful. One measures partial work, one tests whether a simulated replay can identify a failed attempt, and one records the time a person spends helping a policy improve.</p>
+            <div class="article-callout"><p>December 11 at 18:07 to December 18 at 18:07, 2026, Singapore time. Dates below refer to first arXiv submissions in this time zone. The datasets and benchmarks are earlier resources. Results are author-reported. We checked the protocols and arithmetic without rerunning the experiments. <a href="#w51-source-1">[1]</a> <a href="#w51-source-5">[5]</a> <a href="#w51-source-8">[8]</a></p></div>
+            <h2 id="hwm">Which jobs could the arm finish?</h2>
+            <p>HWM-0’s December 16 report counts about 98,905 hours of first-person human video, 7,029 hours of real robot data and 2,221 hours of simulation. The team capped each human task at 20 hours to widen coverage. Where the hand tracks passed quality checks, they could supervise motion in the same coordinates as the robot gripper. Other frames could still teach the model what the scene would look like next. Counting every hour as an hour of action labels would overstate the supply. <a href="#w51-source-1">[1]</a> <a href="#w51-source-2">[2]</a></p>
+            <p>A vision-language model conditions the video and action predictors. The headline RoboDojo simulation result uses the policy track with an internal planner. Across 42 tasks, averaging five categories equally over three seeds, the authors report 48.20 progress points and 40.89% terminal success. Appendix E.3.1 specifies benchmark-specific post-training on demonstrations. Neither the simulated score nor the separate demonstrations with an external agent tell us how often the physical arm finished sorting. <a href="#w51-source-2">[2]</a> <a href="#w51-source-4">[4]</a></p>
+            <p>For the physical DROID test, the team took a Franka Panda and a parallel gripper, post-trained HWM-0 for 20,000 steps on DROID and matched ten starting layouts per task across policies. Retries used the same time budget. Here are all three multi-step tasks from Table 22. The comparison uses the public DROID checkpoint of GR00T 1.7. <a href="#w51-source-2">[2]</a></p>
+            <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Physical DROID results from Table 22"><table class="comparison-table"><thead>
+            <tr><th scope="col">Task</th><th scope="col">HWM-0 progress / 100</th><th scope="col">HWM-0 completed</th><th scope="col">GR00T 1.7 completed</th></tr>
+            </thead><tbody>
+            <tr><th scope="row">Clear the dishes</th><td>79</td><td>4/10</td><td>3/10</td></tr>
+            <tr><th scope="row">Sort by color</th><td>72</td><td>0/10</td><td>4/10</td></tr>
+            <tr><th scope="row">Place an item and close the drawer</th><td>73</td><td>0/10</td><td>1/10</td></tr>
+            </tbody></table></div>
+            <p>All four HWM-0 completions came from clearing dishes. The sorting score alone cannot tell us whether the arm chose the wrong bin or ran out of time after a missed grasp. Before collecting another batch of demonstrations, it would help to label the first unmet milestone and the time left on the clock. A grasp correction and a faster task plan need different examples. <a href="#w51-source-2">[2]</a></p>
+            <p>The December 16 GitHub snapshot still marked the API as forthcoming. A team can copy the paired layout test from the report. Reproducing the policy scores also requires the exact post-trained weights and control settings. <a href="#w51-source-3">[3]</a></p>
+            <h2 id="twintrial">Would a video replay flag the right mistakes?</h2>
+            <p>Suppose we use a world model to decide which attempts deserve an operator’s attention. TwinTrial, submitted December 16, offers a check. The researchers started from 419 physical trials of three policies on a Franka Research 3 across seven tasks. A human labeled each outcome. The automated video judge agreed with those labels 97.1% of the time when shown the real footage. <a href="#w51-source-5">[5]</a> <a href="#w51-source-6">[6]</a></p>
+            <p>In open loop, the world model received the starting views and even the measured robot states along the real trajectory. Ego-100k, a video model trained on first-person clips and then on DROID, put the three policies in the correct order by average success. Yet the same judge watching its generated videos matched only 53.9% of the real outcomes. Among attempts that actually succeeded, 66.9% were marked as failures. Without a second check, operators could end up reteaching skills that had worked. <a href="#w51-source-6">[6]</a></p>
+            <p>Closed loop lets the policy react to generated views, so the trajectory can diverge. Ego-100k agreement was 52.3%. Repeating physical trials from the same arrangement gave 71.4% agreement. Expecting every repeat to end identically would set an unrealistic target even for hardware. <a href="#w51-source-6">[6]</a></p>
+            <p>A second dataset shows why the mix of trials matters. In the authors’ RoboArena subset, 107 of 119 real episodes failed. Calling everything a failure would score 89.9% agreement by simple division. Ego-100k reached 93.3% in open loop and still missed four of the twelve real successes. Always ask how many successes and failures were in the sample before comparing agreement across sites. <a href="#w51-source-6">[6]</a> <a href="#w51-source-7">[7]</a></p>
+            <h2 id="dexloop">What can four hours of operator time buy?</h2>
+            <p><a href="embodied-ai-weekly-2026-12-11.html">Last week’s briefing</a> asked how corrections compare with demonstrations on the same labor budget. The December 18 DexLoop preprint reports operator time alongside hardware outcomes. Its system streams interventions to a cloud trainer while the robot continues collecting data. When an operator hands back control, the local controller rejects commands still in flight from before the takeover. <a href="#w51-source-8">[8]</a> <a href="#w51-source-9">[9]</a></p>
+            <p>In Table 4 the same DM0.5 starting model and Dexmal Mirror hardware were used throughout. Both workflows below used four operator hours per task. Each success rate comes from one training run followed by 20 consecutive trials with frozen weights. The robot could recover within the time limit. A timeout, safety halt or human assist counted as failure. <a href="#w51-source-9">[9]</a></p>
+            <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="DexLoop Table 4, full success at equal operator time"><table class="comparison-table"><thead>
+            <tr><th scope="col">Physical task</th><th scope="col">Offline supervised fine-tuning</th><th scope="col">Full DexLoop</th><th scope="col">Offline elapsed time</th></tr>
+            </thead><tbody>
+            <tr><th scope="row">Put pens away</th><td>20%</td><td>80%</td><td>16.5 h</td></tr>
+            <tr><th scope="row">Hold a tray with both hands</th><td>65%</td><td>100%</td><td>11 h</td></tr>
+            <tr><th scope="row">Untie shoelaces</th><td>15%</td><td>40%</td><td>6.5 h</td></tr>
+            </tbody></table></div>
+            <p>DexLoop overlapped training with collection, finishing each run in four hours. For the pen task, the offline operator collected 85 episodes. The online log lists 48 episodes and 49 intervention clips. Some clips may come from episodes already counted. Adding them risks double counting. The system also changed how it scheduled actions and trained on quality labels. This experiment supports the workflow as a whole. It cannot isolate the value of a single correction. <a href="#w51-source-9">[9]</a></p>
+            <p>The project page’s 95% refers to a different budget, the mean across ten Mirror tasks from RoboChallenge Table30 V2. Table 3 gives shoelace untying 9.9 hours of post-training and reports 90% full success. Quoting that rate for the four-hour run would more than double the observed result. The separate trials also cannot tell us how much an extra hour would add. <a href="#w51-source-9">[9]</a> <a href="#w51-source-10">[10]</a> <a href="#w51-source-11">[11]</a></p>
+            <p>Transfer is harder to price. A separate bagging study trained a π0.5 policy on 467 trajectories from four Mirror robots. It finished nine of ten trials across the training machines and eight of ten on a held-out Mirror. That is a small test on another unit of the same design. The authors describe failures on unfamiliar objects without giving a success rate for them. <a href="#w51-source-9">[9]</a></p>
+            <p>In a separate cloud stress test, 16 clients shared 16 H200 GPUs. Moving from five inference GPUs to one left median inference compute near 113 ms, yet median client round-trip latency rose from 229 to 1,807 ms. These are client timings. They do not measure when a gripper actually moves. A purchasing decision still needs the compute bill, the slowest responses and the frequency of safety stops on site. <a href="#w51-source-9">[9]</a></p>
+            <h2 id="decision">What to log on the next shift</h2>
+            <p>For the sorting arm, start with a small set of physical runs. Keep the successful ones in the review queue too. Match each generated verdict to a real label, then check whether a person had to move an object, reset the arm or complete the order. Run the same test after training. If more orders finish without help, divide operator minutes spent training by the number of extra completions. That is the number that could change a staffing plan.</p>
+            <h2 id="sources">Primary sources</h2>
+            <ol class="source-list">
+            <li id="w51-source-1"><a href="https://arxiv.org/abs/2612.24933" target="_blank" rel="noopener noreferrer">HWM-0 submission history</a></li>
+            <li id="w51-source-2"><a href="https://arxiv.org/pdf/2612.24933v1" target="_blank" rel="noopener noreferrer">HWM-0 v1 · Tables 1, 2 and 22, Appendices E.3.1 and F.1</a></li>
+            <li id="w51-source-3"><a href="https://github.com/HorizonRobotics/HWM/tree/cfc3cea736342418a78c4aa6855ca0052dee96b2" target="_blank" rel="noopener noreferrer">Horizon Robotics · HWM repository on December 16</a></li>
+            <li id="w51-source-4"><a href="https://github.com/RoboDojo-Benchmark/RoboDojo" target="_blank" rel="noopener noreferrer">RoboDojo · simulation and hardware evaluation protocols</a></li>
+            <li id="w51-source-5"><a href="https://arxiv.org/abs/2612.26425" target="_blank" rel="noopener noreferrer">TwinTrial submission history</a></li>
+            <li id="w51-source-6"><a href="https://arxiv.org/html/2612.26425v1" target="_blank" rel="noopener noreferrer">TwinTrial v1 · Tables 3 and 4, Appendices S4 and S5</a></li>
+            <li id="w51-source-7"><a href="https://huggingface.co/RoboArena/datasets" target="_blank" rel="noopener noreferrer">RoboArena · public dataset archive</a></li>
+            <li id="w51-source-8"><a href="https://arxiv.org/abs/2612.29272" target="_blank" rel="noopener noreferrer">DexLoop submission history</a></li>
+            <li id="w51-source-9"><a href="https://arxiv.org/html/2612.29272v1" target="_blank" rel="noopener noreferrer">DexLoop v1 · Sections 2 and 3, Tables 3, 4, 7 and 9</a></li>
+            <li id="w51-source-10"><a href="https://dexmal.github.io/dexloop/" target="_blank" rel="noopener noreferrer">Dexmal · DexLoop project and demonstrations</a></li>
+            <li id="w51-source-11"><a href="https://robochallenge.ai/robochallenge_techreport_V2.pdf" target="_blank" rel="noopener noreferrer">RoboChallenge · Table30 V2 benchmark report</a></li>
+            </ol>
+            <nav class="series-navigation" aria-label="Weekly issue navigation"><p class="eyebrow">Weekly briefings</p><a class="series-topic" href="../blog.html#weekly-briefings">All weekly briefings</a><div class="series-links"><div><span>Previous issue</span><a href="embodied-ai-weekly-2026-12-11.html">What counts as useful robot experience?</a></div></div></nav>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <div class="container footer-row">
+      <p>© 2026 1N Robotics. Build toward general intelligence for robots.</p>
+      <div class="footer-links">
+        <a href="https://github.com/1nrobotics/star-nav">GitHub</a><a href="../index.html">Home</a><a href="../product.html">Product</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></div>
+    </div>
+    <div class="container site-stats" aria-label="Site statistics">
+      <span><span>Site views</span> <strong data-site-views>—</strong></span>
+      <span>Since 12 Nov 2026</span>
+      <span><span>Counter by</span> <a href="https://busuanzi.ibruce.info/" target="_blank" rel="noopener noreferrer">Busuanzi</a></span>
+      <span data-stats-unavailable hidden>Count unavailable</span>
+    </div>
+  </footer>
+</body>
+</html>
