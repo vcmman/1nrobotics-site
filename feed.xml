@@ -5,8 +5,16 @@
     <link>https://1nrobotics.com/blog.html</link>
     <description>Weekly briefings and technical analysis on embodied intelligence, data, robot learning, and deployment.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 19:31:30 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:07:14 +0800</lastBuildDate>
     <atom:link href="https://1nrobotics.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>When has a robot actually finished the job?</title>
+      <link>https://1nrobotics.com/posts/embodied-ai-weekly-2026-12-18.html</link>
+      <guid isPermaLink="true">https://1nrobotics.com/posts/embodied-ai-weekly-2026-12-18.html</guid>
+      <pubDate>Fri, 18 Dec 2026 18:07:14 +0800</pubDate>
+      <category>Weekly briefings</category>
+      <description>From HWM-0’s sorting trials to TwinTrial’s video verdicts and the cost of correcting mistakes with DexLoop</description>
+    </item>
     <item>
       <title>What counts as arrival in aerial navigation? VLN-AR and four other approaches</title>
       <link>https://1nrobotics.com/posts/aerial-vln-fei-gao-five-papers.html</link>

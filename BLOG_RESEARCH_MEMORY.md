@@ -1,6 +1,6 @@
 # 博客内容与研究分析记忆
 
-更新日期：2026-12-12
+更新日期：2026-12-18
 
 这份文档保存已经写过什么、分析了哪些工作、哪些结论必须连同条件保留，以及后续值得继续追的问题。它是选题与论证索引，不是重新验证过的最新事实库。以下概括来自仓库现有文章；模型名称、发布状态、数字、许可和代码开放情况在再次引用或更新时，都要回到原始来源重新核验。
 
@@ -22,6 +22,7 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
+| 2026-12-18 | [机器人怎样才算把活干完了？](posts/embodied-ai-weekly-2026-12-18.html) | HWM-0、TwinTrial、DexLoop | 进度分、生成视频误判和固定工时下的真机完成率 |
 | 2026-12-12 | [从高飞团队的 VLN-AR 看空中导航，怎样才算飞到了？](posts/aerial-vln-fei-gao-five-papers.html) | VLN-AR、OpenFlyV2、Fly0、SpatioSight、NaviBridge | 从高飞团队技术演进到五篇空中 VLN 对照 |
 | 2026-12-12 | [OpenFlyV2 与 LightNav‑0.5：两条无人机导航路线](posts/openflyv2-lightnav-aerial-navigation.html) | OpenFlyV2、LightNav-0.5、IndoorUAV-VLN、OpenFly | 空中数据、机载动作生成、真机定高与可训练能力 |
 | 2026-12-12 | [RUA 兴起之后，VLA 和 WAM 还值得研究吗？](posts/robot-use-agents-vla-wam-research.html) | OpenRUA、TinyAstral、AMP1、Fast-RUA、PAT、RoboIntervene、SO-101 Bench | 从工具调用到可验证交接，检验 VLA／WAM 的研究价值 |
@@ -550,3 +551,14 @@
 - 五篇是阅读优先级。横评统一数据切分、相机、位置源、动作自由度、到达与接管判据，再分清明确到达、视觉捕获目标和任务完成。未独立复跑论文飞行实验。
 
 来源：[VLN-AR](https://arxiv.org/html/2611.23930)、[空中具身智能观点](https://doi.org/10.1093/nsr/nwag404)、[OpenFlyV2](https://arxiv.org/html/2610.39287v3)、[Fly0](https://arxiv.org/html/2602.15875v2)、[SpatioSight](https://arxiv.org/html/2612.04110v1)、[NaviBridge](https://arxiv.org/html/2611.37301v1)。
+
+## 第 51 周 · 机器人怎样才算把活干完了？
+
+回顾新加坡时间 2026 年 12 月 11 日 18:07 至 18 日 18:07。下列日期均为首版提交时间换算。RoboDojo、RoboArena 数据和 Table30 V2 是已有参照。
+
+- 12 月 16 日的 [HWM-0 报告](https://arxiv.org/pdf/2612.24933v1)表 1 和第 3 节区分人类视频和有效手部动作监督。附录 E.3.1 的 RoboDojo 仿真经过专项后训练。附录 F.1 表 22 的 Franka Panda 使用 DROID 后训练权重，三项组合任务完成 4/30，均为收餐具。按颜色分拣平均进度 72 分，限时完成 0/10。不可套用外部智能体演示
+- 12 月 16 日的 [TwinTrial](https://arxiv.org/html/2612.26425v1)表 3、4 对照 419 次真机试验与生成回放。Ego-100k 在开环中排对三项策略的先后，逐回合一致率仅 53.9%。另一组 RoboArena 样本有 107/119 次失败，一律判失败也能达到约 89.9% 一致率。引用时保留样本构成
+- 12 月 18 日的 [DexLoop](https://arxiv.org/html/2612.29272v1)表 4、9 延续第 50 周的操作员工时问题。相同 DM0.5 起点，每项四小时采集，单次训练后各测 20 次。解鞋带离线微调 15%，完整在线流程 40%。表 3 的 90% 用了 9.9 小时后训练。表 7 压测单列客户端与推理耗时。装袋换机另用 π0.5，仅为同型号迁移
+- 编辑判断为先抽查真机逐回合判定，再按新增无人协助完成量核算纠错工时。未独立复现，未推算长期安全与每单总费用
+
+复核入口包括 [HWM 版本记录](https://github.com/HorizonRobotics/HWM/tree/cfc3cea736342418a78c4aa6855ca0052dee96b2)、[RoboArena 数据](https://huggingface.co/RoboArena/datasets)、[RoboChallenge 评测](https://robochallenge.ai/robochallenge_techreport_V2.pdf)。
