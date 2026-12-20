@@ -5,15 +5,15 @@
     <link>https://1nrobotics.com/blog.html</link>
     <description>Weekly briefings and technical analysis on embodied intelligence, data, robot learning, and deployment.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 19 Dec 2026 22:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 16:15:00 +0800</lastBuildDate>
     <atom:link href="https://1nrobotics.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>How SuperSONIC turns a change of plan into a new footstep</title>
+      <title>What would FSD for robots require? Lessons from SuperSONIC</title>
       <link>https://1nrobotics.com/posts/supersonic-humanoid-s0-s1-s2.html</link>
       <guid isPermaLink="true">https://1nrobotics.com/posts/supersonic-humanoid-s0-s1-s2.html</guid>
       <pubDate>Sat, 19 Dec 2026 22:00:00 +0800</pubDate>
       <category>Technical analysis</category>
-      <description>How a whole-body controller corrects drifting footsteps, how Qwen learns to move and how GPT changes a route around a sofa</description>
+      <description>How GPT and Qwen connect visual reasoning to robot skills, and why whole-body control needs a faster feedback loop</description>
     </item>
     <item>
       <title>When has a robot actually finished the job?</title>
