@@ -1,6 +1,6 @@
 # 技术博客阅读与归档指南
 
-更新日期：2026-12-19
+更新日期：2026-12-20
 
 技术分析按主题与阅读顺序组织；发布日期保留原值。以下目录记录技术分析的主题阅读顺序。主题与序号用于导航，不代表模型排名。11 月 16 日另完成一轮全篇论证一致性审校，并针对高风险表述回查原始资料；范围、修正与逐篇关系见 [内容审校记录](BLOG_CONTENT_REVIEW.md)。这不等于独立复现全部实验。周报继续独立归档，默认按日期倒序排列。
 
@@ -63,7 +63,7 @@
 从全身精度走向接触、抓取与灵巧手学习
 
 1. [Anchor1、SONIC 与 SuperMimic](posts/anchor1-sonic-supermimic-control-analysis.html) — 控制比较：比较跟踪接口、动作数据、精度与训练成本
-2. [SuperSONIC 的 S0、S1 与 S2 如何分工](posts/supersonic-humanoid-s0-s1-s2.html) — 从落脚修正到临场改道，区分控制、感知策略和高层任务编排
+2. [SuperSONIC 与机器人版 FSD 的技术路径](posts/supersonic-humanoid-s0-s1-s2.html) — 高层模型如何选定技能、核实物理状态，并与感知策略和全身控制器协调
 3. [从 SuperMimic 到 MacMimic，训练加速省下了什么？](posts/supermimic-evolution-blinkmimic-xmimic-macmimic.html) — 训练与复现：从动力学梯度到分钟级基准和 Apple Silicon
 4. [CoRL 2026 哪些灵巧策略用到了触觉？](posts/corl-2026-dexterous-hands-sharpa.html) — 研究综述：借助共同硬件，比较数据、接触与学习选择
 

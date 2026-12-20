@@ -1,6 +1,6 @@
 # 博客内容与研究分析记忆
 
-更新日期：2026-12-19
+更新日期：2026-12-20
 
 这份文档保存已经写过什么、分析了哪些工作、哪些结论必须连同条件保留，以及后续值得继续追的问题。它是选题与论证索引，不是重新验证过的最新事实库。以下概括来自仓库现有文章；模型名称、发布状态、数字、许可和代码开放情况在再次引用或更新时，都要回到原始来源重新核验。
 
@@ -22,7 +22,7 @@
 
 | 日期 | 文章 | 主要对象 | 分析切入点 |
 | --- | --- | --- | --- |
-| 2026-12-19 | [拆解 SuperSONIC：大模型改了主意，人形机器人怎样迈出下一步？](posts/supersonic-humanoid-s0-s1-s2.html) | SuperSONIC、GPT-6 Astra、Skydive、Qwen | 全身控制意图、动作分组解码、空间记忆和执行反馈 |
+| 2026-12-19 | [机器人版 FSD 需要大模型做什么？从 SuperSONIC 看决策与全身控制](posts/supersonic-humanoid-s0-s1-s2.html) | SuperSONIC、GPT-6 Astra、Skydive、Qwen | 目标定位、技能切换前的结果核验、异步推理与高频全身控制 |
 | 2026-12-18 | [机器人怎样才算把活干完了？](posts/embodied-ai-weekly-2026-12-18.html) | HWM-0、TwinTrial、DexLoop | 进度分、生成视频误判和固定工时下的真机完成率 |
 | 2026-12-12 | [从高飞团队的 VLN-AR 看空中导航，怎样才算飞到了？](posts/aerial-vln-fei-gao-five-papers.html) | VLN-AR、OpenFlyV2、Fly0、SpatioSight、NaviBridge | 从高飞团队技术演进到五篇空中 VLN 对照 |
 | 2026-12-12 | [OpenFlyV2 与 LightNav‑0.5：两条无人机导航路线](posts/openflyv2-lightnav-aerial-navigation.html) | OpenFlyV2、LightNav-0.5、IndoorUAV-VLN、OpenFly | 空中数据、机载动作生成、真机定高与可训练能力 |
@@ -564,9 +564,12 @@
 
 复核入口包括 [HWM 版本记录](https://github.com/HorizonRobotics/HWM/tree/cfc3cea736342418a78c4aa6855ca0052dee96b2)、[RoboArena 数据](https://huggingface.co/RoboArena/datasets)、[RoboChallenge 评测](https://robochallenge.ai/robochallenge_techreport_V2.pdf)。
 
-## SuperSONIC 的控制器与智能体分工
+## SuperSONIC 与机器人版 FSD
+
+- 2026-12-20 修订。相较 RUA 综述，本篇追问多模态模型怎样判断上一步的物理结果足以支持下一项技能，以及判断如何传到全身控制。标题和导读直指技术能力，避免用拟人化的临时决定概括系统贡献。机器人版 FSD 仅作功能类比，不等同于具体汽车架构或无人监管能力
+- 对照 [SayCan](https://say-can.github.io/) 的技能可行性和 [Inner Monologue](https://innermonologue.github.io/) 的文字反馈，定位第 5.3.2、6 节的视觉落点、TAPNext++ 跟踪与异步核验。第 7.1 节全局模式拉抽屉 102 段仿真训练参考中，6 次失败均执行到最后一帧但未达 10 厘米。柜门回弹对照是待做实验，未测出 S2 独立贡献
 
 - 2026-12-19 对照 [SuperSONIC 技术报告 v0](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)及[项目页](https://nvlabs.github.io/SuperSONIC/)。S0 以 50 Hz 输出 29 个身体关节目标。硬件 500 Hz 重发，S1 分段请求 1 或 2.5 Hz，S2 异步。勿把一段演示的查询时间当作全程停顿
-- 表 3、26 与附录 H.2 是仿真参考指令，长段地形 1,024 段有无全局轨迹分别 77.3% 与 30.3%。开门移除手轨迹是训练未见输入，100 段来自一条动作适配。第 5.4.2 节和附录 D 的 S1 训练仅地形穿越使用时变意图目标。不能用该消融归因真机门类表现
+- 表 3、26、49 与附录 H.2 是仿真参考指令，长段地形 1,024 段有无全局轨迹分别 77.3% 与 30.3%。开门移除手轨迹是训练未见输入，100 段来自一条动作适配。第 5.4.2 节和附录 D 的 S1 训练仅地形穿越使用时变意图目标。不能用该消融归因真机门类表现
 - 第 5.2 节 Qwen3.5-9B 是 S1，四组各 20 步。第 7.4 节 S2 是 Astra 和 Skydive，各一段不同任务演示，查地图、选目标、检查物理结果。另文 [Qwen-RobotNav](https://arxiv.org/html/2606.18112v1) 用 Qwen3.6-Plus 规划，表 7 的 74.1% 和 76.7% 是 HM-EQA 仿真答题准确率，未验证替换本系统 S2
 - 表 7 操作允许最多两次自主重试，表 9 楼梯单次整段通过，表 10 导航容许轻触。后续追踪固定下层软硬件的整单成功率、接管和恢复开销。项目页核对时仍预告代码，未独立复现
